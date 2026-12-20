@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>整合性雜草與病蟲害管理｜課程簡報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===========================================
+       FIXED 16:9 STAGE: MANDATORY BASE STYLES
+       =========================================== */
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--stage-bg, #140D09);
+    }
+
+    .deck-viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: var(--stage-bg, #140D09);
+    }
+
+    .deck-stage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: 0 0;
+      background: var(--coffee);
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s var(--ease-apple), visibility 0.5s var(--ease-apple);
+    }
+
+    .slide.active,
+    .slide.visible {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 1;
+    }
+
+    img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+
+    .deck-controls {
+      position: fixed;
+      right: 36px;
+      bottom: 24px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media print {
+      html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+      .deck-viewport { position: static; overflow: visible; background: #fff; }
+      .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+      .slide {
+        position: relative; display: flex !important; visibility: visible !important;
+        opacity: 1 !important; pointer-events: auto !important;
+        width: 1920px; height: 1080px; break-after: page; page-break-after: always;
+      }
+      .slide:last-child { break-after: auto; page-break-after: auto; }
+      .deck-controls, .progress-track { display: none !important; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+      }
+    }
+
+    /* ===========================================
+       THEME: SOLID DEEP COFFEE + BOLD SANS + GOLD FRAME
+       =========================================== */
+    :root {
+      --stage-bg: #140D09;
+      --coffee: #241913;
+      --coffee-card: rgba(28, 18, 12, 0.84);
+      --paper: #FFFFFF;
+      --kraft: rgba(228, 193, 140, 0.92);
+      --ink: #111111;
+      --ink-sub: #3A3632;
+      --light-ink: #FFFFFF;
+      --light-sub: #EAE0D2;
+      --gold: #F0C46B;
+      --line: rgba(240, 196, 107, 0.28);
+
+      --c-green: #264638;
+      --c-mist:  #2E4C5B;
+      --c-earth: #5C3D28;
+      --c-warm:  #B45309;
+
+      --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 700;
+      color: var(--light-ink);
+    }
+
+    /* Deep espresso walnut wood background + subtle decorative inner frame */
+    .slide {
+      background-color: var(--coffee);
+      background-image:
+        linear-gradient(rgba(18, 10, 6, 0.30), rgba(18, 10, 6, 0.40)),
+        url('bg-wood-real.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 66px 86px 76px;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 26px;
+      border: 1.5px solid rgba(240, 196, 107, 0.22);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    /* Main content area auto-centers vertically */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    /* Apple Keynote smooth reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s var(--ease-apple), transform 0.55s var(--ease-apple);
+    }
+
+    .slide.visible .reveal { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.05s; }
+    .d2 { transition-delay: 0.14s; }
+    .d3 { transition-delay: 0.23s; }
+
+    /* ===========================================
+       SHARED COMPONENTS
+       =========================================== */
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 28px;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 16px;
+      flex-shrink: 0;
+    }
+
+    .slide-h2 {
+      font-size: 66px;
+      font-weight: 900;
+      color: var(--light-ink);
+      letter-spacing: 1px;
+      line-height: 1.15;
+    }
+
+    .polaroid {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 20px 20px 26px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .kraft-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 116px;
+      height: 26px;
+      background: var(--kraft);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      z-index: 4;
+    }
+
+    .photo-slot {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #E9E4DA;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-replace-tag {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(17, 17, 17, 0.8);
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 6px;
+    }
+
+    .pol-cap {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-top: 18px;
+      line-height: 1.25;
+    }
+
+    .pol-sub {
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* ===========================================
+       SLIDE 1: COVER (BIGGER FULLER PHOTOS)
+       =========================================== */
+    .s1-grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 0.92fr 1.28fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .s1-title {
+      font-size: 98px;
+      font-weight: 900;
+      line-height: 1.16;
+      color: var(--light-ink);
+      margin-bottom: 34px;
+    }
+
+    .s1-sub {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.5;
+      margin-bottom: 54px;
+    }
+
+    .s1-author {
+      display: inline-block;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--light-sub);
+      border-top: 2px solid var(--line);
+      padding-top: 22px;
+    }
+
+    .s1-photos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .s1-photos .photo-slot {
+      aspect-ratio: 4 / 4.2;
+    }
+
+    /* ===========================================
+       SLIDE 2: STORY (CENTERED + ALIGNED REVEAL)
+       =========================================== */
+    .s2-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 44px;
+    }
+
+    .story-col {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 36px 38px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+      position: relative;
+      border-radius: 4px;
+    }
+
+    .story-col-title { font-size: 46px; font-weight: 900; margin-bottom: 8px; }
+    .story-col-sub {
+      font-size: 27px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-bottom: 26px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed #CFC7BA;
+    }
+
+    .reveal-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 24px;
+      border-radius: 10px;
+      background: #F4F0E8;
+      margin-bottom: 18px;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .reveal-row:last-child { margin-bottom: 0; }
+    .reveal-row:hover { background: #E9E2D4; }
+
+    .reveal-label { font-size: 30px; font-weight: 900; color: var(--ink-sub); }
+
+    .reveal-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 280px;
+      height: 44px;
+    }
+
+    .reveal-hint {
+      position: absolute;
+      right: 0;
+      font-size: 24px;
+      color: #8A7F72;
+      font-weight: 700;
+      transition: opacity 0.3s var(--ease-apple);
+    }
+
+    .reveal-val {
+      position: absolute;
+      right: 0;
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--ink);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.4s var(--ease-apple), transform 0.4s var(--ease-apple);
+      white-space: nowrap;
+    }
+
+    .reveal-row.opened .reveal-hint { opacity: 0; pointer-events: none; }
+    .reveal-row.opened .reveal-val { opacity: 1; transform: translateY(0); }
+
+    .s2-bottom {
+      margin-top: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--coffee-card);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 26px 36px;
+    }
+
+    .s2-q { font-size: 40px; font-weight: 900; color: var(--gold); }
+
+    .btn-reveal-all {
+      background: var(--gold);
+      color: #111111;
+      border: none;
+      border-radius: 999px;
+      padding: 16px 36px;
+      font-family: inherit;
+      font-size: 28px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    /* ===========================================
+       SLIDE 3: WEEDS 4 BIGGER FULLER POLAROIDS
+       =========================================== */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      height: 700px;
+      align-items: stretch;
+    }
+
+    .grid-4 .polaroid {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 20px 20px 28px;
+    }
+
+    .grid-4 .photo-slot {
+      flex: 1;
+      aspect-ratio: auto;
+      min-height: 430px;
+    }
+
+    /* ===========================================
+       SLIDE 4: INTERACTIVE ZONES (BIGGER RIGHT BOX)
+       =========================================== */
+    .zone-layout {
+      display: grid;
+      grid-template-columns: 0.92fr 1.18fr;
+      gap: 54px;
+      align-items: stretch;
+      height: 700px;
+    }
+
+    .zone-svg-wrap { display: flex; align-items: center; justify-content: center; }
+    .zone-ring { cursor: pointer; transition: filter 0.25s; }
+    .zone-ring:hover { filter: brightness(1.12); }
+
+    .zone-info-card {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 40px 44px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.5);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 4px;
+    }
+
+    .zone-btns { display: flex; gap: 10px; margin-bottom: 24px; }
+
+    .zone-split {
+      display: grid;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 28px;
+      align-items: center;
+      flex: 1;
+      margin: 8px 0 20px;
+    }
+
+    .diagram-box {
+      background: #F6F4EC;
+      border: 2.5px dashed #CFC7BA;
+      border-radius: 16px;
+      height: 100%;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px 14px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .diagram-img {
+      width: 100%;
+      max-width: 345px;
+      max-height: 320px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .diagram-cap {
+      margin-top: 8px;
+      font-size: 21px;
+      font-weight: 900;
+      color: var(--ink-sub);
+    }
+
+    .z-btn {
+      flex: 1;
+      padding: 16px 0;
+      border: 2px solid #CFC7BA;
+      background: #FAF8F4;
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 26px;
+      font-weight: 900;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .z-btn.active { background: var(--c-warm); color: #FFFFFF; border-color: var(--c-warm); }
+
+    .zone-meter-track {
+      width: 100%;
+      height: 24px;
+      background: #E6E0D6;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 16px;
+    }
+
+    .zone-meter-fill {
+      height: 100%;
+      background: var(--c-warm);
+      border-radius: 999px;
+      transition: width 0.5s var(--ease-apple);
+    }
+
+    /* ===========================================
+       SLIDE 5: TOLERANCE (BIGGER RIGHT POLAROID)
+       =========================================== */
+    .s5-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 60px;
+      align-items: center;
+      height: 710px;
+    }
+
+    .big-quote {
+      font-size: 94px;
+      font-weight: 900;
+      line-height: 1.18;
+      color: var(--light-ink);
+      margin-bottom: 44px;
+    }
+
+    .big-quote span { color: var(--gold); }
+
+    .s5-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--light-sub);
+      line-height: 1.45;
+    }
+
+    .s5-points strong { color: var(--gold); font-weight: 900; }
+
+    .s5-layout .polaroid {
+      height: 670px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .s5-layout .photo-slot {
+      flex: 1;
+      aspect-ratio: auto;
+    }
+
+    /* ===========================================
+       SLIDE 6: INTERACTIVE PYRAMID (BIGGER RIGHT BOX)
+       =========================================== */
+    .pyr-layout {
+      display: grid;
+      grid-template-columns: 0.96fr 1.14fr;
+      gap: 54px;
+      align-items: stretch;
+      height: 700px;
+    }
+
+    .pyr-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .pyr-tier {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #FFFFFF;
+      font-weight: 900;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-apple), opacity 0.35s var(--ease-apple);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
+      border: 2.5px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .pyr-tier:hover { transform: scale(1.02); }
+    .pyr-tier.dim { opacity: 0.45; }
+    .pyr-tier.selected { transform: scale(1.03); border-color: var(--gold); }
+
+    .pyr-t4 { width: 46%; background: #9A3412; }
+    .pyr-t3 { width: 64%; background: #365B6D; }
+    .pyr-t2 { width: 82%; background: #2E4C5B; }
+    .pyr-t1 { width: 100%; background: #264638; }
+
+    .pyr-num { font-size: 22px; opacity: 0.92; }
+    .pyr-name { font-size: 36px; font-weight: 900; margin-top: 4px; }
+
+    .pyr-detail-box {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 40px 44px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.5);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 4px;
+    }
+
+    .pyr-split {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: center;
+      flex: 1;
+      margin-bottom: 24px;
+    }
+
+    .pyr-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 2px dashed #CFC7BA;
+    }
+
+    .pyr-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 25px;
+      font-weight: 900;
+      background: #E8F1EC;
+      color: #264638;
+      border: 2px solid #B7D4C5;
+    }
+
+    /* ===========================================
+       SLIDE 7: VISUAL GRAPHIC COMPARISON (BIGGER + SYMMETRIC BOTTOM)
+       =========================================== */
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr 84px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .vs-card {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 36px 38px 38px;
+      border-radius: 10px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.48);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-height: 510px;
+    }
+
+    .vs-card.pc {
+      background: #F3F8F5;
+      border: 4px solid #3D735B;
+    }
+
+    .vs-head {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      padding-bottom: 20px;
+      border-bottom: 2px dashed #CFC7BA;
+    }
+
+    .vs-illus {
+      width: 112px;
+      height: 112px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .vs-card-title { font-size: 46px; font-weight: 900; }
+    .vs-card-sub { font-size: 25px; font-weight: 700; color: var(--ink-sub); margin-top: 4px; }
+
+    .vs-items {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .vs-pill {
+      background: #F4F1EA;
+      border-radius: 14px;
+      padding: 24px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .vs-card.pc .vs-pill { background: #E3F0E8; }
+
+    .vs-pill-k { font-size: 22px; font-weight: 900; color: var(--ink-sub); }
+    .vs-pill-v { font-size: 31px; font-weight: 900; color: var(--ink); line-height: 1.3; }
+    .vs-card.pc .vs-pill-v { color: #163326; }
+
+    .vs-mid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .vs-badge {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #111111;
+      font-size: 32px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .vs-bottom-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr 84px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .vs-q-box {
+      background: var(--coffee-card);
+      border: 2px solid var(--line);
+      border-left: 8px solid #6E91A1;
+      border-radius: 12px;
+      padding: 22px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .vs-q-box.pc {
+      border-left-color: #52B788;
+      background: rgba(38, 70, 56, 0.42);
+      border-color: rgba(82, 183, 136, 0.45);
+    }
+
+    .vs-q-tag {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .vs-q-text {
+      font-size: 31px;
+      font-weight: 900;
+      color: var(--light-ink);
+      line-height: 1.35;
+    }
+
+    /* ===========================================
+       SLIDES 8-11: BIGGER LEFT CARDS + RIGHT PHOTO
+       =========================================== */
+    .layer-layout {
+      display: grid;
+      grid-template-columns: 1.24fr 0.86fr;
+      gap: 48px;
+      align-items: stretch;
+      height: 700px;
+    }
+
+    .point-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 26px;
+      height: 100%;
+    }
+
+    .point-grid.l4 {
+      grid-template-rows: 0.9fr 1.25fr;
+    }
+
+    .point-card {
+      background: var(--coffee-card);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 36px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .point-card h3 {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .point-card p {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--light-ink);
+      line-height: 1.48;
+    }
+
+    .warn-box {
+      grid-column: 1 / -1;
+      background: rgba(180, 83, 9, 0.34);
+      border: 3px solid #F59E0B;
+      border-radius: 16px;
+      padding: 36px 38px;
+      font-size: 35px;
+      font-weight: 900;
+      color: #FEF3C7;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .layer-layout .polaroid {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .layer-layout .photo-slot {
+      flex: 1;
+      aspect-ratio: auto;
+    }
+
+    /* ===========================================
+       SLIDE 12: LAUNCH GAME
+       =========================================== */
+    .launch-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.88fr;
+      gap: 56px;
+      align-items: center;
+      height: 700px;
+    }
+
+    .launch-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      margin-bottom: 44px;
+    }
+
+    .launch-steps li {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--light-ink);
+    }
+
+    .l-num {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #111111;
+      font-size: 32px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .btn-open-wall {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gold);
+      color: #111111;
+      text-decoration: none;
+      font-size: 32px;
+      font-weight: 900;
+      padding: 20px 44px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .qr-frame {
+      position: relative;
+      display: inline-block;
+      padding: 22px;
+      background: #FFFFFF;
+      border: 4px solid #264638;
+      border-radius: 22px;
+      box-shadow: 0 10px 24px rgba(38, 70, 56, 0.14);
+      margin: 10px auto 22px;
+    }
+
+    .qr-corner {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      border-color: var(--c-warm);
+      border-style: solid;
+      pointer-events: none;
+    }
+    .qr-corner.tl { top: -8px; left: -8px; border-width: 6px 0 0 6px; border-radius: 10px 0 0 0; }
+    .qr-corner.tr { top: -8px; right: -8px; border-width: 6px 6px 0 0; border-radius: 0 10px 0 0; }
+    .qr-corner.bl { bottom: -8px; left: -8px; border-width: 0 0 6px 6px; border-radius: 0 0 0 10px; }
+    .qr-corner.br { bottom: -8px; right: -8px; border-width: 0 6px 6px 0; border-radius: 0 0 10px 0; }
+
+    .qr-center-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #264638;
+      border: 6px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-site-name {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .qr-site-sub {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: #F4ECE1;
+      color: var(--c-warm);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    /* ===========================================
+       CHROME
+       =========================================== */
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 0%;
+      transition: width 0.45s var(--ease-apple);
+    }
+
+    .ctrl-btn {
+      background: rgba(20, 13, 9, 0.86);
+      color: var(--light-ink);
+      border: 1.5px solid rgba(240, 196, 107, 0.35);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .ctrl-btn.editing { background: var(--gold); color: #111111; }
+
+    .slide-counter {
+      background: rgba(20, 13, 9, 0.86);
+      color: var(--gold);
+      border: 1.5px solid rgba(240, 196, 107, 0.35);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 900;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="deck-viewport">
+    <main class="deck-stage" id="deckStage">
+
+      <!-- ==================== S01: COVER ==================== -->
+      <section class="slide active visible">
+        <div class="s1-grid">
+          <div>
+            <h1 class="s1-title reveal d1">整合性雜草與<br/>病蟲害管理</h1>
+            <p class="s1-sub reveal d2">
+              在「全拔光」與「完全不管」之間，<br/>
+              找到生態平衡的甜蜜點
+            </p>
+            <div class="s1-author reveal d3">阿柴（游鏡騰）</div>
+          </div>
+
+          <div class="s1-photos reveal d2">
+            <div class="polaroid">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: linear-gradient(135deg, #6B705C, #A5A58D);">
+                <svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><path d="M3 20h18"/><path d="M7 20v-7a5 5 0 0 1 10 0v7"/><path d="M12 8V4"/></svg>
+                <span class="photo-replace-tag">📷 替換：除草乾淨菜園</span>
+              </div>
+              <div class="pol-cap">除草乾淨・細心顧</div>
+            </div>
+
+            <div class="polaroid">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: linear-gradient(135deg, #264638, #6B8E4E);">
+                <svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                <span class="photo-replace-tag">📷 替換：野放共生菜園</span>
+              </div>
+              <div class="pol-cap">野放留草・覆蓋共生</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S02: STORY INTERACTIVE ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">真實實驗：園藝博士生 vs. 阿柴</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="s2-wrap reveal d2">
+            <div class="story-col">
+              <div class="kraft-tape"></div>
+              <div class="story-col-title" style="color: var(--c-mist);">園藝系博士生</div>
+              <div class="story-col-sub">同一塊地・雜草除光光</div>
+
+              <div class="reveal-row" onclick="toggleStoryRow(this)">
+                <span class="reveal-label">照顧工時</span>
+                <div class="reveal-right">
+                  <span class="reveal-hint">點擊揭曉 →</span>
+                  <span class="reveal-val">花很多時間顧</span>
+                </div>
+              </div>
+              <div class="reveal-row" onclick="toggleStoryRow(this)">
+                <span class="reveal-label">作物大小</span>
+                <div class="reveal-right">
+                  <span class="reveal-hint">點擊揭曉 →</span>
+                  <span class="reveal-val">長得比較大顆</span>
+                </div>
+              </div>
+              <div class="reveal-row" onclick="toggleStoryRow(this)">
+                <span class="reveal-label">吃起來味道</span>
+                <div class="reveal-right">
+                  <span class="reveal-hint">點擊揭曉 →</span>
+                  <span class="reveal-val">清甜、軟嫩</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="story-col">
+              <div class="kraft-tape"></div>
+              <div class="story-col-title" style="color: var(--c-green);">阿柴（樸門野放）</div>
+              <div class="story-col-sub">同一塊地・留草＋覆蓋物</div>
+
+              <div class="reveal-row" onclick="toggleStoryRow(this)">
+                <span class="reveal-label">照顧工時</span>
+                <div class="reveal-right">
+                  <span class="reveal-hint">點擊揭曉 →</span>
+                  <span class="reveal-val" style="color: var(--c-green);">幾乎零照顧</span>
+                </div>
+              </div>
+              <div class="reveal-row" onclick="toggleStoryRow(this)">
+                <span class="reveal-label">作物大小</span>
+                <div class="reveal-right">
+                  <span class="reveal-hint">點擊揭曉 →</span>
+                  <span class="reveal-val">稍微小一點</span>
+                </div>
+              </div>
+              <div class="reveal-row" onclick="toggleStoryRow(this)">
+                <span class="reveal-label">吃起來味道</span>
+                <div class="reveal-right">
+                  <span class="reveal-hint">點擊揭曉 →</span>
+                  <span class="reveal-val">菜味濃、纖維足</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s2-bottom reveal d3">
+            <div class="s2-q">這兩種菜，你比較想要哪一種？</div>
+            <button class="btn-reveal-all" onclick="revealAllStory()">全部揭曉</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S03: WEEDS 4 BIGGER POLAROIDS ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">雜草新視角：先別急著拔！</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-4 reveal d2">
+            <div class="polaroid">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: linear-gradient(135deg, #5C3D28, #8E6545);">
+                <svg width="108" height="108" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8 11h6"/></svg>
+                <span class="photo-replace-tag">📷 指標雜草</span>
+              </div>
+              <div>
+                <div class="pol-cap">土壤診斷書</div>
+                <div class="pol-sub">反映板結、過濕與貧瘠</div>
+              </div>
+            </div>
+
+            <div class="polaroid">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: #F4F0E8;">
+                <img src="img/p3_cover.jpg" alt="護土與固氮" style="width:100%; height:100%; object-fit:cover; display:block;" />
+              </div>
+              <div>
+                <div class="pol-cap">護土與固氮</div>
+                <div class="pol-sub">擋烈日豪雨、保護表土</div>
+              </div>
+            </div>
+
+            <div class="polaroid">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: linear-gradient(135deg, #6E4F28, #B58D4E);">
+                <svg width="108" height="108" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.8"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/></svg>
+                <span class="photo-replace-tag">📷 割草鋪地</span>
+              </div>
+              <div>
+                <div class="pol-cap">砍倒就地覆蓋</div>
+                <div class="pol-sub">原地鋪回變免費養分</div>
+              </div>
+            </div>
+
+            <div class="polaroid">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: linear-gradient(135deg, #4B6027, #8FA650);">
+                <svg width="108" height="108" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.8"><path d="M12 22v-7"/><path d="M7 12c-1.5 0-3-1.2-3-3 0-2 1.5-3 3-3 1 0 2 .5 2.5 1.5C10 5.5 11 4 12 4s2 1.5 2.5 3.5C15 6.5 16 6 17 6c1.5 0 3 1 3 3 0 1.8-1.5 3-3 3-2 0-3.5-1-5-1s-3 1-5 1Z"/></svg>
+                <span class="photo-replace-tag">📷 可食野菜</span>
+              </div>
+              <div>
+                <div class="pol-cap">野菜與飼料</div>
+                <div class="pol-sub">可吃、泡茶、餵雞鴨</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S04: INTERACTIVE ZONES ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">依分區決定管理強度</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="zone-layout reveal d2">
+            <div class="zone-svg-wrap">
+              <svg width="660" height="660" viewBox="0 0 690 690">
+                <circle class="zone-ring" id="zr5" cx="345" cy="345" r="325" fill="#1F352C" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(5)"/>
+                <circle class="zone-ring" id="zr4" cx="345" cy="345" r="262" fill="#2A4A3B" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(4)"/>
+                <circle class="zone-ring" id="zr3" cx="345" cy="345" r="199" fill="#3B624E" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(3)"/>
+                <circle class="zone-ring" id="zr2" cx="345" cy="345" r="136" fill="#8C5327" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(2)"/>
+                <circle class="zone-ring" id="zr1" cx="345" cy="345" r="76"  fill="#B45309" stroke="#FFFFFF" stroke-width="5" onclick="selectZone(1)"/>
+
+                <text x="345" y="355" text-anchor="middle" fill="#FFF" font-size="28" font-weight="900" pointer-events="none">第 1 區</text>
+                <text x="345" y="242" text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 2 區</text>
+                <text x="345" y="179" text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 3 區</text>
+                <text x="345" y="116" text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 4 區</text>
+                <text x="345" y="56"  text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 5 區</text>
+              </svg>
+            </div>
+
+            <div class="zone-info-card">
+              <div class="kraft-tape"></div>
+              <div class="zone-btns">
+                <button class="z-btn active" id="zb1" onclick="selectZone(1)">第 1 區</button>
+                <button class="z-btn" id="zb2" onclick="selectZone(2)">第 2 區</button>
+                <button class="z-btn" id="zb3" onclick="selectZone(3)">第 3 區</button>
+                <button class="z-btn" id="zb4" onclick="selectZone(4)">第 4 區</button>
+                <button class="z-btn" id="zb5" onclick="selectZone(5)">第 5 區</button>
+              </div>
+              <div class="zone-split">
+                <div>
+                  <div id="zoneTitle" style="font-size: 44px; font-weight: 900; color: var(--c-warm); margin-bottom: 20px; line-height: 1.2;">第 1 區｜門口菜床</div>
+                  <p id="zoneDesc" style="font-size: 31px; font-weight: 700; line-height: 1.55; color: var(--ink);">
+                    每天走動，適合精細管理：厚覆蓋壓草、徒手抓蟲、混植香草。
+                  </p>
+                </div>
+                <div class="diagram-box" id="zoneDiagram"></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:26px; font-weight:900; color:var(--ink-sub);">
+                  <span>管理強度</span>
+                  <span id="zonePct" style="color: var(--c-warm);">高（85%）</span>
+                </div>
+                <div class="zone-meter-track">
+                  <div class="zone-meter-fill" id="zoneFill" style="width: 85%;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S05: ECOLOGICAL TOLERANCE ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">建立「生態容忍度」</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="s5-layout">
+            <div class="reveal d2">
+              <div class="big-quote">
+                零蟲害，<br/>代表<span>生態失衡</span>。
+              </div>
+              <ul class="s5-points">
+                <li>• 沒有害蟲，<strong>天敵就會餓死或離開</strong></li>
+                <li>• 葉片被咬幾口仍健壯，就是正常共存</li>
+                <li>• <strong>留一點給自然吃</strong>，系統才更穩定</li>
+              </ul>
+            </div>
+
+            <div class="polaroid reveal d3">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: linear-gradient(135deg, #3F6212, #65A30D);">
+                <svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                <span class="photo-replace-tag">📷 替換：被咬但健壯的菜</span>
+              </div>
+              <div>
+                <div class="pol-cap">共存的證據</div>
+                <div class="pol-sub">被咬幾個洞，新芽依然強壯</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S06: INTERACTIVE PYRAMID ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">整合管理四層金字塔</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="pyr-layout reveal d2">
+            <div class="pyr-stack">
+              <div class="pyr-tier pyr-t4" id="pt4" onclick="selectTier(4)">
+                <span class="pyr-num">第 4 層・最後手段</span>
+                <span class="pyr-name">天然資材</span>
+              </div>
+              <div class="pyr-tier pyr-t3" id="pt3" onclick="selectTier(3)">
+                <span class="pyr-num">第 3 層</span>
+                <span class="pyr-name">物理與機械防治</span>
+              </div>
+              <div class="pyr-tier pyr-t2" id="pt2" onclick="selectTier(2)">
+                <span class="pyr-num">第 2 層</span>
+                <span class="pyr-name">生物防治與天敵棲地</span>
+              </div>
+              <div class="pyr-tier pyr-t1 selected" id="pt1" onclick="selectTier(1)">
+                <span class="pyr-num">第 1 層・最底層地基</span>
+                <span class="pyr-name">設計與生態預防</span>
+              </div>
+            </div>
+
+            <div class="pyr-detail-box">
+              <div class="kraft-tape"></div>
+              <div class="pyr-split">
+                <div>
+                  <div id="pyrBadge" style="display:inline-block; font-size:24px; font-weight:900; color:#FFF; background:var(--c-green); padding:9px 22px; border-radius:8px; margin-bottom:20px;">第 1 層・最省力</div>
+                  <h3 id="pyrTitle" style="font-size: 46px; font-weight: 900; margin-bottom: 18px; color: var(--ink); line-height: 1.2;">設計與生態預防</h3>
+                  <p id="pyrDesc" style="font-size: 30px; font-weight: 700; line-height: 1.55; color: var(--ink);">
+                    別急著問「要噴什麼」，八成問題靠最底層的活土、混植與覆蓋就能預防。
+                  </p>
+                </div>
+                <div class="diagram-box" id="pyrDiagram"></div>
+              </div>
+              <div class="pyr-tags" id="pyrTags"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S07: VISUAL COMPARISON (NO TABLE) ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">一般農學 vs. 樸門整合管理</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="vs-grid reveal d2">
+            <!-- Left: Conventional/Organic Agronomy -->
+            <div class="vs-card">
+              <div class="vs-head">
+                <div class="vs-illus" style="background: #E8ECEF;">
+                  <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#2E4C5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 20h18"/><path d="M6 20v-8"/><path d="M12 20v-8"/><path d="M18 20v-8"/>
+                    <circle cx="6" cy="9" r="2.2"/><circle cx="12" cy="9" r="2.2"/><circle cx="18" cy="9" r="2.2"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="vs-card-title" style="color: var(--c-mist);">一般農學</div>
+                  <div class="vs-card-sub">單一作物田區・達門檻介入</div>
+                </div>
+              </div>
+              <div class="vs-items">
+                <div class="vs-pill">
+                  <span class="vs-pill-k">🎯 目標</span>
+                  <span class="vs-pill-v">顧單一產量與賣相</span>
+                </div>
+                <div class="vs-pill">
+                  <span class="vs-pill-k">⚔️ 雜草與蟲</span>
+                  <span class="vs-pill-v">要壓制消除的敵人</span>
+                </div>
+                <div class="vs-pill">
+                  <span class="vs-pill-k">💰 容忍標準</span>
+                  <span class="vs-pill-v">經濟門檻（算成本）</span>
+                </div>
+                <div class="vs-pill">
+                  <span class="vs-pill-k">🧴 資材態度</span>
+                  <span class="vs-pill-v">常規納入安全資材</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle VS -->
+            <div class="vs-mid">
+              <div class="vs-badge">VS</div>
+            </div>
+
+            <!-- Right: Permaculture -->
+            <div class="vs-card pc">
+              <div class="vs-head">
+                <div class="vs-illus" style="background: #D6EADF;">
+                  <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#264638" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                    <circle cx="6" cy="7" r="2"/><circle cx="18" cy="18" r="2"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="vs-card-title" style="color: var(--c-green);">樸門設計</div>
+                  <div class="vs-card-sub">多樣性生態系・種前就預防</div>
+                </div>
+              </div>
+              <div class="vs-items">
+                <div class="vs-pill">
+                  <span class="vs-pill-k">🌱 目標</span>
+                  <span class="vs-pill-v">顧整體生態系健康</span>
+                </div>
+                <div class="vs-pill">
+                  <span class="vs-pill-k">💡 雜草與蟲</span>
+                  <span class="vs-pill-v">系統訊號＆可用資源</span>
+                </div>
+                <div class="vs-pill">
+                  <span class="vs-pill-k">💚 容忍標準</span>
+                  <span class="vs-pill-v">留一點給自然吃</span>
+                </div>
+                <div class="vs-pill">
+                  <span class="vs-pill-k">🔄 資材態度</span>
+                  <span class="vs-pill-v">極克制，先改設計</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="vs-bottom-grid reveal d3">
+            <div class="vs-q-box">
+              <div class="vs-q-tag">一般農學問</div>
+              <div class="vs-q-text">「蟲多到什麼程度該處理？」</div>
+            </div>
+            <div class="vs-mid" style="color: var(--gold); font-size: 34px; font-weight: 900;">⇄</div>
+            <div class="vs-q-box pc">
+              <div class="vs-q-tag">樸門設計問</div>
+              <div class="vs-q-text">「系統少了什麼連結，才讓蟲或草爆發？」</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S08: LAYER 1 ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">第 1 層：設計與生態預防</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="layer-layout">
+            <div class="point-grid reveal d2">
+              <div class="point-card">
+                <h3>① 養活土</h3>
+                <p>植株本身強壯，害蟲自然挑弱的吃</p>
+              </div>
+              <div class="point-card">
+                <h3>② 多樣性混植</h3>
+                <p>打亂害蟲找食物的視覺與嗅覺雷達</p>
+              </div>
+              <div class="point-card">
+                <h3>③ 忌避植物</h3>
+                <p>萬壽菊、香茅、蔥蒜用氣味干擾害蟲</p>
+              </div>
+              <div class="point-card">
+                <h3>④ 厚覆蓋壓草</h3>
+                <p>乾草落葉擋光壓草、幫土壤保濕降溫</p>
+              </div>
+            </div>
+
+            <div class="polaroid reveal d3">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: linear-gradient(135deg, #264638, #4D7C5F);">
+                <svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/></svg>
+                <span class="photo-replace-tag">📷 替換：混植／厚覆蓋實照</span>
+              </div>
+              <div class="pol-cap">把防線做在種之前</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S09: LAYER 2 ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">第 2 層：生物防治與天敵棲地</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="layer-layout">
+            <div class="point-grid reveal d2">
+              <div class="point-card">
+                <h3>🌸 開花野草帶</h3>
+                <p>吸引寄生蜂、食蚜蠅、瓢蟲進駐</p>
+              </div>
+              <div class="point-card">
+                <h3>💧 小水窪與水池</h3>
+                <p>留住青蛙、蜻蜓、鳥類夜間巡田</p>
+              </div>
+              <div class="point-card">
+                <h3>🪵 枯木與石堆</h3>
+                <p>替蜥蜴、蜘蛛蓋免費的保全宿舍</p>
+              </div>
+              <div class="point-card">
+                <h3>🦆 雞鴨鵝巡田</h3>
+                <p>吃福壽螺、蝸牛、蟲卵兼除草</p>
+              </div>
+            </div>
+
+            <div class="polaroid reveal d3">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: linear-gradient(135deg, #2E4C5B, #5C899D);">
+                <svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><path d="m8 2 1.88 1.88"/><path d="M14.12 3.88 16 2"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/></svg>
+                <span class="photo-replace-tag">📷 替換：生態池／天敵照</span>
+              </div>
+              <div class="pol-cap">免費的 24 小時生態保全</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S10: LAYER 3 ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">第 3 層：物理與機械防治</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="layer-layout">
+            <div class="point-grid reveal d2">
+              <div class="point-card">
+                <h3>🕸️ 細目防蟲網</h3>
+                <p>幼苗期直接隔絕紋白蝶產卵</p>
+              </div>
+              <div class="point-card">
+                <h3>🛍️ 果實套袋</h3>
+                <p>防止果實蠅叮咬，完全免用藥</p>
+              </div>
+              <div class="point-card">
+                <h3>✋ 徒手抓蟲修剪</h3>
+                <p>清晨巡田抓蟲、直接剪除病葉</p>
+              </div>
+              <div class="point-card">
+                <h3>🪤 物理陷阱</h3>
+                <p>啤酒蝸牛陷阱、黏板降低蟲口</p>
+              </div>
+            </div>
+
+            <div class="polaroid reveal d3">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: linear-gradient(135deg, #355768, #6A8FA1);">
+                <svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="M8 11h8"/><path d="M12 7v8"/></svg>
+                <span class="photo-replace-tag">📷 替換：防蟲網／套袋照</span>
+              </div>
+              <div class="pol-cap">物理阻隔・溫和介入</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S11: LAYER 4 ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">第 4 層：天然資材（最後手段）</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="layer-layout">
+            <div class="point-grid l4 reveal d2">
+              <div class="point-card">
+                <h3>🌿 苦楝油／窄域油</h3>
+                <p>針對蚜蟲、粉蝨、紅蜘蛛</p>
+              </div>
+              <div class="point-card">
+                <h3>🦠 蘇力菌</h3>
+                <p>專一性針對菜蟲幼蟲</p>
+              </div>
+              <div class="warn-box">
+                ⚠️ 天然不等於無害！<br/>
+                過量一樣會誤殺瓢蟲、蜜蜂等益蟲。<br/>
+                只在局部爆發時精準點噴，事後回頭檢討設計。
+              </div>
+            </div>
+
+            <div class="polaroid reveal d3">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: linear-gradient(135deg, #9A3412, #D97706);">
+                <svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.6"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <span class="photo-replace-tag">📷 替換：蜜蜂／益蟲照</span>
+              </div>
+              <div class="pol-cap">保護益蟲與授粉者</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S12: GAME LAUNCH ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">實境任務：基地卡片對對碰</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="launch-layout">
+            <div class="reveal d2">
+              <ol class="launch-steps">
+                <li><span class="l-num">1</span>領 1 張任務卡，在基地找實景</li>
+                <li><span class="l-num">2</span>掃卡片條碼拍照上傳（可選相簿）</li>
+                <li><span class="l-num">3</span>題目以外的新發現 → 掃右邊條碼！</li>
+                <li><span class="l-num">4</span>聽到搖鈴回教室，看大螢幕分享</li>
+              </ol>
+              <a class="btn-open-wall" href="https://shiba19901021.github.io/ipm-photo-wall/" target="_blank">
+                🖥️ 開啟教室照片牆 →
+              </a>
+            </div>
+
+            <div class="polaroid reveal d3" style="text-align:center; padding: 34px 34px 36px;">
+              <div class="kraft-tape"></div>
+              <div class="qr-frame">
+                <span class="qr-corner tl"></span>
+                <span class="qr-corner tr"></span>
+                <span class="qr-corner bl"></span>
+                <span class="qr-corner br"></span>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 49 49" style="width: 360px; height: 360px; display:block;">
+                  <rect fill="#FFFFFF" x="0" y="0" width="49" height="49" />
+                  <path fill="#1B2A22" d="M 0,0 l 1,0 0,1 -1,0 z M 1,0 l 1,0 0,1 -1,0 z M 2,0 l 1,0 0,1 -1,0 z M 3,0 l 1,0 0,1 -1,0 z M 4,0 l 1,0 0,1 -1,0 z M 5,0 l 1,0 0,1 -1,0 z M 6,0 l 1,0 0,1 -1,0 z M 8,0 l 1,0 0,1 -1,0 z M 9,0 l 1,0 0,1 -1,0 z M 10,0 l 1,0 0,1 -1,0 z M 11,0 l 1,0 0,1 -1,0 z M 13,0 l 1,0 0,1 -1,0 z M 14,0 l 1,0 0,1 -1,0 z M 15,0 l 1,0 0,1 -1,0 z M 17,0 l 1,0 0,1 -1,0 z M 23,0 l 1,0 0,1 -1,0 z M 26,0 l 1,0 0,1 -1,0 z M 29,0 l 1,0 0,1 -1,0 z M 30,0 l 1,0 0,1 -1,0 z M 35,0 l 1,0 0,1 -1,0 z M 40,0 l 1,0 0,1 -1,0 z M 42,0 l 1,0 0,1 -1,0 z M 43,0 l 1,0 0,1 -1,0 z M 44,0 l 1,0 0,1 -1,0 z M 45,0 l 1,0 0,1 -1,0 z M 46,0 l 1,0 0,1 -1,0 z M 47,0 l 1,0 0,1 -1,0 z M 48,0 l 1,0 0,1 -1,0 z M 0,1 l 1,0 0,1 -1,0 z M 6,1 l 1,0 0,1 -1,0 z M 8,1 l 1,0 0,1 -1,0 z M 9,1 l 1,0 0,1 -1,0 z M 10,1 l 1,0 0,1 -1,0 z M 11,1 l 1,0 0,1 -1,0 z M 12,1 l 1,0 0,1 -1,0 z M 15,1 l 1,0 0,1 -1,0 z M 18,1 l 1,0 0,1 -1,0 z M 20,1 l 1,0 0,1 -1,0 z M 21,1 l 1,0 0,1 -1,0 z M 23,1 l 1,0 0,1 -1,0 z M 24,1 l 1,0 0,1 -1,0 z M 25,1 l 1,0 0,1 -1,0 z M 28,1 l 1,0 0,1 -1,0 z M 30,1 l 1,0 0,1 -1,0 z M 31,1 l 1,0 0,1 -1,0 z M 33,1 l 1,0 0,1 -1,0 z M 36,1 l 1,0 0,1 -1,0 z M 37,1 l 1,0 0,1 -1,0 z M 38,1 l 1,0 0,1 -1,0 z M 39,1 l 1,0 0,1 -1,0 z M 40,1 l 1,0 0,1 -1,0 z M 42,1 l 1,0 0,1 -1,0 z M 48,1 l 1,0 0,1 -1,0 z M 0,2 l 1,0 0,1 -1,0 z M 2,2 l 1,0 0,1 -1,0 z M 3,2 l 1,0 0,1 -1,0 z M 4,2 l 1,0 0,1 -1,0 z M 6,2 l 1,0 0,1 -1,0 z M 8,2 l 1,0 0,1 -1,0 z M 9,2 l 1,0 0,1 -1,0 z M 11,2 l 1,0 0,1 -1,0 z M 12,2 l 1,0 0,1 -1,0 z M 13,2 l 1,0 0,1 -1,0 z M 19,2 l 1,0 0,1 -1,0 z M 21,2 l 1,0 0,1 -1,0 z M 23,2 l 1,0 0,1 -1,0 z M 26,2 l 1,0 0,1 -1,0 z M 28,2 l 1,0 0,1 -1,0 z M 30,2 l 1,0 0,1 -1,0 z M 33,2 l 1,0 0,1 -1,0 z M 34,2 l 1,0 0,1 -1,0 z M 39,2 l 1,0 0,1 -1,0 z M 40,2 l 1,0 0,1 -1,0 z M 42,2 l 1,0 0,1 -1,0 z M 44,2 l 1,0 0,1 -1,0 z M 45,2 l 1,0 0,1 -1,0 z M 46,2 l 1,0 0,1 -1,0 z M 48,2 l 1,0 0,1 -1,0 z M 0,3 l 1,0 0,1 -1,0 z M 2,3 l 1,0 0,1 -1,0 z M 3,3 l 1,0 0,1 -1,0 z M 4,3 l 1,0 0,1 -1,0 z M 6,3 l 1,0 0,1 -1,0 z M 9,3 l 1,0 0,1 -1,0 z M 10,3 l 1,0 0,1 -1,0 z M 12,3 l 1,0 0,1 -1,0 z M 14,3 l 1,0 0,1 -1,0 z M 15,3 l 1,0 0,1 -1,0 z M 16,3 l 1,0 0,1 -1,0 z M 17,3 l 1,0 0,1 -1,0 z M 20,3 l 1,0 0,1 -1,0 z M 21,3 l 1,0 0,1 -1,0 z M 22,3 l 1,0 0,1 -1,0 z M 25,3 l 1,0 0,1 -1,0 z M 26,3 l 1,0 0,1 -1,0 z M 27,3 l 1,0 0,1 -1,0 z M 29,3 l 1,0 0,1 -1,0 z M 30,3 l 1,0 0,1 -1,0 z M 31,3 l 1,0 0,1 -1,0 z M 32,3 l 1,0 0,1 -1,0 z M 34,3 l 1,0 0,1 -1,0 z M 35,3 l 1,0 0,1 -1,0 z M 36,3 l 1,0 0,1 -1,0 z M 37,3 l 1,0 0,1 -1,0 z M 39,3 l 1,0 0,1 -1,0 z M 42,3 l 1,0 0,1 -1,0 z M 44,3 l 1,0 0,1 -1,0 z M 45,3 l 1,0 0,1 -1,0 z M 46,3 l 1,0 0,1 -1,0 z M 48,3 l 1,0 0,1 -1,0 z M 0,4 l 1,0 0,1 -1,0 z M 2,4 l 1,0 0,1 -1,0 z M 3,4 l 1,0 0,1 -1,0 z M 4,4 l 1,0 0,1 -1,0 z M 6,4 l 1,0 0,1 -1,0 z M 9,4 l 1,0 0,1 -1,0 z M 12,4 l 1,0 0,1 -1,0 z M 14,4 l 1,0 0,1 -1,0 z M 16,4 l 1,0 0,1 -1,0 z M 18,4 l 1,0 0,1 -1,0 z M 19,4 l 1,0 0,1 -1,0 z M 20,4 l 1,0 0,1 -1,0 z M 21,4 l 1,0 0,1 -1,0 z M 22,4 l 1,0 0,1 -1,0 z M 23,4 l 1,0 0,1 -1,0 z M 24,4 l 1,0 0,1 -1,0 z M 25,4 l 1,0 0,1 -1,0 z M 26,4 l 1,0 0,1 -1,0 z M 27,4 l 1,0 0,1 -1,0 z M 28,4 l 1,0 0,1 -1,0 z M 30,4 l 1,0 0,1 -1,0 z M 33,4 l 1,0 0,1 -1,0 z M 34,4 l 1,0 0,1 -1,0 z M 36,4 l 1,0 0,1 -1,0 z M 37,4 l 1,0 0,1 -1,0 z M 42,4 l 1,0 0,1 -1,0 z M 44,4 l 1,0 0,1 -1,0 z M 45,4 l 1,0 0,1 -1,0 z M 46,4 l 1,0 0,1 -1,0 z M 48,4 l 1,0 0,1 -1,0 z M 0,5 l 1,0 0,1 -1,0 z M 6,5 l 1,0 0,1 -1,0 z M 8,5 l 1,0 0,1 -1,0 z M 9,5 l 1,0 0,1 -1,0 z M 10,5 l 1,0 0,1 -1,0 z M 12,5 l 1,0 0,1 -1,0 z M 13,5 l 1,0 0,1 -1,0 z M 14,5 l 1,0 0,1 -1,0 z M 18,5 l 1,0 0,1 -1,0 z M 19,5 l 1,0 0,1 -1,0 z M 21,5 l 1,0 0,1 -1,0 z M 22,5 l 1,0 0,1 -1,0 z M 26,5 l 1,0 0,1 -1,0 z M 31,5 l 1,0 0,1 -1,0 z M 33,5 l 1,0 0,1 -1,0 z M 34,5 l 1,0 0,1 -1,0 z M 38,5 l 1,0 0,1 -1,0 z M 42,5 l 1,0 0,1 -1,0 z M 48,5 l 1,0 0,1 -1,0 z M 0,6 l 1,0 0,1 -1,0 z M 1,6 l 1,0 0,1 -1,0 z M 2,6 l 1,0 0,1 -1,0 z M 3,6 l 1,0 0,1 -1,0 z M 4,6 l 1,0 0,1 -1,0 z M 5,6 l 1,0 0,1 -1,0 z M 6,6 l 1,0 0,1 -1,0 z M 8,6 l 1,0 0,1 -1,0 z M 10,6 l 1,0 0,1 -1,0 z M 12,6 l 1,0 0,1 -1,0 z M 14,6 l 1,0 0,1 -1,0 z M 16,6 l 1,0 0,1 -1,0 z M 18,6 l 1,0 0,1 -1,0 z M 20,6 l 1,0 0,1 -1,0 z M 22,6 l 1,0 0,1 -1,0 z M 24,6 l 1,0 0,1 -1,0 z M 26,6 l 1,0 0,1 -1,0 z M 28,6 l 1,0 0,1 -1,0 z M 30,6 l 1,0 0,1 -1,0 z M 32,6 l 1,0 0,1 -1,0 z M 34,6 l 1,0 0,1 -1,0 z M 36,6 l 1,0 0,1 -1,0 z M 38,6 l 1,0 0,1 -1,0 z M 40,6 l 1,0 0,1 -1,0 z M 42,6 l 1,0 0,1 -1,0 z M 43,6 l 1,0 0,1 -1,0 z M 44,6 l 1,0 0,1 -1,0 z M 45,6 l 1,0 0,1 -1,0 z M 46,6 l 1,0 0,1 -1,0 z M 47,6 l 1,0 0,1 -1,0 z M 48,6 l 1,0 0,1 -1,0 z M 8,7 l 1,0 0,1 -1,0 z M 11,7 l 1,0 0,1 -1,0 z M 13,7 l 1,0 0,1 -1,0 z M 14,7 l 1,0 0,1 -1,0 z M 15,7 l 1,0 0,1 -1,0 z M 17,7 l 1,0 0,1 -1,0 z M 18,7 l 1,0 0,1 -1,0 z M 20,7 l 1,0 0,1 -1,0 z M 22,7 l 1,0 0,1 -1,0 z M 26,7 l 1,0 0,1 -1,0 z M 27,7 l 1,0 0,1 -1,0 z M 28,7 l 1,0 0,1 -1,0 z M 29,7 l 1,0 0,1 -1,0 z M 30,7 l 1,0 0,1 -1,0 z M 32,7 l 1,0 0,1 -1,0 z M 33,7 l 1,0 0,1 -1,0 z M 34,7 l 1,0 0,1 -1,0 z M 36,7 l 1,0 0,1 -1,0 z M 38,7 l 1,0 0,1 -1,0 z M 39,7 l 1,0 0,1 -1,0 z M 40,7 l 1,0 0,1 -1,0 z M 2,8 l 1,0 0,1 -1,0 z M 3,8 l 1,0 0,1 -1,0 z M 4,8 l 1,0 0,1 -1,0 z M 6,8 l 1,0 0,1 -1,0 z M 8,8 l 1,0 0,1 -1,0 z M 9,8 l 1,0 0,1 -1,0 z M 11,8 l 1,0 0,1 -1,0 z M 12,8 l 1,0 0,1 -1,0 z M 14,8 l 1,0 0,1 -1,0 z M 16,8 l 1,0 0,1 -1,0 z M 18,8 l 1,0 0,1 -1,0 z M 20,8 l 1,0 0,1 -1,0 z M 22,8 l 1,0 0,1 -1,0 z M 23,8 l 1,0 0,1 -1,0 z M 24,8 l 1,0 0,1 -1,0 z M 25,8 l 1,0 0,1 -1,0 z M 26,8 l 1,0 0,1 -1,0 z M 27,8 l 1,0 0,1 -1,0 z M 28,8 l 1,0 0,1 -1,0 z M 29,8 l 1,0 0,1 -1,0 z M 30,8 l 1,0 0,1 -1,0 z M 31,8 l 1,0 0,1 -1,0 z M 34,8 l 1,0 0,1 -1,0 z M 35,8 l 1,0 0,1 -1,0 z M 37,8 l 1,0 0,1 -1,0 z M 38,8 l 1,0 0,1 -1,0 z M 40,8 l 1,0 0,1 -1,0 z M 41,8 l 1,0 0,1 -1,0 z M 42,8 l 1,0 0,1 -1,0 z M 43,8 l 1,0 0,1 -1,0 z M 46,8 l 1,0 0,1 -1,0 z M 47,8 l 1,0 0,1 -1,0 z M 48,8 l 1,0 0,1 -1,0 z M 0,9 l 1,0 0,1 -1,0 z M 1,9 l 1,0 0,1 -1,0 z M 2,9 l 1,0 0,1 -1,0 z M 3,9 l 1,0 0,1 -1,0 z M 4,9 l 1,0 0,1 -1,0 z M 9,9 l 1,0 0,1 -1,0 z M 11,9 l 1,0 0,1 -1,0 z M 12,9 l 1,0 0,1 -1,0 z M 17,9 l 1,0 0,1 -1,0 z M 18,9 l 1,0 0,1 -1,0 z M 19,9 l 1,0 0,1 -1,0 z M 25,9 l 1,0 0,1 -1,0 z M 26,9 l 1,0 0,1 -1,0 z M 27,9 l 1,0 0,1 -1,0 z M 28,9 l 1,0 0,1 -1,0 z M 29,9 l 1,0 0,1 -1,0 z M 30,9 l 1,0 0,1 -1,0 z M 31,9 l 1,0 0,1 -1,0 z M 33,9 l 1,0 0,1 -1,0 z M 34,9 l 1,0 0,1 -1,0 z M 37,9 l 1,0 0,1 -1,0 z M 41,9 l 1,0 0,1 -1,0 z M 42,9 l 1,0 0,1 -1,0 z M 43,9 l 1,0 0,1 -1,0 z M 45,9 l 1,0 0,1 -1,0 z M 46,9 l 1,0 0,1 -1,0 z M 48,9 l 1,0 0,1 -1,0 z M 2,10 l 1,0 0,1 -1,0 z M 3,10 l 1,0 0,1 -1,0 z M 6,10 l 1,0 0,1 -1,0 z M 9,10 l 1,0 0,1 -1,0 z M 11,10 l 1,0 0,1 -1,0 z M 14,10 l 1,0 0,1 -1,0 z M 19,10 l 1,0 0,1 -1,0 z M 20,10 l 1,0 0,1 -1,0 z M 21,10 l 1,0 0,1 -1,0 z M 24,10 l 1,0 0,1 -1,0 z M 29,10 l 1,0 0,1 -1,0 z M 32,10 l 1,0 0,1 -1,0 z M 33,10 l 1,0 0,1 -1,0 z M 34,10 l 1,0 0,1 -1,0 z M 35,10 l 1,0 0,1 -1,0 z M 37,10 l 1,0 0,1 -1,0 z M 38,10 l 1,0 0,1 -1,0 z M 41,10 l 1,0 0,1 -1,0 z M 46,10 l 1,0 0,1 -1,0 z M 48,10 l 1,0 0,1 -1,0 z M 0,11 l 1,0 0,1 -1,0 z M 1,11 l 1,0 0,1 -1,0 z M 4,11 l 1,0 0,1 -1,0 z M 7,11 l 1,0 0,1 -1,0 z M 11,11 l 1,0 0,1 -1,0 z M 13,11 l 1,0 0,1 -1,0 z M 14,11 l 1,0 0,1 -1,0 z M 18,11 l 1,0 0,1 -1,0 z M 20,11 l 1,0 0,1 -1,0 z M 21,11 l 1,0 0,1 -1,0 z M 22,11 l 1,0 0,1 -1,0 z M 24,11 l 1,0 0,1 -1,0 z M 25,11 l 1,0 0,1 -1,0 z M 33,11 l 1,0 0,1 -1,0 z M 34,11 l 1,0 0,1 -1,0 z M 35,11 l 1,0 0,1 -1,0 z M 39,11 l 1,0 0,1 -1,0 z M 40,11 l 1,0 0,1 -1,0 z M 42,11 l 1,0 0,1 -1,0 z M 45,11 l 1,0 0,1 -1,0 z M 47,11 l 1,0 0,1 -1,0 z M 0,12 l 1,0 0,1 -1,0 z M 1,12 l 1,0 0,1 -1,0 z M 4,12 l 1,0 0,1 -1,0 z M 5,12 l 1,0 0,1 -1,0 z M 6,12 l 1,0 0,1 -1,0 z M 8,12 l 1,0 0,1 -1,0 z M 9,12 l 1,0 0,1 -1,0 z M 12,12 l 1,0 0,1 -1,0 z M 13,12 l 1,0 0,1 -1,0 z M 14,12 l 1,0 0,1 -1,0 z M 18,12 l 1,0 0,1 -1,0 z M 20,12 l 1,0 0,1 -1,0 z M 23,12 l 1,0 0,1 -1,0 z M 24,12 l 1,0 0,1 -1,0 z M 25,12 l 1,0 0,1 -1,0 z M 26,12 l 1,0 0,1 -1,0 z M 27,12 l 1,0 0,1 -1,0 z M 31,12 l 1,0 0,1 -1,0 z M 32,12 l 1,0 0,1 -1,0 z M 34,12 l 1,0 0,1 -1,0 z M 35,12 l 1,0 0,1 -1,0 z M 36,12 l 1,0 0,1 -1,0 z M 37,12 l 1,0 0,1 -1,0 z M 38,12 l 1,0 0,1 -1,0 z M 39,12 l 1,0 0,1 -1,0 z M 40,12 l 1,0 0,1 -1,0 z M 41,12 l 1,0 0,1 -1,0 z M 43,12 l 1,0 0,1 -1,0 z M 45,12 l 1,0 0,1 -1,0 z M 0,13 l 1,0 0,1 -1,0 z M 3,13 l 1,0 0,1 -1,0 z M 8,13 l 1,0 0,1 -1,0 z M 10,13 l 1,0 0,1 -1,0 z M 13,13 l 1,0 0,1 -1,0 z M 16,13 l 1,0 0,1 -1,0 z M 18,13 l 1,0 0,1 -1,0 z M 22,13 l 1,0 0,1 -1,0 z M 23,13 l 1,0 0,1 -1,0 z M 24,13 l 1,0 0,1 -1,0 z M 25,13 l 1,0 0,1 -1,0 z M 27,13 l 1,0 0,1 -1,0 z M 28,13 l 1,0 0,1 -1,0 z M 29,13 l 1,0 0,1 -1,0 z M 30,13 l 1,0 0,1 -1,0 z M 31,13 l 1,0 0,1 -1,0 z M 32,13 l 1,0 0,1 -1,0 z M 35,13 l 1,0 0,1 -1,0 z M 39,13 l 1,0 0,1 -1,0 z M 42,13 l 1,0 0,1 -1,0 z M 43,13 l 1,0 0,1 -1,0 z M 44,13 l 1,0 0,1 -1,0 z M 45,13 l 1,0 0,1 -1,0 z M 48,13 l 1,0 0,1 -1,0 z M 0,14 l 1,0 0,1 -1,0 z M 2,14 l 1,0 0,1 -1,0 z M 5,14 l 1,0 0,1 -1,0 z M 6,14 l 1,0 0,1 -1,0 z M 7,14 l 1,0 0,1 -1,0 z M 8,14 l 1,0 0,1 -1,0 z M 12,14 l 1,0 0,1 -1,0 z M 13,14 l 1,0 0,1 -1,0 z M 14,14 l 1,0 0,1 -1,0 z M 17,14 l 1,0 0,1 -1,0 z M 20,14 l 1,0 0,1 -1,0 z M 22,14 l 1,0 0,1 -1,0 z M 23,14 l 1,0 0,1 -1,0 z M 27,14 l 1,0 0,1 -1,0 z M 29,14 l 1,0 0,1 -1,0 z M 30,14 l 1,0 0,1 -1,0 z M 32,14 l 1,0 0,1 -1,0 z M 34,14 l 1,0 0,1 -1,0 z M 36,14 l 1,0 0,1 -1,0 z M 38,14 l 1,0 0,1 -1,0 z M 39,14 l 1,0 0,1 -1,0 z M 40,14 l 1,0 0,1 -1,0 z M 41,14 l 1,0 0,1 -1,0 z M 42,14 l 1,0 0,1 -1,0 z M 44,14 l 1,0 0,1 -1,0 z M 47,14 l 1,0 0,1 -1,0 z M 48,14 l 1,0 0,1 -1,0 z M 0,15 l 1,0 0,1 -1,0 z M 4,15 l 1,0 0,1 -1,0 z M 7,15 l 1,0 0,1 -1,0 z M 9,15 l 1,0 0,1 -1,0 z M 10,15 l 1,0 0,1 -1,0 z M 13,15 l 1,0 0,1 -1,0 z M 14,15 l 1,0 0,1 -1,0 z M 17,15 l 1,0 0,1 -1,0 z M 18,15 l 1,0 0,1 -1,0 z M 19,15 l 1,0 0,1 -1,0 z M 20,15 l 1,0 0,1 -1,0 z M 21,15 l 1,0 0,1 -1,0 z M 23,15 l 1,0 0,1 -1,0 z M 26,15 l 1,0 0,1 -1,0 z M 28,15 l 1,0 0,1 -1,0 z M 30,15 l 1,0 0,1 -1,0 z M 31,15 l 1,0 0,1 -1,0 z M 32,15 l 1,0 0,1 -1,0 z M 33,15 l 1,0 0,1 -1,0 z M 39,15 l 1,0 0,1 -1,0 z M 40,15 l 1,0 0,1 -1,0 z M 41,15 l 1,0 0,1 -1,0 z M 45,15 l 1,0 0,1 -1,0 z M 47,15 l 1,0 0,1 -1,0 z M 0,16 l 1,0 0,1 -1,0 z M 2,16 l 1,0 0,1 -1,0 z M 5,16 l 1,0 0,1 -1,0 z M 6,16 l 1,0 0,1 -1,0 z M 8,16 l 1,0 0,1 -1,0 z M 9,16 l 1,0 0,1 -1,0 z M 10,16 l 1,0 0,1 -1,0 z M 11,16 l 1,0 0,1 -1,0 z M 15,16 l 1,0 0,1 -1,0 z M 20,16 l 1,0 0,1 -1,0 z M 24,16 l 1,0 0,1 -1,0 z M 25,16 l 1,0 0,1 -1,0 z M 27,16 l 1,0 0,1 -1,0 z M 29,16 l 1,0 0,1 -1,0 z M 31,16 l 1,0 0,1 -1,0 z M 32,16 l 1,0 0,1 -1,0 z M 35,16 l 1,0 0,1 -1,0 z M 37,16 l 1,0 0,1 -1,0 z M 39,16 l 1,0 0,1 -1,0 z M 44,16 l 1,0 0,1 -1,0 z M 48,16 l 1,0 0,1 -1,0 z M 1,17 l 1,0 0,1 -1,0 z M 3,17 l 1,0 0,1 -1,0 z M 7,17 l 1,0 0,1 -1,0 z M 9,17 l 1,0 0,1 -1,0 z M 10,17 l 1,0 0,1 -1,0 z M 11,17 l 1,0 0,1 -1,0 z M 13,17 l 1,0 0,1 -1,0 z M 14,17 l 1,0 0,1 -1,0 z M 15,17 l 1,0 0,1 -1,0 z M 16,17 l 1,0 0,1 -1,0 z M 17,17 l 1,0 0,1 -1,0 z M 19,17 l 1,0 0,1 -1,0 z M 20,17 l 1,0 0,1 -1,0 z M 21,17 l 1,0 0,1 -1,0 z M 23,17 l 1,0 0,1 -1,0 z M 25,17 l 1,0 0,1 -1,0 z M 29,17 l 1,0 0,1 -1,0 z M 30,17 l 1,0 0,1 -1,0 z M 31,17 l 1,0 0,1 -1,0 z M 33,17 l 1,0 0,1 -1,0 z M 35,17 l 1,0 0,1 -1,0 z M 36,17 l 1,0 0,1 -1,0 z M 40,17 l 1,0 0,1 -1,0 z M 41,17 l 1,0 0,1 -1,0 z M 44,17 l 1,0 0,1 -1,0 z M 45,17 l 1,0 0,1 -1,0 z M 46,17 l 1,0 0,1 -1,0 z M 0,18 l 1,0 0,1 -1,0 z M 3,18 l 1,0 0,1 -1,0 z M 4,18 l 1,0 0,1 -1,0 z M 6,18 l 1,0 0,1 -1,0 z M 7,18 l 1,0 0,1 -1,0 z M 9,18 l 1,0 0,1 -1,0 z M 11,18 l 1,0 0,1 -1,0 z M 16,18 l 1,0 0,1 -1,0 z M 17,18 l 1,0 0,1 -1,0 z M 18,18 l 1,0 0,1 -1,0 z M 19,18 l 1,0 0,1 -1,0 z M 26,18 l 1,0 0,1 -1,0 z M 27,18 l 1,0 0,1 -1,0 z M 28,18 l 1,0 0,1 -1,0 z M 29,18 l 1,0 0,1 -1,0 z M 31,18 l 1,0 0,1 -1,0 z M 32,18 l 1,0 0,1 -1,0 z M 37,18 l 1,0 0,1 -1,0 z M 39,18 l 1,0 0,1 -1,0 z M 40,18 l 1,0 0,1 -1,0 z M 42,18 l 1,0 0,1 -1,0 z M 45,18 l 1,0 0,1 -1,0 z M 48,18 l 1,0 0,1 -1,0 z M 1,19 l 1,0 0,1 -1,0 z M 4,19 l 1,0 0,1 -1,0 z M 7,19 l 1,0 0,1 -1,0 z M 8,19 l 1,0 0,1 -1,0 z M 9,19 l 1,0 0,1 -1,0 z M 10,19 l 1,0 0,1 -1,0 z M 12,19 l 1,0 0,1 -1,0 z M 13,19 l 1,0 0,1 -1,0 z M 14,19 l 1,0 0,1 -1,0 z M 15,19 l 1,0 0,1 -1,0 z M 17,19 l 1,0 0,1 -1,0 z M 21,19 l 1,0 0,1 -1,0 z M 23,19 l 1,0 0,1 -1,0 z M 29,19 l 1,0 0,1 -1,0 z M 31,19 l 1,0 0,1 -1,0 z M 33,19 l 1,0 0,1 -1,0 z M 34,19 l 1,0 0,1 -1,0 z M 35,19 l 1,0 0,1 -1,0 z M 37,19 l 1,0 0,1 -1,0 z M 38,19 l 1,0 0,1 -1,0 z M 40,19 l 1,0 0,1 -1,0 z M 42,19 l 1,0 0,1 -1,0 z M 43,19 l 1,0 0,1 -1,0 z M 44,19 l 1,0 0,1 -1,0 z M 48,19 l 1,0 0,1 -1,0 z M 1,20 l 1,0 0,1 -1,0 z M 2,20 l 1,0 0,1 -1,0 z M 3,20 l 1,0 0,1 -1,0 z M 4,20 l 1,0 0,1 -1,0 z M 5,20 l 1,0 0,1 -1,0 z M 6,20 l 1,0 0,1 -1,0 z M 9,20 l 1,0 0,1 -1,0 z M 10,20 l 1,0 0,1 -1,0 z M 13,20 l 1,0 0,1 -1,0 z M 14,20 l 1,0 0,1 -1,0 z M 16,20 l 1,0 0,1 -1,0 z M 17,20 l 1,0 0,1 -1,0 z M 19,20 l 1,0 0,1 -1,0 z M 23,20 l 1,0 0,1 -1,0 z M 25,20 l 1,0 0,1 -1,0 z M 29,20 l 1,0 0,1 -1,0 z M 30,20 l 1,0 0,1 -1,0 z M 31,20 l 1,0 0,1 -1,0 z M 35,20 l 1,0 0,1 -1,0 z M 36,20 l 1,0 0,1 -1,0 z M 37,20 l 1,0 0,1 -1,0 z M 38,20 l 1,0 0,1 -1,0 z M 42,20 l 1,0 0,1 -1,0 z M 43,20 l 1,0 0,1 -1,0 z M 46,20 l 1,0 0,1 -1,0 z M 48,20 l 1,0 0,1 -1,0 z M 1,21 l 1,0 0,1 -1,0 z M 2,21 l 1,0 0,1 -1,0 z M 4,21 l 1,0 0,1 -1,0 z M 5,21 l 1,0 0,1 -1,0 z M 10,21 l 1,0 0,1 -1,0 z M 11,21 l 1,0 0,1 -1,0 z M 12,21 l 1,0 0,1 -1,0 z M 13,21 l 1,0 0,1 -1,0 z M 14,21 l 1,0 0,1 -1,0 z M 20,21 l 1,0 0,1 -1,0 z M 22,21 l 1,0 0,1 -1,0 z M 24,21 l 1,0 0,1 -1,0 z M 25,21 l 1,0 0,1 -1,0 z M 26,21 l 1,0 0,1 -1,0 z M 30,21 l 1,0 0,1 -1,0 z M 31,21 l 1,0 0,1 -1,0 z M 35,21 l 1,0 0,1 -1,0 z M 39,21 l 1,0 0,1 -1,0 z M 40,21 l 1,0 0,1 -1,0 z M 41,21 l 1,0 0,1 -1,0 z M 42,21 l 1,0 0,1 -1,0 z M 45,21 l 1,0 0,1 -1,0 z M 0,22 l 1,0 0,1 -1,0 z M 1,22 l 1,0 0,1 -1,0 z M 2,22 l 1,0 0,1 -1,0 z M 3,22 l 1,0 0,1 -1,0 z M 4,22 l 1,0 0,1 -1,0 z M 5,22 l 1,0 0,1 -1,0 z M 6,22 l 1,0 0,1 -1,0 z M 7,22 l 1,0 0,1 -1,0 z M 8,22 l 1,0 0,1 -1,0 z M 10,22 l 1,0 0,1 -1,0 z M 13,22 l 1,0 0,1 -1,0 z M 15,22 l 1,0 0,1 -1,0 z M 17,22 l 1,0 0,1 -1,0 z M 18,22 l 1,0 0,1 -1,0 z M 20,22 l 1,0 0,1 -1,0 z M 21,22 l 1,0 0,1 -1,0 z M 22,22 l 1,0 0,1 -1,0 z M 23,22 l 1,0 0,1 -1,0 z M 24,22 l 1,0 0,1 -1,0 z M 25,22 l 1,0 0,1 -1,0 z M 26,22 l 1,0 0,1 -1,0 z M 27,22 l 1,0 0,1 -1,0 z M 29,22 l 1,0 0,1 -1,0 z M 30,22 l 1,0 0,1 -1,0 z M 31,22 l 1,0 0,1 -1,0 z M 33,22 l 1,0 0,1 -1,0 z M 34,22 l 1,0 0,1 -1,0 z M 36,22 l 1,0 0,1 -1,0 z M 38,22 l 1,0 0,1 -1,0 z M 40,22 l 1,0 0,1 -1,0 z M 41,22 l 1,0 0,1 -1,0 z M 42,22 l 1,0 0,1 -1,0 z M 43,22 l 1,0 0,1 -1,0 z M 44,22 l 1,0 0,1 -1,0 z M 45,22 l 1,0 0,1 -1,0 z M 47,22 l 1,0 0,1 -1,0 z M 48,22 l 1,0 0,1 -1,0 z M 1,23 l 1,0 0,1 -1,0 z M 4,23 l 1,0 0,1 -1,0 z M 8,23 l 1,0 0,1 -1,0 z M 9,23 l 1,0 0,1 -1,0 z M 12,23 l 1,0 0,1 -1,0 z M 13,23 l 1,0 0,1 -1,0 z M 14,23 l 1,0 0,1 -1,0 z M 15,23 l 1,0 0,1 -1,0 z M 16,23 l 1,0 0,1 -1,0 z M 17,23 l 1,0 0,1 -1,0 z M 18,23 l 1,0 0,1 -1,0 z M 21,23 l 1,0 0,1 -1,0 z M 22,23 l 1,0 0,1 -1,0 z M 26,23 l 1,0 0,1 -1,0 z M 29,23 l 1,0 0,1 -1,0 z M 33,23 l 1,0 0,1 -1,0 z M 40,23 l 1,0 0,1 -1,0 z M 44,23 l 1,0 0,1 -1,0 z M 46,23 l 1,0 0,1 -1,0 z M 47,23 l 1,0 0,1 -1,0 z M 48,23 l 1,0 0,1 -1,0 z M 0,24 l 1,0 0,1 -1,0 z M 3,24 l 1,0 0,1 -1,0 z M 4,24 l 1,0 0,1 -1,0 z M 6,24 l 1,0 0,1 -1,0 z M 8,24 l 1,0 0,1 -1,0 z M 12,24 l 1,0 0,1 -1,0 z M 15,24 l 1,0 0,1 -1,0 z M 17,24 l 1,0 0,1 -1,0 z M 18,24 l 1,0 0,1 -1,0 z M 22,24 l 1,0 0,1 -1,0 z M 24,24 l 1,0 0,1 -1,0 z M 26,24 l 1,0 0,1 -1,0 z M 27,24 l 1,0 0,1 -1,0 z M 28,24 l 1,0 0,1 -1,0 z M 29,24 l 1,0 0,1 -1,0 z M 30,24 l 1,0 0,1 -1,0 z M 31,24 l 1,0 0,1 -1,0 z M 32,24 l 1,0 0,1 -1,0 z M 34,24 l 1,0 0,1 -1,0 z M 37,24 l 1,0 0,1 -1,0 z M 38,24 l 1,0 0,1 -1,0 z M 39,24 l 1,0 0,1 -1,0 z M 40,24 l 1,0 0,1 -1,0 z M 42,24 l 1,0 0,1 -1,0 z M 44,24 l 1,0 0,1 -1,0 z M 45,24 l 1,0 0,1 -1,0 z M 47,24 l 1,0 0,1 -1,0 z M 1,25 l 1,0 0,1 -1,0 z M 2,25 l 1,0 0,1 -1,0 z M 4,25 l 1,0 0,1 -1,0 z M 8,25 l 1,0 0,1 -1,0 z M 10,25 l 1,0 0,1 -1,0 z M 11,25 l 1,0 0,1 -1,0 z M 12,25 l 1,0 0,1 -1,0 z M 17,25 l 1,0 0,1 -1,0 z M 21,25 l 1,0 0,1 -1,0 z M 22,25 l 1,0 0,1 -1,0 z M 26,25 l 1,0 0,1 -1,0 z M 32,25 l 1,0 0,1 -1,0 z M 33,25 l 1,0 0,1 -1,0 z M 34,25 l 1,0 0,1 -1,0 z M 35,25 l 1,0 0,1 -1,0 z M 40,25 l 1,0 0,1 -1,0 z M 44,25 l 1,0 0,1 -1,0 z M 45,25 l 1,0 0,1 -1,0 z M 46,25 l 1,0 0,1 -1,0 z M 48,25 l 1,0 0,1 -1,0 z M 2,26 l 1,0 0,1 -1,0 z M 3,26 l 1,0 0,1 -1,0 z M 4,26 l 1,0 0,1 -1,0 z M 5,26 l 1,0 0,1 -1,0 z M 6,26 l 1,0 0,1 -1,0 z M 7,26 l 1,0 0,1 -1,0 z M 8,26 l 1,0 0,1 -1,0 z M 10,26 l 1,0 0,1 -1,0 z M 11,26 l 1,0 0,1 -1,0 z M 16,26 l 1,0 0,1 -1,0 z M 17,26 l 1,0 0,1 -1,0 z M 18,26 l 1,0 0,1 -1,0 z M 19,26 l 1,0 0,1 -1,0 z M 21,26 l 1,0 0,1 -1,0 z M 22,26 l 1,0 0,1 -1,0 z M 23,26 l 1,0 0,1 -1,0 z M 24,26 l 1,0 0,1 -1,0 z M 25,26 l 1,0 0,1 -1,0 z M 26,26 l 1,0 0,1 -1,0 z M 28,26 l 1,0 0,1 -1,0 z M 31,26 l 1,0 0,1 -1,0 z M 32,26 l 1,0 0,1 -1,0 z M 33,26 l 1,0 0,1 -1,0 z M 34,26 l 1,0 0,1 -1,0 z M 37,26 l 1,0 0,1 -1,0 z M 38,26 l 1,0 0,1 -1,0 z M 39,26 l 1,0 0,1 -1,0 z M 40,26 l 1,0 0,1 -1,0 z M 41,26 l 1,0 0,1 -1,0 z M 42,26 l 1,0 0,1 -1,0 z M 43,26 l 1,0 0,1 -1,0 z M 44,26 l 1,0 0,1 -1,0 z M 46,26 l 1,0 0,1 -1,0 z M 47,26 l 1,0 0,1 -1,0 z M 2,27 l 1,0 0,1 -1,0 z M 4,27 l 1,0 0,1 -1,0 z M 5,27 l 1,0 0,1 -1,0 z M 8,27 l 1,0 0,1 -1,0 z M 10,27 l 1,0 0,1 -1,0 z M 11,27 l 1,0 0,1 -1,0 z M 15,27 l 1,0 0,1 -1,0 z M 19,27 l 1,0 0,1 -1,0 z M 20,27 l 1,0 0,1 -1,0 z M 21,27 l 1,0 0,1 -1,0 z M 22,27 l 1,0 0,1 -1,0 z M 27,27 l 1,0 0,1 -1,0 z M 33,27 l 1,0 0,1 -1,0 z M 38,27 l 1,0 0,1 -1,0 z M 40,27 l 1,0 0,1 -1,0 z M 41,27 l 1,0 0,1 -1,0 z M 43,27 l 1,0 0,1 -1,0 z M 6,28 l 1,0 0,1 -1,0 z M 7,28 l 1,0 0,1 -1,0 z M 9,28 l 1,0 0,1 -1,0 z M 10,28 l 1,0 0,1 -1,0 z M 12,28 l 1,0 0,1 -1,0 z M 15,28 l 1,0 0,1 -1,0 z M 16,28 l 1,0 0,1 -1,0 z M 19,28 l 1,0 0,1 -1,0 z M 20,28 l 1,0 0,1 -1,0 z M 21,28 l 1,0 0,1 -1,0 z M 22,28 l 1,0 0,1 -1,0 z M 25,28 l 1,0 0,1 -1,0 z M 28,28 l 1,0 0,1 -1,0 z M 30,28 l 1,0 0,1 -1,0 z M 34,28 l 1,0 0,1 -1,0 z M 35,28 l 1,0 0,1 -1,0 z M 36,28 l 1,0 0,1 -1,0 z M 37,28 l 1,0 0,1 -1,0 z M 38,28 l 1,0 0,1 -1,0 z M 39,28 l 1,0 0,1 -1,0 z M 40,28 l 1,0 0,1 -1,0 z M 43,28 l 1,0 0,1 -1,0 z M 46,28 l 1,0 0,1 -1,0 z M 47,28 l 1,0 0,1 -1,0 z M 4,29 l 1,0 0,1 -1,0 z M 7,29 l 1,0 0,1 -1,0 z M 10,29 l 1,0 0,1 -1,0 z M 12,29 l 1,0 0,1 -1,0 z M 13,29 l 1,0 0,1 -1,0 z M 14,29 l 1,0 0,1 -1,0 z M 16,29 l 1,0 0,1 -1,0 z M 17,29 l 1,0 0,1 -1,0 z M 18,29 l 1,0 0,1 -1,0 z M 19,29 l 1,0 0,1 -1,0 z M 20,29 l 1,0 0,1 -1,0 z M 21,29 l 1,0 0,1 -1,0 z M 22,29 l 1,0 0,1 -1,0 z M 25,29 l 1,0 0,1 -1,0 z M 27,29 l 1,0 0,1 -1,0 z M 29,29 l 1,0 0,1 -1,0 z M 35,29 l 1,0 0,1 -1,0 z M 38,29 l 1,0 0,1 -1,0 z M 45,29 l 1,0 0,1 -1,0 z M 46,29 l 1,0 0,1 -1,0 z M 47,29 l 1,0 0,1 -1,0 z M 0,30 l 1,0 0,1 -1,0 z M 1,30 l 1,0 0,1 -1,0 z M 6,30 l 1,0 0,1 -1,0 z M 8,30 l 1,0 0,1 -1,0 z M 10,30 l 1,0 0,1 -1,0 z M 11,30 l 1,0 0,1 -1,0 z M 12,30 l 1,0 0,1 -1,0 z M 13,30 l 1,0 0,1 -1,0 z M 14,30 l 1,0 0,1 -1,0 z M 16,30 l 1,0 0,1 -1,0 z M 18,30 l 1,0 0,1 -1,0 z M 24,30 l 1,0 0,1 -1,0 z M 27,30 l 1,0 0,1 -1,0 z M 32,30 l 1,0 0,1 -1,0 z M 34,30 l 1,0 0,1 -1,0 z M 36,30 l 1,0 0,1 -1,0 z M 43,30 l 1,0 0,1 -1,0 z M 46,30 l 1,0 0,1 -1,0 z M 47,30 l 1,0 0,1 -1,0 z M 48,30 l 1,0 0,1 -1,0 z M 2,31 l 1,0 0,1 -1,0 z M 8,31 l 1,0 0,1 -1,0 z M 10,31 l 1,0 0,1 -1,0 z M 13,31 l 1,0 0,1 -1,0 z M 14,31 l 1,0 0,1 -1,0 z M 15,31 l 1,0 0,1 -1,0 z M 17,31 l 1,0 0,1 -1,0 z M 20,31 l 1,0 0,1 -1,0 z M 21,31 l 1,0 0,1 -1,0 z M 23,31 l 1,0 0,1 -1,0 z M 24,31 l 1,0 0,1 -1,0 z M 26,31 l 1,0 0,1 -1,0 z M 27,31 l 1,0 0,1 -1,0 z M 29,31 l 1,0 0,1 -1,0 z M 30,31 l 1,0 0,1 -1,0 z M 31,31 l 1,0 0,1 -1,0 z M 33,31 l 1,0 0,1 -1,0 z M 34,31 l 1,0 0,1 -1,0 z M 35,31 l 1,0 0,1 -1,0 z M 36,31 l 1,0 0,1 -1,0 z M 38,31 l 1,0 0,1 -1,0 z M 40,31 l 1,0 0,1 -1,0 z M 47,31 l 1,0 0,1 -1,0 z M 1,32 l 1,0 0,1 -1,0 z M 2,32 l 1,0 0,1 -1,0 z M 3,32 l 1,0 0,1 -1,0 z M 5,32 l 1,0 0,1 -1,0 z M 6,32 l 1,0 0,1 -1,0 z M 7,32 l 1,0 0,1 -1,0 z M 8,32 l 1,0 0,1 -1,0 z M 9,32 l 1,0 0,1 -1,0 z M 10,32 l 1,0 0,1 -1,0 z M 13,32 l 1,0 0,1 -1,0 z M 14,32 l 1,0 0,1 -1,0 z M 15,32 l 1,0 0,1 -1,0 z M 16,32 l 1,0 0,1 -1,0 z M 18,32 l 1,0 0,1 -1,0 z M 22,32 l 1,0 0,1 -1,0 z M 23,32 l 1,0 0,1 -1,0 z M 24,32 l 1,0 0,1 -1,0 z M 26,32 l 1,0 0,1 -1,0 z M 27,32 l 1,0 0,1 -1,0 z M 28,32 l 1,0 0,1 -1,0 z M 29,32 l 1,0 0,1 -1,0 z M 30,32 l 1,0 0,1 -1,0 z M 34,32 l 1,0 0,1 -1,0 z M 36,32 l 1,0 0,1 -1,0 z M 37,32 l 1,0 0,1 -1,0 z M 38,32 l 1,0 0,1 -1,0 z M 39,32 l 1,0 0,1 -1,0 z M 40,32 l 1,0 0,1 -1,0 z M 43,32 l 1,0 0,1 -1,0 z M 44,32 l 1,0 0,1 -1,0 z M 45,32 l 1,0 0,1 -1,0 z M 46,32 l 1,0 0,1 -1,0 z M 48,32 l 1,0 0,1 -1,0 z M 4,33 l 1,0 0,1 -1,0 z M 9,33 l 1,0 0,1 -1,0 z M 10,33 l 1,0 0,1 -1,0 z M 11,33 l 1,0 0,1 -1,0 z M 13,33 l 1,0 0,1 -1,0 z M 16,33 l 1,0 0,1 -1,0 z M 20,33 l 1,0 0,1 -1,0 z M 21,33 l 1,0 0,1 -1,0 z M 22,33 l 1,0 0,1 -1,0 z M 28,33 l 1,0 0,1 -1,0 z M 29,33 l 1,0 0,1 -1,0 z M 31,33 l 1,0 0,1 -1,0 z M 33,33 l 1,0 0,1 -1,0 z M 34,33 l 1,0 0,1 -1,0 z M 35,33 l 1,0 0,1 -1,0 z M 36,33 l 1,0 0,1 -1,0 z M 41,33 l 1,0 0,1 -1,0 z M 45,33 l 1,0 0,1 -1,0 z M 46,33 l 1,0 0,1 -1,0 z M 47,33 l 1,0 0,1 -1,0 z M 2,34 l 1,0 0,1 -1,0 z M 3,34 l 1,0 0,1 -1,0 z M 4,34 l 1,0 0,1 -1,0 z M 6,34 l 1,0 0,1 -1,0 z M 8,34 l 1,0 0,1 -1,0 z M 9,34 l 1,0 0,1 -1,0 z M 10,34 l 1,0 0,1 -1,0 z M 12,34 l 1,0 0,1 -1,0 z M 13,34 l 1,0 0,1 -1,0 z M 14,34 l 1,0 0,1 -1,0 z M 15,34 l 1,0 0,1 -1,0 z M 17,34 l 1,0 0,1 -1,0 z M 21,34 l 1,0 0,1 -1,0 z M 22,34 l 1,0 0,1 -1,0 z M 24,34 l 1,0 0,1 -1,0 z M 25,34 l 1,0 0,1 -1,0 z M 26,34 l 1,0 0,1 -1,0 z M 28,34 l 1,0 0,1 -1,0 z M 29,34 l 1,0 0,1 -1,0 z M 30,34 l 1,0 0,1 -1,0 z M 33,34 l 1,0 0,1 -1,0 z M 36,34 l 1,0 0,1 -1,0 z M 38,34 l 1,0 0,1 -1,0 z M 39,34 l 1,0 0,1 -1,0 z M 43,34 l 1,0 0,1 -1,0 z M 46,34 l 1,0 0,1 -1,0 z M 0,35 l 1,0 0,1 -1,0 z M 2,35 l 1,0 0,1 -1,0 z M 3,35 l 1,0 0,1 -1,0 z M 4,35 l 1,0 0,1 -1,0 z M 5,35 l 1,0 0,1 -1,0 z M 7,35 l 1,0 0,1 -1,0 z M 8,35 l 1,0 0,1 -1,0 z M 9,35 l 1,0 0,1 -1,0 z M 11,35 l 1,0 0,1 -1,0 z M 12,35 l 1,0 0,1 -1,0 z M 13,35 l 1,0 0,1 -1,0 z M 15,35 l 1,0 0,1 -1,0 z M 16,35 l 1,0 0,1 -1,0 z M 17,35 l 1,0 0,1 -1,0 z M 20,35 l 1,0 0,1 -1,0 z M 22,35 l 1,0 0,1 -1,0 z M 23,35 l 1,0 0,1 -1,0 z M 24,35 l 1,0 0,1 -1,0 z M 28,35 l 1,0 0,1 -1,0 z M 30,35 l 1,0 0,1 -1,0 z M 31,35 l 1,0 0,1 -1,0 z M 33,35 l 1,0 0,1 -1,0 z M 35,35 l 1,0 0,1 -1,0 z M 36,35 l 1,0 0,1 -1,0 z M 39,35 l 1,0 0,1 -1,0 z M 42,35 l 1,0 0,1 -1,0 z M 45,35 l 1,0 0,1 -1,0 z M 47,35 l 1,0 0,1 -1,0 z M 1,36 l 1,0 0,1 -1,0 z M 3,36 l 1,0 0,1 -1,0 z M 4,36 l 1,0 0,1 -1,0 z M 6,36 l 1,0 0,1 -1,0 z M 7,36 l 1,0 0,1 -1,0 z M 11,36 l 1,0 0,1 -1,0 z M 12,36 l 1,0 0,1 -1,0 z M 15,36 l 1,0 0,1 -1,0 z M 20,36 l 1,0 0,1 -1,0 z M 21,36 l 1,0 0,1 -1,0 z M 24,36 l 1,0 0,1 -1,0 z M 25,36 l 1,0 0,1 -1,0 z M 26,36 l 1,0 0,1 -1,0 z M 28,36 l 1,0 0,1 -1,0 z M 29,36 l 1,0 0,1 -1,0 z M 32,36 l 1,0 0,1 -1,0 z M 34,36 l 1,0 0,1 -1,0 z M 36,36 l 1,0 0,1 -1,0 z M 37,36 l 1,0 0,1 -1,0 z M 40,36 l 1,0 0,1 -1,0 z M 44,36 l 1,0 0,1 -1,0 z M 45,36 l 1,0 0,1 -1,0 z M 46,36 l 1,0 0,1 -1,0 z M 1,37 l 1,0 0,1 -1,0 z M 2,37 l 1,0 0,1 -1,0 z M 3,37 l 1,0 0,1 -1,0 z M 7,37 l 1,0 0,1 -1,0 z M 8,37 l 1,0 0,1 -1,0 z M 9,37 l 1,0 0,1 -1,0 z M 10,37 l 1,0 0,1 -1,0 z M 11,37 l 1,0 0,1 -1,0 z M 12,37 l 1,0 0,1 -1,0 z M 13,37 l 1,0 0,1 -1,0 z M 14,37 l 1,0 0,1 -1,0 z M 15,37 l 1,0 0,1 -1,0 z M 18,37 l 1,0 0,1 -1,0 z M 21,37 l 1,0 0,1 -1,0 z M 23,37 l 1,0 0,1 -1,0 z M 24,37 l 1,0 0,1 -1,0 z M 26,37 l 1,0 0,1 -1,0 z M 29,37 l 1,0 0,1 -1,0 z M 30,37 l 1,0 0,1 -1,0 z M 31,37 l 1,0 0,1 -1,0 z M 32,37 l 1,0 0,1 -1,0 z M 33,37 l 1,0 0,1 -1,0 z M 34,37 l 1,0 0,1 -1,0 z M 35,37 l 1,0 0,1 -1,0 z M 37,37 l 1,0 0,1 -1,0 z M 38,37 l 1,0 0,1 -1,0 z M 39,37 l 1,0 0,1 -1,0 z M 41,37 l 1,0 0,1 -1,0 z M 42,37 l 1,0 0,1 -1,0 z M 43,37 l 1,0 0,1 -1,0 z M 46,37 l 1,0 0,1 -1,0 z M 47,37 l 1,0 0,1 -1,0 z M 1,38 l 1,0 0,1 -1,0 z M 5,38 l 1,0 0,1 -1,0 z M 6,38 l 1,0 0,1 -1,0 z M 8,38 l 1,0 0,1 -1,0 z M 10,38 l 1,0 0,1 -1,0 z M 12,38 l 1,0 0,1 -1,0 z M 13,38 l 1,0 0,1 -1,0 z M 15,38 l 1,0 0,1 -1,0 z M 16,38 l 1,0 0,1 -1,0 z M 17,38 l 1,0 0,1 -1,0 z M 18,38 l 1,0 0,1 -1,0 z M 20,38 l 1,0 0,1 -1,0 z M 21,38 l 1,0 0,1 -1,0 z M 25,38 l 1,0 0,1 -1,0 z M 28,38 l 1,0 0,1 -1,0 z M 30,38 l 1,0 0,1 -1,0 z M 32,38 l 1,0 0,1 -1,0 z M 33,38 l 1,0 0,1 -1,0 z M 34,38 l 1,0 0,1 -1,0 z M 38,38 l 1,0 0,1 -1,0 z M 39,38 l 1,0 0,1 -1,0 z M 40,38 l 1,0 0,1 -1,0 z M 41,38 l 1,0 0,1 -1,0 z M 43,38 l 1,0 0,1 -1,0 z M 44,38 l 1,0 0,1 -1,0 z M 45,38 l 1,0 0,1 -1,0 z M 46,38 l 1,0 0,1 -1,0 z M 47,38 l 1,0 0,1 -1,0 z M 48,38 l 1,0 0,1 -1,0 z M 1,39 l 1,0 0,1 -1,0 z M 2,39 l 1,0 0,1 -1,0 z M 3,39 l 1,0 0,1 -1,0 z M 8,39 l 1,0 0,1 -1,0 z M 11,39 l 1,0 0,1 -1,0 z M 14,39 l 1,0 0,1 -1,0 z M 17,39 l 1,0 0,1 -1,0 z M 18,39 l 1,0 0,1 -1,0 z M 20,39 l 1,0 0,1 -1,0 z M 24,39 l 1,0 0,1 -1,0 z M 26,39 l 1,0 0,1 -1,0 z M 27,39 l 1,0 0,1 -1,0 z M 28,39 l 1,0 0,1 -1,0 z M 29,39 l 1,0 0,1 -1,0 z M 30,39 l 1,0 0,1 -1,0 z M 32,39 l 1,0 0,1 -1,0 z M 34,39 l 1,0 0,1 -1,0 z M 37,39 l 1,0 0,1 -1,0 z M 38,39 l 1,0 0,1 -1,0 z M 41,39 l 1,0 0,1 -1,0 z M 46,39 l 1,0 0,1 -1,0 z M 47,39 l 1,0 0,1 -1,0 z M 48,39 l 1,0 0,1 -1,0 z M 0,40 l 1,0 0,1 -1,0 z M 1,40 l 1,0 0,1 -1,0 z M 2,40 l 1,0 0,1 -1,0 z M 6,40 l 1,0 0,1 -1,0 z M 8,40 l 1,0 0,1 -1,0 z M 13,40 l 1,0 0,1 -1,0 z M 14,40 l 1,0 0,1 -1,0 z M 15,40 l 1,0 0,1 -1,0 z M 20,40 l 1,0 0,1 -1,0 z M 22,40 l 1,0 0,1 -1,0 z M 23,40 l 1,0 0,1 -1,0 z M 24,40 l 1,0 0,1 -1,0 z M 25,40 l 1,0 0,1 -1,0 z M 26,40 l 1,0 0,1 -1,0 z M 28,40 l 1,0 0,1 -1,0 z M 29,40 l 1,0 0,1 -1,0 z M 31,40 l 1,0 0,1 -1,0 z M 33,40 l 1,0 0,1 -1,0 z M 34,40 l 1,0 0,1 -1,0 z M 36,40 l 1,0 0,1 -1,0 z M 38,40 l 1,0 0,1 -1,0 z M 39,40 l 1,0 0,1 -1,0 z M 40,40 l 1,0 0,1 -1,0 z M 41,40 l 1,0 0,1 -1,0 z M 42,40 l 1,0 0,1 -1,0 z M 43,40 l 1,0 0,1 -1,0 z M 44,40 l 1,0 0,1 -1,0 z M 45,40 l 1,0 0,1 -1,0 z M 48,40 l 1,0 0,1 -1,0 z M 8,41 l 1,0 0,1 -1,0 z M 9,41 l 1,0 0,1 -1,0 z M 14,41 l 1,0 0,1 -1,0 z M 15,41 l 1,0 0,1 -1,0 z M 16,41 l 1,0 0,1 -1,0 z M 17,41 l 1,0 0,1 -1,0 z M 18,41 l 1,0 0,1 -1,0 z M 20,41 l 1,0 0,1 -1,0 z M 21,41 l 1,0 0,1 -1,0 z M 22,41 l 1,0 0,1 -1,0 z M 26,41 l 1,0 0,1 -1,0 z M 27,41 l 1,0 0,1 -1,0 z M 28,41 l 1,0 0,1 -1,0 z M 31,41 l 1,0 0,1 -1,0 z M 32,41 l 1,0 0,1 -1,0 z M 34,41 l 1,0 0,1 -1,0 z M 35,41 l 1,0 0,1 -1,0 z M 37,41 l 1,0 0,1 -1,0 z M 38,41 l 1,0 0,1 -1,0 z M 40,41 l 1,0 0,1 -1,0 z M 44,41 l 1,0 0,1 -1,0 z M 47,41 l 1,0 0,1 -1,0 z M 48,41 l 1,0 0,1 -1,0 z M 0,42 l 1,0 0,1 -1,0 z M 1,42 l 1,0 0,1 -1,0 z M 2,42 l 1,0 0,1 -1,0 z M 3,42 l 1,0 0,1 -1,0 z M 4,42 l 1,0 0,1 -1,0 z M 5,42 l 1,0 0,1 -1,0 z M 6,42 l 1,0 0,1 -1,0 z M 10,42 l 1,0 0,1 -1,0 z M 12,42 l 1,0 0,1 -1,0 z M 13,42 l 1,0 0,1 -1,0 z M 18,42 l 1,0 0,1 -1,0 z M 20,42 l 1,0 0,1 -1,0 z M 22,42 l 1,0 0,1 -1,0 z M 24,42 l 1,0 0,1 -1,0 z M 26,42 l 1,0 0,1 -1,0 z M 27,42 l 1,0 0,1 -1,0 z M 33,42 l 1,0 0,1 -1,0 z M 36,42 l 1,0 0,1 -1,0 z M 40,42 l 1,0 0,1 -1,0 z M 42,42 l 1,0 0,1 -1,0 z M 44,42 l 1,0 0,1 -1,0 z M 45,42 l 1,0 0,1 -1,0 z M 48,42 l 1,0 0,1 -1,0 z M 0,43 l 1,0 0,1 -1,0 z M 6,43 l 1,0 0,1 -1,0 z M 9,43 l 1,0 0,1 -1,0 z M 11,43 l 1,0 0,1 -1,0 z M 16,43 l 1,0 0,1 -1,0 z M 21,43 l 1,0 0,1 -1,0 z M 22,43 l 1,0 0,1 -1,0 z M 26,43 l 1,0 0,1 -1,0 z M 27,43 l 1,0 0,1 -1,0 z M 29,43 l 1,0 0,1 -1,0 z M 30,43 l 1,0 0,1 -1,0 z M 32,43 l 1,0 0,1 -1,0 z M 33,43 l 1,0 0,1 -1,0 z M 36,43 l 1,0 0,1 -1,0 z M 37,43 l 1,0 0,1 -1,0 z M 38,43 l 1,0 0,1 -1,0 z M 39,43 l 1,0 0,1 -1,0 z M 40,43 l 1,0 0,1 -1,0 z M 44,43 l 1,0 0,1 -1,0 z M 47,43 l 1,0 0,1 -1,0 z M 48,43 l 1,0 0,1 -1,0 z M 0,44 l 1,0 0,1 -1,0 z M 2,44 l 1,0 0,1 -1,0 z M 3,44 l 1,0 0,1 -1,0 z M 4,44 l 1,0 0,1 -1,0 z M 6,44 l 1,0 0,1 -1,0 z M 8,44 l 1,0 0,1 -1,0 z M 11,44 l 1,0 0,1 -1,0 z M 14,44 l 1,0 0,1 -1,0 z M 16,44 l 1,0 0,1 -1,0 z M 17,44 l 1,0 0,1 -1,0 z M 18,44 l 1,0 0,1 -1,0 z M 20,44 l 1,0 0,1 -1,0 z M 21,44 l 1,0 0,1 -1,0 z M 22,44 l 1,0 0,1 -1,0 z M 23,44 l 1,0 0,1 -1,0 z M 24,44 l 1,0 0,1 -1,0 z M 25,44 l 1,0 0,1 -1,0 z M 26,44 l 1,0 0,1 -1,0 z M 28,44 l 1,0 0,1 -1,0 z M 31,44 l 1,0 0,1 -1,0 z M 33,44 l 1,0 0,1 -1,0 z M 34,44 l 1,0 0,1 -1,0 z M 35,44 l 1,0 0,1 -1,0 z M 36,44 l 1,0 0,1 -1,0 z M 37,44 l 1,0 0,1 -1,0 z M 38,44 l 1,0 0,1 -1,0 z M 39,44 l 1,0 0,1 -1,0 z M 40,44 l 1,0 0,1 -1,0 z M 41,44 l 1,0 0,1 -1,0 z M 42,44 l 1,0 0,1 -1,0 z M 43,44 l 1,0 0,1 -1,0 z M 44,44 l 1,0 0,1 -1,0 z M 46,44 l 1,0 0,1 -1,0 z M 48,44 l 1,0 0,1 -1,0 z M 0,45 l 1,0 0,1 -1,0 z M 2,45 l 1,0 0,1 -1,0 z M 3,45 l 1,0 0,1 -1,0 z M 4,45 l 1,0 0,1 -1,0 z M 6,45 l 1,0 0,1 -1,0 z M 8,45 l 1,0 0,1 -1,0 z M 10,45 l 1,0 0,1 -1,0 z M 12,45 l 1,0 0,1 -1,0 z M 13,45 l 1,0 0,1 -1,0 z M 15,45 l 1,0 0,1 -1,0 z M 16,45 l 1,0 0,1 -1,0 z M 18,45 l 1,0 0,1 -1,0 z M 19,45 l 1,0 0,1 -1,0 z M 20,45 l 1,0 0,1 -1,0 z M 21,45 l 1,0 0,1 -1,0 z M 30,45 l 1,0 0,1 -1,0 z M 31,45 l 1,0 0,1 -1,0 z M 35,45 l 1,0 0,1 -1,0 z M 37,45 l 1,0 0,1 -1,0 z M 43,45 l 1,0 0,1 -1,0 z M 44,45 l 1,0 0,1 -1,0 z M 48,45 l 1,0 0,1 -1,0 z M 0,46 l 1,0 0,1 -1,0 z M 2,46 l 1,0 0,1 -1,0 z M 3,46 l 1,0 0,1 -1,0 z M 4,46 l 1,0 0,1 -1,0 z M 6,46 l 1,0 0,1 -1,0 z M 8,46 l 1,0 0,1 -1,0 z M 10,46 l 1,0 0,1 -1,0 z M 12,46 l 1,0 0,1 -1,0 z M 13,46 l 1,0 0,1 -1,0 z M 14,46 l 1,0 0,1 -1,0 z M 15,46 l 1,0 0,1 -1,0 z M 18,46 l 1,0 0,1 -1,0 z M 19,46 l 1,0 0,1 -1,0 z M 21,46 l 1,0 0,1 -1,0 z M 23,46 l 1,0 0,1 -1,0 z M 26,46 l 1,0 0,1 -1,0 z M 27,46 l 1,0 0,1 -1,0 z M 28,46 l 1,0 0,1 -1,0 z M 29,46 l 1,0 0,1 -1,0 z M 30,46 l 1,0 0,1 -1,0 z M 32,46 l 1,0 0,1 -1,0 z M 33,46 l 1,0 0,1 -1,0 z M 34,46 l 1,0 0,1 -1,0 z M 36,46 l 1,0 0,1 -1,0 z M 37,46 l 1,0 0,1 -1,0 z M 38,46 l 1,0 0,1 -1,0 z M 39,46 l 1,0 0,1 -1,0 z M 41,46 l 1,0 0,1 -1,0 z M 43,46 l 1,0 0,1 -1,0 z M 46,46 l 1,0 0,1 -1,0 z M 48,46 l 1,0 0,1 -1,0 z M 0,47 l 1,0 0,1 -1,0 z M 6,47 l 1,0 0,1 -1,0 z M 11,47 l 1,0 0,1 -1,0 z M 12,47 l 1,0 0,1 -1,0 z M 14,47 l 1,0 0,1 -1,0 z M 16,47 l 1,0 0,1 -1,0 z M 17,47 l 1,0 0,1 -1,0 z M 18,47 l 1,0 0,1 -1,0 z M 20,47 l 1,0 0,1 -1,0 z M 21,47 l 1,0 0,1 -1,0 z M 22,47 l 1,0 0,1 -1,0 z M 24,47 l 1,0 0,1 -1,0 z M 25,47 l 1,0 0,1 -1,0 z M 31,47 l 1,0 0,1 -1,0 z M 33,47 l 1,0 0,1 -1,0 z M 34,47 l 1,0 0,1 -1,0 z M 36,47 l 1,0 0,1 -1,0 z M 38,47 l 1,0 0,1 -1,0 z M 42,47 l 1,0 0,1 -1,0 z M 43,47 l 1,0 0,1 -1,0 z M 45,47 l 1,0 0,1 -1,0 z M 48,47 l 1,0 0,1 -1,0 z M 0,48 l 1,0 0,1 -1,0 z M 1,48 l 1,0 0,1 -1,0 z M 2,48 l 1,0 0,1 -1,0 z M 3,48 l 1,0 0,1 -1,0 z M 4,48 l 1,0 0,1 -1,0 z M 5,48 l 1,0 0,1 -1,0 z M 6,48 l 1,0 0,1 -1,0 z M 9,48 l 1,0 0,1 -1,0 z M 15,48 l 1,0 0,1 -1,0 z M 16,48 l 1,0 0,1 -1,0 z M 19,48 l 1,0 0,1 -1,0 z M 20,48 l 1,0 0,1 -1,0 z M 21,48 l 1,0 0,1 -1,0 z M 22,48 l 1,0 0,1 -1,0 z M 23,48 l 1,0 0,1 -1,0 z M 24,48 l 1,0 0,1 -1,0 z M 34,48 l 1,0 0,1 -1,0 z M 35,48 l 1,0 0,1 -1,0 z M 36,48 l 1,0 0,1 -1,0 z M 37,48 l 1,0 0,1 -1,0 z M 38,48 l 1,0 0,1 -1,0 z M 39,48 l 1,0 0,1 -1,0 z M 42,48 l 1,0 0,1 -1,0 z M 44,48 l 1,0 0,1 -1,0 z M 45,48 l 1,0 0,1 -1,0 z M 47,48 l 1,0 0,1 -1,0 z M 48,48 l 1,0 0,1 -1,0 z " />
+                </svg>
+                <div class="qr-center-badge" aria-hidden="true">
+                  <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="qr-site-name">整合病蟲害管理｜基地照片牆</div>
+              <div class="qr-site-sub">★ 題目以外的新發現・掃碼上傳</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Minimalist Floating Controls -->
+  <div class="deck-controls">
+    <button class="ctrl-btn" onclick="deck.prev()" title="上一頁 (←)">←</button>
+    <span class="slide-counter" id="slideCounter">01 / 12</span>
+    <button class="ctrl-btn" onclick="deck.next()" title="下一頁 (→ / Space)">→</button>
+    <button class="ctrl-btn" onclick="toggleFullscreen()" title="快捷鍵 F 全螢幕">⛶</button>
+  </div>
+
+  <script>
+    class SlidePresentation {
+      constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.current = 0;
+        this.stage = document.getElementById('deckStage');
+        this.scaleStage();
+        window.addEventListener('resize', () => this.scaleStage());
+        this.bindKeys();
+        const hashIdx = parseInt(window.location.hash.replace('#', ''), 10);
+        this.show(!isNaN(hashIdx) && hashIdx >= 1 && hashIdx <= this.slides.length ? hashIdx - 1 : 0);
+      }
+
+      scaleStage() {
+        const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        const x = (window.innerWidth - 1920 * factor) / 2;
+        const y = (window.innerHeight - 1080 * factor) / 2;
+        this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+      }
+
+      show(idx) {
+        if (idx < 0 || idx >= this.slides.length) return;
+        this.current = idx;
+        this.slides.forEach((s, i) => {
+          s.classList.toggle('active', i === idx);
+          s.classList.toggle('visible', i === idx);
+        });
+        document.getElementById('slideCounter').textContent =
+          `${String(idx + 1).padStart(2, '0')} / ${String(this.slides.length).padStart(2, '0')}`;
+        document.getElementById('progressFill').style.width =
+          `${((idx + 1) / this.slides.length) * 100}%`;
+      }
+
+      next() { this.show(this.current + 1); }
+      prev() { this.show(this.current - 1); }
+
+      bindKeys() {
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+            e.preventDefault();
+            this.next();
+          } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault();
+            this.prev();
+          } else if (e.key === 'f' || e.key === 'F') {
+            toggleFullscreen();
+          }
+        });
+      }
+    }
+
+    const deck = new SlidePresentation();
+
+    function toggleStoryRow(el) {
+      el.classList.toggle('opened');
+    }
+
+    function revealAllStory() {
+      document.querySelectorAll('.reveal-row').forEach(el => el.classList.add('opened'));
+    }
+
+    const ZONE_DATA = {
+      1: {
+        title: "第 1 區｜門口菜床",
+        desc: "每天走動，適合精細管理：厚覆蓋壓草、徒手抓蟲、混植香草。",
+        pct: "高（85%）", w: "85%",
+        img: "img/zone1.jpg",
+        cap: "門口菜床＋厚覆蓋＋香草"
+      },
+      2: {
+        title: "第 2 區｜菜園與果樹",
+        desc: "每週巡視：多年生混植、果樹下覆蓋，雜草割倒就地覆蓋。",
+        pct: "中（55%）", w: "55%",
+        img: "img/zone2.jpg",
+        cap: "果樹下混植＋割草鋪地"
+      },
+      3: {
+        title: "第 3 區｜大果園與主食",
+        desc: "低維護管理：靠樹冠遮蔭、地被植物與雞鴨巡田壓草。",
+        pct: "低（25%）", w: "25%",
+        img: "img/zone3.jpg",
+        cap: "樹冠遮蔭＋家禽巡田"
+      },
+      4: {
+        title: "第 4 區｜半野生採集林",
+        desc: "僅修枝與採收，雜草與原生灌木自由生長。",
+        pct: "極低（10%）", w: "10%",
+        img: "img/zone4.jpg",
+        cap: "半野生林緣・偶爾修枝"
+      },
+      5: {
+        title: "第 5 區｜自然演替區",
+        desc: "不介入、只觀察，替整個基地源源不絕補充天敵！",
+        pct: "零介入（0%）", w: "4%",
+        img: "img/zone5.jpg",
+        cap: "自然野地＝天敵補給站"
+      }
+    };
+
+    function selectZone(z) {
+      const d = ZONE_DATA[z];
+      document.getElementById('zoneTitle').textContent = d.title;
+      document.getElementById('zoneDesc').textContent = d.desc;
+      document.getElementById('zonePct').textContent = d.pct;
+      document.getElementById('zoneFill').style.width = d.w;
+      document.getElementById('zoneDiagram').innerHTML = `<img class="diagram-img" src="${d.img}" alt="${d.cap}" /><div class="diagram-cap">${d.cap}</div>`;
+      for (let i = 1; i <= 5; i++) {
+        document.getElementById('zb' + i).classList.toggle('active', i === z);
+        const ring = document.getElementById('zr' + i);
+        ring.setAttribute('stroke', i === z ? '#FFFFFF' : '#F0C46B');
+        ring.setAttribute('stroke-width', i === z ? '5' : '2.5');
+      }
+    }
+
+    const PYR_DATA = {
+      1: {
+        badge: "第 1 層・最省力", color: "#264638", tagBg: "#E6F2EC", tagBorder: "#B7D4C5",
+        title: "設計與生態預防",
+        desc: "別急著問「要噴什麼」，八成問題靠最底層的活土、混植與覆蓋就能預防。",
+        tags: ["養活土", "多樣性混植", "忌避植物", "厚覆蓋壓草"],
+        img: "img/pyr1.jpg",
+        cap: "活土＋厚覆蓋＋多樣混植"
+      },
+      2: {
+        badge: "第 2 層・生態保全", color: "#2E4C5B", tagBg: "#E7F0F4", tagBorder: "#B4CCD7",
+        title: "生物防治與天敵棲地",
+        desc: "打造開花野草帶、小水窪與枯木堆，邀請益蟲、青蛙、蜥蜴與雞鴨進駐。",
+        tags: ["開花野草帶", "小水窪", "枯木石堆", "雞鴨巡田"],
+        img: "img/pyr2.jpg",
+        cap: "開花蜜源＋水域＋天敵進駐"
+      },
+      3: {
+        badge: "第 3 層・溫和介入", color: "#365B6D", tagBg: "#E7F0F4", tagBorder: "#B4CCD7",
+        title: "物理與機械防治",
+        desc: "局部蟲量偏高或幼苗期，用防蟲網、套袋或徒手抓蟲直接阻隔。",
+        tags: ["細目防蟲網", "果實套袋", "徒手抓蟲", "物理陷阱"],
+        img: "img/pyr3.jpg",
+        cap: "防蟲網拱棚・直接物理阻隔"
+      },
+      4: {
+        badge: "第 4 層・最後防線", color: "#9A3412", tagBg: "#FCECE4", tagBorder: "#E5B49D",
+        title: "天然資材",
+        desc: "天然不等於無害！過量一樣會傷益蟲，只在局部爆發時精準點噴。",
+        tags: ["精準點噴", "保護授粉者", "事後檢討設計"],
+        img: "img/pyr4.jpg",
+        cap: "最後手段・守護益蟲與蜜蜂"
+      }
+    };
+
+    function selectTier(t) {
+      const d = PYR_DATA[t];
+      const badge = document.getElementById('pyrBadge');
+      badge.textContent = d.badge;
+      badge.style.background = d.color;
+      document.getElementById('pyrTitle').textContent = d.title;
+      document.getElementById('pyrDesc').textContent = d.desc;
+      document.getElementById('pyrDiagram').innerHTML = `<img class="diagram-img" src="${d.img}" alt="${d.cap}" /><div class="diagram-cap">${d.cap}</div>`;
+      document.getElementById('pyrTags').innerHTML = d.tags
+        .map(tag => `<span class="pyr-tag" style="background:${d.tagBg}; color:${d.color}; border-color:${d.tagBorder};"># ${tag}</span>`)
+        .join('');
+      for (let i = 1; i <= 4; i++) {
+        const el = document.getElementById('pt' + i);
+        el.classList.toggle('selected', i === t);
+        el.classList.toggle('dim', i !== t);
+      }
+    }
+
+    selectZone(1);
+    selectTier(1);
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+  </script>
+</body>
+</html>
