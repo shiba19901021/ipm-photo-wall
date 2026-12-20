@@ -3,58 +3,54 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>基地實景卡片對對碰｜即時照片牆（大地旅人 40th PDC 原型）</title>
+  <title>整合病蟲害管理｜基地觀察照片牆</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F7F4EE;
-      --surface: #FFFDF9;
-      --surface-warm: #FEF8F0;
-      --surface-highlight: #FBEEDB;
-      --primary: #B45309;
-      --primary-dark: #92400E;
-      --primary-light: #FEF3E2;
-      --green: #3F6212;
-      --green-bg: #ECFCCB;
-      --purple: #6B4691;
-      --purple-bg: #F1EBF7;
-      --text: #292524;
-      --text-muted: #57534E;
-      --border: #DFCBB3;
-      --shadow: 0 4px 16px rgba(41, 37, 36, 0.06);
-      --shadow-lg: 0 12px 32px rgba(41, 37, 36, 0.14);
-      --radius: 14px;
+      --bg: #F5F2EB;
+      --surface: #FAF9F4;
+      --white: #FFFFFF;
+      --text: #1C1917;
+      --muted: #57534E;
+      --border: #DDD6CA;
+
+      --c-green: #264638;
+      --c-mist: #2E4C5B;
+      --c-earth: #5C3D28;
+      --c-warm: #B45309;
+      --c-bonus: #6B4691;
+      --accent: #E9B949;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background-color: var(--bg);
+      font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
       min-height: 100vh;
     }
 
-    /* Top Header */
+    /* Topbar (hidden in student ?mode=upload) */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 253, 249, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1.5px dashed var(--border);
+      background: var(--c-green);
+      color: #FAF8F2;
       padding: 12px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    body.student-mode .topbar {
+      display: none;
     }
 
     .topbar-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -69,235 +65,295 @@
       gap: 10px;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: var(--primary-light);
-      border: 1.5px dashed var(--primary);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-    }
-
     .brand-title {
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.2;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
     }
 
-    .brand-sub {
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-size: 12px;
-      color: var(--text-muted);
+      color: #DFECE4;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .sync-pill:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ADE80;
     }
 
     .mode-tabs {
       display: flex;
-      background: var(--bg);
+      background: rgba(0, 0, 0, 0.22);
       padding: 4px;
       border-radius: 999px;
-      border: 1px solid var(--border);
       gap: 4px;
     }
 
     .mode-btn {
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      color: #DFECE4;
       font-family: inherit;
       font-size: 14px;
-      font-weight: 500;
-      padding: 7px 14px;
+      font-weight: 700;
+      padding: 6px 14px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
+      transition: all 0.15s;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .mode-btn:hover {
-      color: var(--primary);
-    }
-
     .mode-btn.active {
-      background: var(--primary);
-      color: #FFFFFF;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.25);
+      background: var(--accent);
+      color: #1C1917;
     }
 
     .badge-count {
-      background: rgba(255, 255, 255, 0.22);
-      padding: 1px 7px;
+      background: rgba(0, 0, 0, 0.15);
+      padding: 0 7px;
       border-radius: 999px;
       font-size: 12px;
     }
 
-    .mode-btn:not(.active) .badge-count {
-      background: var(--surface-highlight);
-      color: var(--primary-dark);
-    }
-
-    /* Main Container */
+    /* Container */
     .container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 24px 16px 64px;
+      padding: 20px 16px 48px;
     }
 
-    .view-section {
-      display: none;
-      animation: fadeIn 0.25s ease;
+    body.student-mode .container {
+      padding: 16px 14px 36px;
     }
 
-    .view-section.active {
-      display: block;
-    }
+    .view-section { display: none; }
+    .view-section.active { display: block; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Prototype Notice Banner */
-    .proto-banner {
-      background: var(--surface-warm);
-      border: 1.5px dashed var(--border);
-      border-radius: var(--radius);
-      padding: 12px 16px;
-      margin-bottom: 20px;
+    /* ==================== WALL VIEW ==================== */
+    .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--text-muted);
+      gap: 7px;
+      margin-bottom: 18px;
+      padding: 12px;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
     }
 
-    .proto-banner strong {
-      color: var(--primary-dark);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+    .filter-chip {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
+      font-weight: 700;
       padding: 5px 12px;
-      border-radius: 8px;
+      border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s;
     }
 
-    .btn-ghost:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-      background: var(--surface);
+    .filter-chip:hover { opacity: 0.85; }
+
+    .filter-chip.active {
+      color: #FFFFFF;
+      border-color: transparent;
+      background: var(--c-green);
     }
 
-    /* ==================== MOBILE UPLOAD VIEW ==================== */
-    .phone-frame {
-      max-width: 480px;
-      margin: 0 auto;
-      background: var(--surface);
-      border: 1.5px dashed var(--border);
-      border-radius: 22px;
-      box-shadow: var(--shadow);
+    .filter-chip[data-pal="green"].active { background: var(--c-green); }
+    .filter-chip[data-pal="mist"].active  { background: var(--c-mist); }
+    .filter-chip[data-pal="earth"].active { background: var(--c-earth); }
+    .filter-chip[data-pal="warm"].active  { background: var(--c-warm); }
+    .filter-chip[data-pal="bonus"].active { background: var(--c-bonus); }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
+    }
+
+    .photo-card {
+      background: var(--white);
+      border: 1.8px solid var(--card-color, var(--c-green));
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-img-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #EAE6DF;
       overflow: hidden;
     }
 
-    .phone-header {
-      background: var(--surface-highlight);
-      padding: 20px 22px 16px;
-      border-bottom: 1.5px dashed var(--border);
+    .card-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .phone-header h1 {
-      font-size: 20px;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
+    .card-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--card-color, var(--c-green));
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
     }
 
-    .phone-header p {
-      font-size: 13px;
-      color: var(--text-muted);
+    .card-body {
+      padding: 12px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-note {
+      font-size: 14.5px;
+      color: var(--text);
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 6px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--white);
+      border: 1.5px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* ==================== UPLOAD VIEW (CLEAN MOBILE) ==================== */
+    .upload-card {
+      max-width: 460px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 2px solid var(--c-green);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .upload-head {
+      background: var(--c-green);
+      color: #FAF8F2;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .upload-head h1 {
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .upload-badge {
+      background: var(--accent);
+      color: #1C1917;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 5px;
     }
 
     .upload-form {
-      padding: 20px 22px 24px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
-    .form-group label {
+    .field label {
       display: block;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
+      font-size: 14.5px;
+      font-weight: 800;
       margin-bottom: 6px;
+      color: var(--text);
     }
 
-    .form-group .hint {
+    .opt {
       font-size: 12px;
-      color: var(--text-muted);
       font-weight: 400;
+      color: var(--muted);
       margin-left: 4px;
     }
 
     select, input[type="text"], textarea {
       width: 100%;
       font-family: inherit;
-      font-size: 15px;
-      padding: 11px 14px;
+      font-size: 16px;
+      padding: 11px 13px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: #FFFFFF;
       color: var(--text);
-      transition: border-color 0.2s;
     }
 
     select:focus, input[type="text"]:focus, textarea:focus {
       outline: none;
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12);
+      border-color: var(--c-green);
     }
 
-    /* Card Prompt Preview Box */
-    .task-preview {
-      background: var(--surface-warm);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 10px 10px 0;
-      padding: 10px 14px;
-      font-size: 13px;
-      color: var(--text);
-      margin-top: 8px;
-    }
-
-    .task-preview.bonus {
-      background: var(--purple-bg);
-      border-left-color: var(--purple);
-    }
-
-    /* Photo Dropzone */
     .photo-picker {
       position: relative;
-      border: 2px dashed var(--border);
-      border-radius: 14px;
-      background: var(--bg);
+      border: 2px dashed var(--c-green);
+      border-radius: 12px;
+      background: #F4F7F5;
       padding: 24px 16px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .photo-picker:hover {
-      border-color: var(--primary);
-      background: var(--surface-warm);
     }
 
     .photo-picker input[type="file"] {
@@ -305,22 +361,14 @@
       inset: 0;
       opacity: 0;
       cursor: pointer;
+      width: 100%;
+      height: 100%;
     }
 
-    .photo-picker-icon {
-      font-size: 36px;
-      margin-bottom: 6px;
-    }
-
-    .photo-picker-text {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary-dark);
-    }
-
-    .photo-picker-sub {
-      font-size: 12px;
-      color: var(--text-muted);
+    .picker-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--c-green);
       margin-top: 4px;
     }
 
@@ -342,296 +390,74 @@
 
     .preview-remove {
       position: absolute;
-      top: 10px;
-      right: 10px;
-      background: rgba(41, 37, 36, 0.8);
-      color: #fff;
+      top: 8px;
+      right: 8px;
+      background: rgba(28, 25, 23, 0.8);
+      color: #FFFFFF;
       border: none;
       border-radius: 999px;
       padding: 5px 12px;
-      font-size: 12px;
-      cursor: pointer;
+      font-size: 13px;
       font-family: inherit;
-    }
-
-    .demo-photo-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: 6px;
-    }
-
-    .btn-demo-fill {
-      background: var(--surface-highlight);
-      border: 1px dashed var(--primary);
-      color: var(--primary-dark);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 500;
-      padding: 5px 10px;
-      border-radius: 8px;
       cursor: pointer;
     }
 
-    .btn-demo-fill:hover {
-      background: var(--primary-light);
-    }
-
-    .btn-submit {
+    .btn-primary {
       width: 100%;
-      background: var(--primary);
+      background: var(--c-green);
       color: #FFFFFF;
       border: none;
       border-radius: 12px;
       padding: 14px;
       font-family: inherit;
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(180, 83, 9, 0.25);
-      transition: transform 0.15s, background 0.15s;
     }
 
-    .btn-submit:hover {
-      background: var(--primary-dark);
-      transform: translateY(-1px);
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
-    .btn-submit:active {
-      transform: translateY(0);
+    .btn-outline {
+      width: 100%;
+      background: var(--surface);
+      color: var(--c-green);
+      border: 1.5px solid var(--c-green);
+      border-radius: 12px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
     }
 
     .upload-success {
       display: none;
       text-align: center;
-      padding: 28px 22px;
+      padding: 32px 20px;
     }
 
-    .upload-success.show {
-      display: block;
-    }
+    .upload-success.show { display: block; }
 
-    .success-icon {
-      font-size: 48px;
-      margin-bottom: 10px;
-    }
-
-    .success-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .btn-secondary {
-      width: 100%;
-      background: var(--surface-warm);
-      color: var(--primary-dark);
-      border: 1.5px dashed var(--primary);
-      border-radius: 12px;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* ==================== BIG SCREEN WALL VIEW ==================== */
-    .wall-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .wall-header h2 {
-      font-size: 24px;
-      color: var(--text);
-    }
-
-    .wall-stats {
-      font-size: 14px;
-      color: var(--text-muted);
-    }
-
-    .wall-stats strong {
-      color: var(--primary);
-      font-size: 18px;
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 22px;
-      padding: 12px 14px;
-      background: var(--surface);
-      border: 1.5px dashed var(--border);
-      border-radius: var(--radius);
-    }
-
-    .filter-chip {
-      border: 1px solid var(--border);
-      background: #FFFFFF;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .filter-chip:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-
-    .filter-chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFFFF;
-      font-weight: 700;
-    }
-
-    .filter-chip.bonus-chip.active {
-      background: var(--purple);
-      border-color: var(--purple);
-    }
-
-    .filter-chip .chip-num {
-      font-size: 11px;
-      opacity: 0.85;
-    }
-
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 18px;
-    }
-
-    .photo-card {
-      background: var(--surface);
-      border: 1.5px dashed var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .photo-card:hover {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-      border-color: var(--primary);
-    }
-
-    .photo-card.is-new {
-      animation: popIn 0.4s ease;
-      border-color: var(--primary);
-      border-style: solid;
-    }
-
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.94); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    .card-img-box {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: var(--surface-warm);
-      overflow: hidden;
-    }
-
-    .card-img-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .card-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: rgba(180, 83, 9, 0.92);
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.18);
-    }
-
-    .card-tag.bonus {
-      background: rgba(107, 70, 145, 0.94);
-    }
-
-    .card-body {
-      padding: 14px 16px 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .card-note {
-      font-size: 14px;
-      color: var(--text);
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .card-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-muted);
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 48px 20px;
-      background: var(--surface);
-      border: 1.5px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--text-muted);
-    }
-
-    /* ==================== QR PROJECTOR VIEW (P11) ==================== */
+    /* ==================== QR PROJECTOR VIEW ==================== */
     .qr-slide {
-      background: var(--surface);
-      border: 2px dashed var(--primary);
-      border-radius: 22px;
-      padding: 36px 32px;
-      box-shadow: var(--shadow);
+      max-width: 920px;
+      margin: 16px auto;
+      background: var(--white);
+      border: 2.5px solid var(--c-green);
+      border-radius: 20px;
+      padding: 36px;
       display: grid;
       grid-template-columns: 1.2fr 1fr;
       gap: 32px;
       align-items: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     }
 
-    @media (max-width: 768px) {
-      .qr-slide {
-        grid-template-columns: 1fr;
-        padding: 24px 20px;
-      }
+    @media (max-width: 720px) {
+      .qr-slide { grid-template-columns: 1fr; padding: 24px; }
     }
 
     .qr-steps {
@@ -639,117 +465,109 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      margin: 20px 0;
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: 500;
     }
 
     .qr-steps li {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       gap: 12px;
-      font-size: 16px;
     }
 
     .step-num {
-      flex-shrink: 0;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
+      background: var(--c-green);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 15px;
       display: grid;
       place-items: center;
-      margin-top: 2px;
+      flex-shrink: 0;
     }
 
     .qr-box {
-      background: #FFFFFF;
-      border: 2px dashed var(--border);
-      border-radius: 18px;
-      padding: 24px;
+      background: var(--surface);
+      border: 2px solid var(--c-green);
+      border-radius: 16px;
+      padding: 20px;
       text-align: center;
     }
 
-    .qr-placeholder-svg {
-      width: 210px;
-      height: 210px;
-      margin: 0 auto 12px;
+    .qr-box svg {
+      width: 240px;
+      height: 240px;
       display: block;
+      margin: 0 auto 10px;
     }
 
-    /* ==================== LIGHTBOX MODAL ==================== */
+    /* ==================== LIGHTBOX ==================== */
     .lightbox {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(28, 25, 23, 0.88);
-      backdrop-filter: blur(6px);
+      background: rgba(28, 25, 23, 0.9);
       padding: 20px;
       align-items: center;
       justify-content: center;
     }
 
-    .lightbox.open {
-      display: flex;
-    }
+    .lightbox.open { display: flex; }
 
     .lightbox-card {
-      background: var(--surface);
-      border-radius: 18px;
-      max-width: 960px;
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 980px;
       width: 100%;
       max-height: 90vh;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      grid-template-columns: 1.5fr 1fr;
       position: relative;
     }
 
     @media (max-width: 768px) {
-      .lightbox-card {
-        grid-template-columns: 1fr;
-        max-height: 92vh;
-        overflow-y: auto;
-      }
+      .lightbox-card { grid-template-columns: 1fr; overflow-y: auto; }
     }
 
     .lightbox-img-pane {
-      background: #1C1917;
+      background: #141210;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 300px;
-      max-height: 85vh;
+      max-height: 86vh;
     }
 
     .lightbox-img-pane img {
       width: 100%;
       height: 100%;
-      max-height: 85vh;
+      max-height: 86vh;
       object-fit: contain;
     }
 
-    .lightbox-info-pane {
-      padding: 28px 24px;
+    .lightbox-info {
+      padding: 26px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 16px;
     }
 
-    .lightbox-close {
+    .lb-close {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 12px;
+      right: 12px;
       width: 36px;
       height: 36px;
       border-radius: 50%;
       border: none;
-      background: rgba(41, 37, 36, 0.75);
-      color: #fff;
+      background: rgba(0, 0, 0, 0.65);
+      color: #FFFFFF;
       font-size: 18px;
       cursor: pointer;
       z-index: 5;
@@ -757,269 +575,167 @@
 
     .lb-badge {
       display: inline-block;
-      background: var(--primary);
-      color: #fff;
+      color: #FFFFFF;
       font-size: 13px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 999px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 6px;
       margin-bottom: 10px;
     }
 
-    .lb-badge.bonus {
-      background: var(--purple);
-    }
-
     .lb-title {
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 8px;
-    }
-
-    .lb-prompt {
-      font-size: 13px;
-      color: var(--text-muted);
-      background: var(--bg);
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px dashed var(--border);
-      margin-bottom: 16px;
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 14px;
     }
 
     .lb-note {
-      font-size: 18px;
-      font-weight: 500;
-      color: var(--text);
+      font-size: 19px;
       line-height: 1.65;
+      color: var(--text);
     }
 
     .lb-author {
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
     .lb-nav {
       display: flex;
       gap: 10px;
-      padding-top: 14px;
       border-top: 1px dashed var(--border);
+      padding-top: 14px;
     }
 
     .lb-nav button {
       flex: 1;
       padding: 10px;
       border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
       font-family: inherit;
       font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
+      font-weight: 800;
       cursor: pointer;
-    }
-
-    .lb-nav button:hover {
-      border-color: var(--primary);
-      color: var(--primary);
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-icon">🌱</div>
-        <div>
-          <div class="brand-title">基地實景卡片對對碰｜即時照片牆</div>
-          <div class="brand-sub">大地旅人 40th PDC・整合性雜草與病蟲害管理（互動原型）</div>
-        </div>
+        <span class="brand-title">🌱 基地觀察照片牆</span>
+        <button class="sync-pill" id="syncPill" onclick="fetchPhotosFromCloud(true)">
+          <span class="sync-dot"></span>
+          <span id="syncLabel">同步中</span> ↻
+        </button>
       </div>
 
-      <nav class="mode-tabs" role="tablist">
+      <nav class="mode-tabs">
         <button class="mode-btn active" data-view="wall" onclick="switchView('wall')">
-          🖥️ 教室大螢幕牆 <span class="badge-count" id="totalCountBadge">0</span>
+          照片牆 <span class="badge-count" id="totalCountBadge">0</span>
         </button>
         <button class="mode-btn" data-view="upload" onclick="switchView('upload')">
-          📱 學員手機上傳
+          上傳頁
         </button>
         <button class="mode-btn" data-view="qr" onclick="switchView('qr')">
-          🔍 掃碼投影頁
+          掃碼投影
         </button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- Live Sync Status Banner -->
-    <div class="proto-banner">
-      <div id="syncStatusText">
-        <strong>🟢 已連線 Google 雲端即時照片牆：</strong>
-        手機拍照上傳後會自動存進 Google Drive，大螢幕每 5 秒自動同步更新。
-      </div>
-      <button class="btn-ghost" onclick="fetchPhotosFromCloud(true)">↻ 立即重新整理</button>
-    </div>
-
-    <!-- ==================== VIEW 1: BIG SCREEN WALL ==================== -->
+    <!-- ==================== VIEW 1: WALL ==================== -->
     <section id="view-wall" class="view-section active">
-      <div class="wall-header">
-        <div>
-          <h2>教室大螢幕｜基地實景即時照片牆</h2>
-          <p class="wall-stats">目前共收集 <strong id="wallTotalNum">0</strong> 張基地觀察照（點擊任一照片可全螢幕放大分享）</p>
-        </div>
-        <button class="btn-secondary" style="width:auto; padding:9px 18px;" onclick="switchView('upload')">
-          ＋ 模擬學員上傳照片
-        </button>
-      </div>
-
       <div class="filter-bar" id="filterBar"></div>
       <div class="photo-grid" id="photoGrid"></div>
     </section>
 
-    <!-- ==================== VIEW 2: MOBILE UPLOAD ==================== -->
+    <!-- ==================== VIEW 2: UPLOAD ==================== -->
     <section id="view-upload" class="view-section">
-      <div class="phone-frame">
-        <div class="phone-header">
-          <h1>📷 上傳你的基地觀察照</h1>
-          <p>免登入！選好卡片編號 → 拍照上傳 → 回教室大螢幕見</p>
+      <div class="upload-card">
+        <div class="upload-head">
+          <h1>📷 上傳基地觀察照</h1>
+          <span class="upload-badge">生態觀察任務</span>
         </div>
 
         <form class="upload-form" id="uploadForm" onsubmit="handleUpload(event)">
-          <div class="form-group">
-            <label for="cardSelect">1. 選擇你的任務卡片</label>
-            <select id="cardSelect" required onchange="updateTaskPreview()"></select>
-            <div class="task-preview" id="taskPreview"></div>
+          <div class="field">
+            <label for="cardSelect">1. 選擇任務卡</label>
+            <select id="cardSelect" required></select>
           </div>
 
-          <div class="form-group">
-            <label>2. 拍下基地實景照片</label>
+          <div class="field">
+            <label>2. 拍照或從相簿選擇</label>
             <div class="photo-picker" id="photoPicker">
-              <input type="file" id="photoInput" accept="image/*" capture="environment" onchange="handleFileSelect(event)" />
-              <div class="photo-picker-icon">🌿📷</div>
-              <div class="photo-picker-text">點擊拍照，或從手機相簿選取</div>
-              <div class="photo-picker-sub">系統會自動壓縮圖片，行動網路也能快速上傳</div>
+              <input type="file" id="photoInput" accept="image/*" onchange="handleFileSelect(event)" />
+              <div style="font-size: 32px;">📷</div>
+              <div class="picker-title">點擊拍照 ／ 選取相簿照片</div>
             </div>
             <div class="preview-wrap" id="previewWrap">
-              <img id="previewImg" alt="預覽照片" />
-              <button type="button" class="preview-remove" onclick="clearSelectedPhoto()">✕ 重選照片</button>
-            </div>
-            <div class="demo-photo-row">
-              <button type="button" class="btn-demo-fill" onclick="fillDemoPhoto()">
-                ✨ 沒照片？一鍵代入模擬實景圖測試
-              </button>
+              <img id="previewImg" alt="預覽" />
+              <button type="button" class="preview-remove" onclick="clearSelectedPhoto()">✕ 重選</button>
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="authorInput">3. 你的姓名或暱稱 <span class="hint">（選填）</span></label>
-            <input type="text" id="authorInput" placeholder="例：阿柴、第 3 組小美" maxlength="20" />
+          <div class="field">
+            <label for="authorInput">3. 姓名／暱稱 <span class="opt">選填</span></label>
+            <input type="text" id="authorInput" placeholder="例：小明" maxlength="20" />
           </div>
 
-          <div class="form-group">
-            <label for="noteInput">4. 一句話觀察筆記 <span class="hint">（選填，上台分享用）</span></label>
-            <textarea id="noteInput" rows="2" placeholder="例：翻開厚落葉下面土很濕潤，幾乎沒有雜草！" maxlength="120"></textarea>
+          <div class="field">
+            <label for="noteInput">4. 一句觀察筆記 <span class="opt">選填</span></label>
+            <textarea id="noteInput" rows="2" placeholder="簡單記下你看到的細節" maxlength="120"></textarea>
           </div>
 
-          <button type="submit" class="btn-submit" id="submitBtn">送出上傳到照片牆 →</button>
+          <button type="submit" class="btn-primary" id="submitBtn">送出上傳</button>
         </form>
 
         <div class="upload-success" id="uploadSuccess">
-          <div class="success-icon">🎉</div>
-          <h2 style="color: var(--primary-dark); margin-bottom: 6px;">上傳成功！</h2>
-          <p style="font-size: 14px; color: var(--text-muted);">
-            你的基地觀察照已經即時同步到教室大螢幕照片牆囉！<br/>
-            如果還有發現「卡片背面彩蛋」，歡迎繼續上傳第二張。
-          </p>
-          <div class="success-actions">
-            <button class="btn-submit" onclick="resetUploadForm()">📷 繼續上傳第二張（正面／背面彩蛋）</button>
-            <button class="btn-secondary" onclick="switchView('wall')">🖥️ 前往教室大螢幕照片牆查看</button>
-          </div>
+          <div style="font-size: 48px; margin-bottom: 8px;">🎉</div>
+          <h2 style="font-size: 22px; color: var(--c-green); margin-bottom: 18px;">上傳成功！</h2>
+          <button class="btn-primary" onclick="resetUploadForm()">繼續上傳下一張</button>
         </div>
       </div>
     </section>
 
-    <!-- ==================== VIEW 3: QR CODE PROJECTOR ==================== -->
+    <!-- ==================== VIEW 3: QR PROJECTOR ==================== -->
     <section id="view-qr" class="view-section">
       <div class="qr-slide">
         <div>
-          <span class="lb-badge">簡報 P11｜實境任務啟動</span>
-          <h2 style="font-size: 30px; margin-bottom: 8px;">基地實景卡片對對碰</h2>
-          <p style="font-size: 16px; color: var(--text-muted);">
-            14 分鐘基地尋寶！用剛學到的樸門 IPM 眼光，找出基地裡隱藏的生態設計。
-          </p>
+          <h2 style="font-size: 32px; color: var(--c-green); font-weight: 900;">基地實景卡片對對碰</h2>
           <ol class="qr-steps">
-            <li>
-              <span class="step-num">1</span>
-              <div><strong>領取 1 張任務卡</strong>：看清楚卡片正面的知識點任務（不給提示，靠自己觀察！）。</div>
-            </li>
-            <li>
-              <span class="step-num">2</span>
-              <div><strong>掃描右側 QR Code 拍照上傳</strong>：拍下基地實景＋寫一句觀察筆記；行有餘力再挑戰<strong>卡片背面彩蛋題</strong>！</div>
-            </li>
-            <li>
-              <span class="step-num">3</span>
-              <div><strong>聽到搖鈴立即回教室</strong>：大螢幕馬上開出即時照片牆，一起比對與分享驚喜發現。</div>
-            </li>
+            <li><span class="step-num">1</span>領取任務卡，找出基地實景</li>
+            <li><span class="step-num">2</span>掃碼拍照上傳（也可從相簿選圖）</li>
+            <li><span class="step-num">3</span>歡迎加碼拍下題目以外的發現！</li>
           </ol>
-          <p style="font-size: 13px; color: var(--text-muted); background: var(--bg); padding: 10px 14px; border-radius: 10px;">
-            💡 <strong>現場備案：</strong>若基地角落收訊較弱，先用手機相機拍照，回教室連 Wi-Fi 再補傳；沒帶手機可兩人共拍！
-          </p>
         </div>
-
         <div class="qr-box">
-          <svg class="qr-placeholder-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-            <rect width="200" height="200" rx="14" fill="#FFFDF9" stroke="#DFCBB3" stroke-width="3" stroke-dasharray="6 4"/>
-            <!-- Stylized QR corners -->
-            <rect x="20" y="20" width="44" height="44" rx="6" fill="none" stroke="#292524" stroke-width="6"/>
-            <rect x="32" y="32" width="20" height="20" rx="3" fill="#B45309"/>
-            <rect x="136" y="20" width="44" height="44" rx="6" fill="none" stroke="#292524" stroke-width="6"/>
-            <rect x="148" y="32" width="20" height="20" rx="3" fill="#B45309"/>
-            <rect x="20" y="136" width="44" height="44" rx="6" fill="none" stroke="#292524" stroke-width="6"/>
-            <rect x="32" y="148" width="20" height="20" rx="3" fill="#B45309"/>
-            <!-- Center badge -->
-            <rect x="74" y="74" width="52" height="52" rx="10" fill="#FEF3E2" stroke="#B45309" stroke-width="2"/>
-            <text x="100" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#92400E">QR Code</text>
-            <text x="100" y="114" text-anchor="middle" font-size="11" fill="#57534E">上線後替換</text>
-            <!-- Decorative dots -->
-            <rect x="84" y="26" width="10" height="10" rx="2" fill="#292524"/>
-            <rect x="104" y="26" width="10" height="10" rx="2" fill="#292524"/>
-            <rect x="84" y="46" width="10" height="10" rx="2" fill="#292524"/>
-            <rect x="26" y="84" width="10" height="10" rx="2" fill="#292524"/>
-            <rect x="46" y="104" width="10" height="10" rx="2" fill="#292524"/>
-            <rect x="144" y="84" width="10" height="10" rx="2" fill="#292524"/>
-            <rect x="164" y="104" width="10" height="10" rx="2" fill="#292524"/>
-            <rect x="140" y="140" width="14" height="14" rx="3" fill="#292524"/>
-            <rect x="162" y="162" width="14" height="14" rx="3" fill="#B45309"/>
-            <rect x="88" y="156" width="12" height="12" rx="2" fill="#292524"/>
-            <rect x="110" y="142" width="12" height="12" rx="2" fill="#292524"/>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33">
+            <rect fill="#FFFFFF" x="0" y="0" width="33" height="33" />
+            <path fill="#1C1917" d="M 0,0 l 1,0 0,1 -1,0 z M 1,0 l 1,0 0,1 -1,0 z M 2,0 l 1,0 0,1 -1,0 z M 3,0 l 1,0 0,1 -1,0 z M 4,0 l 1,0 0,1 -1,0 z M 5,0 l 1,0 0,1 -1,0 z M 6,0 l 1,0 0,1 -1,0 z M 9,0 l 1,0 0,1 -1,0 z M 15,0 l 1,0 0,1 -1,0 z M 16,0 l 1,0 0,1 -1,0 z M 18,0 l 1,0 0,1 -1,0 z M 19,0 l 1,0 0,1 -1,0 z M 20,0 l 1,0 0,1 -1,0 z M 21,0 l 1,0 0,1 -1,0 z M 22,0 l 1,0 0,1 -1,0 z M 23,0 l 1,0 0,1 -1,0 z M 26,0 l 1,0 0,1 -1,0 z M 27,0 l 1,0 0,1 -1,0 z M 28,0 l 1,0 0,1 -1,0 z M 29,0 l 1,0 0,1 -1,0 z M 30,0 l 1,0 0,1 -1,0 z M 31,0 l 1,0 0,1 -1,0 z M 32,0 l 1,0 0,1 -1,0 z M 0,1 l 1,0 0,1 -1,0 z M 6,1 l 1,0 0,1 -1,0 z M 8,1 l 1,0 0,1 -1,0 z M 9,1 l 1,0 0,1 -1,0 z M 11,1 l 1,0 0,1 -1,0 z M 12,1 l 1,0 0,1 -1,0 z M 17,1 l 1,0 0,1 -1,0 z M 18,1 l 1,0 0,1 -1,0 z M 20,1 l 1,0 0,1 -1,0 z M 26,1 l 1,0 0,1 -1,0 z M 32,1 l 1,0 0,1 -1,0 z M 0,2 l 1,0 0,1 -1,0 z M 2,2 l 1,0 0,1 -1,0 z M 3,2 l 1,0 0,1 -1,0 z M 4,2 l 1,0 0,1 -1,0 z M 6,2 l 1,0 0,1 -1,0 z M 9,2 l 1,0 0,1 -1,0 z M 10,2 l 1,0 0,1 -1,0 z M 11,2 l 1,0 0,1 -1,0 z M 14,2 l 1,0 0,1 -1,0 z M 16,2 l 1,0 0,1 -1,0 z M 19,2 l 1,0 0,1 -1,0 z M 21,2 l 1,0 0,1 -1,0 z M 22,2 l 1,0 0,1 -1,0 z M 24,2 l 1,0 0,1 -1,0 z M 26,2 l 1,0 0,1 -1,0 z M 28,2 l 1,0 0,1 -1,0 z M 29,2 l 1,0 0,1 -1,0 z M 30,2 l 1,0 0,1 -1,0 z M 32,2 l 1,0 0,1 -1,0 z M 0,3 l 1,0 0,1 -1,0 z M 2,3 l 1,0 0,1 -1,0 z M 3,3 l 1,0 0,1 -1,0 z M 4,3 l 1,0 0,1 -1,0 z M 6,3 l 1,0 0,1 -1,0 z M 8,3 l 1,0 0,1 -1,0 z M 9,3 l 1,0 0,1 -1,0 z M 11,3 l 1,0 0,1 -1,0 z M 17,3 l 1,0 0,1 -1,0 z M 19,3 l 1,0 0,1 -1,0 z M 21,3 l 1,0 0,1 -1,0 z M 22,3 l 1,0 0,1 -1,0 z M 26,3 l 1,0 0,1 -1,0 z M 28,3 l 1,0 0,1 -1,0 z M 29,3 l 1,0 0,1 -1,0 z M 30,3 l 1,0 0,1 -1,0 z M 32,3 l 1,0 0,1 -1,0 z M 0,4 l 1,0 0,1 -1,0 z M 2,4 l 1,0 0,1 -1,0 z M 3,4 l 1,0 0,1 -1,0 z M 4,4 l 1,0 0,1 -1,0 z M 6,4 l 1,0 0,1 -1,0 z M 10,4 l 1,0 0,1 -1,0 z M 12,4 l 1,0 0,1 -1,0 z M 13,4 l 1,0 0,1 -1,0 z M 14,4 l 1,0 0,1 -1,0 z M 15,4 l 1,0 0,1 -1,0 z M 18,4 l 1,0 0,1 -1,0 z M 24,4 l 1,0 0,1 -1,0 z M 26,4 l 1,0 0,1 -1,0 z M 28,4 l 1,0 0,1 -1,0 z M 29,4 l 1,0 0,1 -1,0 z M 30,4 l 1,0 0,1 -1,0 z M 32,4 l 1,0 0,1 -1,0 z M 0,5 l 1,0 0,1 -1,0 z M 6,5 l 1,0 0,1 -1,0 z M 8,5 l 1,0 0,1 -1,0 z M 10,5 l 1,0 0,1 -1,0 z M 13,5 l 1,0 0,1 -1,0 z M 14,5 l 1,0 0,1 -1,0 z M 15,5 l 1,0 0,1 -1,0 z M 18,5 l 1,0 0,1 -1,0 z M 20,5 l 1,0 0,1 -1,0 z M 26,5 l 1,0 0,1 -1,0 z M 32,5 l 1,0 0,1 -1,0 z M 0,6 l 1,0 0,1 -1,0 z M 1,6 l 1,0 0,1 -1,0 z M 2,6 l 1,0 0,1 -1,0 z M 3,6 l 1,0 0,1 -1,0 z M 4,6 l 1,0 0,1 -1,0 z M 5,6 l 1,0 0,1 -1,0 z M 6,6 l 1,0 0,1 -1,0 z M 8,6 l 1,0 0,1 -1,0 z M 10,6 l 1,0 0,1 -1,0 z M 12,6 l 1,0 0,1 -1,0 z M 14,6 l 1,0 0,1 -1,0 z M 16,6 l 1,0 0,1 -1,0 z M 18,6 l 1,0 0,1 -1,0 z M 20,6 l 1,0 0,1 -1,0 z M 22,6 l 1,0 0,1 -1,0 z M 24,6 l 1,0 0,1 -1,0 z M 26,6 l 1,0 0,1 -1,0 z M 27,6 l 1,0 0,1 -1,0 z M 28,6 l 1,0 0,1 -1,0 z M 29,6 l 1,0 0,1 -1,0 z M 30,6 l 1,0 0,1 -1,0 z M 31,6 l 1,0 0,1 -1,0 z M 32,6 l 1,0 0,1 -1,0 z M 12,7 l 1,0 0,1 -1,0 z M 13,7 l 1,0 0,1 -1,0 z M 15,7 l 1,0 0,1 -1,0 z M 19,7 l 1,0 0,1 -1,0 z M 21,7 l 1,0 0,1 -1,0 z M 22,7 l 1,0 0,1 -1,0 z M 23,7 l 1,0 0,1 -1,0 z M 24,7 l 1,0 0,1 -1,0 z M 0,8 l 1,0 0,1 -1,0 z M 1,8 l 1,0 0,1 -1,0 z M 2,8 l 1,0 0,1 -1,0 z M 3,8 l 1,0 0,1 -1,0 z M 4,8 l 1,0 0,1 -1,0 z M 6,8 l 1,0 0,1 -1,0 z M 7,8 l 1,0 0,1 -1,0 z M 8,8 l 1,0 0,1 -1,0 z M 9,8 l 1,0 0,1 -1,0 z M 10,8 l 1,0 0,1 -1,0 z M 12,8 l 1,0 0,1 -1,0 z M 14,8 l 1,0 0,1 -1,0 z M 15,8 l 1,0 0,1 -1,0 z M 17,8 l 1,0 0,1 -1,0 z M 19,8 l 1,0 0,1 -1,0 z M 20,8 l 1,0 0,1 -1,0 z M 22,8 l 1,0 0,1 -1,0 z M 23,8 l 1,0 0,1 -1,0 z M 24,8 l 1,0 0,1 -1,0 z M 25,8 l 1,0 0,1 -1,0 z M 27,8 l 1,0 0,1 -1,0 z M 29,8 l 1,0 0,1 -1,0 z M 31,8 l 1,0 0,1 -1,0 z M 0,9 l 1,0 0,1 -1,0 z M 4,9 l 1,0 0,1 -1,0 z M 9,9 l 1,0 0,1 -1,0 z M 17,9 l 1,0 0,1 -1,0 z M 19,9 l 1,0 0,1 -1,0 z M 22,9 l 1,0 0,1 -1,0 z M 23,9 l 1,0 0,1 -1,0 z M 24,9 l 1,0 0,1 -1,0 z M 28,9 l 1,0 0,1 -1,0 z M 30,9 l 1,0 0,1 -1,0 z M 31,9 l 1,0 0,1 -1,0 z M 32,9 l 1,0 0,1 -1,0 z M 1,10 l 1,0 0,1 -1,0 z M 6,10 l 1,0 0,1 -1,0 z M 7,10 l 1,0 0,1 -1,0 z M 8,10 l 1,0 0,1 -1,0 z M 9,10 l 1,0 0,1 -1,0 z M 11,10 l 1,0 0,1 -1,0 z M 12,10 l 1,0 0,1 -1,0 z M 15,10 l 1,0 0,1 -1,0 z M 16,10 l 1,0 0,1 -1,0 z M 18,10 l 1,0 0,1 -1,0 z M 19,10 l 1,0 0,1 -1,0 z M 20,10 l 1,0 0,1 -1,0 z M 21,10 l 1,0 0,1 -1,0 z M 23,10 l 1,0 0,1 -1,0 z M 25,10 l 1,0 0,1 -1,0 z M 27,10 l 1,0 0,1 -1,0 z M 29,10 l 1,0 0,1 -1,0 z M 31,10 l 1,0 0,1 -1,0 z M 0,11 l 1,0 0,1 -1,0 z M 1,11 l 1,0 0,1 -1,0 z M 4,11 l 1,0 0,1 -1,0 z M 5,11 l 1,0 0,1 -1,0 z M 8,11 l 1,0 0,1 -1,0 z M 9,11 l 1,0 0,1 -1,0 z M 10,11 l 1,0 0,1 -1,0 z M 11,11 l 1,0 0,1 -1,0 z M 14,11 l 1,0 0,1 -1,0 z M 17,11 l 1,0 0,1 -1,0 z M 19,11 l 1,0 0,1 -1,0 z M 21,11 l 1,0 0,1 -1,0 z M 22,11 l 1,0 0,1 -1,0 z M 23,11 l 1,0 0,1 -1,0 z M 24,11 l 1,0 0,1 -1,0 z M 25,11 l 1,0 0,1 -1,0 z M 26,11 l 1,0 0,1 -1,0 z M 27,11 l 1,0 0,1 -1,0 z M 30,11 l 1,0 0,1 -1,0 z M 1,12 l 1,0 0,1 -1,0 z M 2,12 l 1,0 0,1 -1,0 z M 3,12 l 1,0 0,1 -1,0 z M 6,12 l 1,0 0,1 -1,0 z M 7,12 l 1,0 0,1 -1,0 z M 9,12 l 1,0 0,1 -1,0 z M 11,12 l 1,0 0,1 -1,0 z M 17,12 l 1,0 0,1 -1,0 z M 19,12 l 1,0 0,1 -1,0 z M 22,12 l 1,0 0,1 -1,0 z M 24,12 l 1,0 0,1 -1,0 z M 27,12 l 1,0 0,1 -1,0 z M 28,12 l 1,0 0,1 -1,0 z M 29,12 l 1,0 0,1 -1,0 z M 4,13 l 1,0 0,1 -1,0 z M 7,13 l 1,0 0,1 -1,0 z M 8,13 l 1,0 0,1 -1,0 z M 10,13 l 1,0 0,1 -1,0 z M 12,13 l 1,0 0,1 -1,0 z M 13,13 l 1,0 0,1 -1,0 z M 14,13 l 1,0 0,1 -1,0 z M 15,13 l 1,0 0,1 -1,0 z M 17,13 l 1,0 0,1 -1,0 z M 19,13 l 1,0 0,1 -1,0 z M 20,13 l 1,0 0,1 -1,0 z M 22,13 l 1,0 0,1 -1,0 z M 27,13 l 1,0 0,1 -1,0 z M 31,13 l 1,0 0,1 -1,0 z M 32,13 l 1,0 0,1 -1,0 z M 1,14 l 1,0 0,1 -1,0 z M 6,14 l 1,0 0,1 -1,0 z M 7,14 l 1,0 0,1 -1,0 z M 9,14 l 1,0 0,1 -1,0 z M 13,14 l 1,0 0,1 -1,0 z M 14,14 l 1,0 0,1 -1,0 z M 15,14 l 1,0 0,1 -1,0 z M 16,14 l 1,0 0,1 -1,0 z M 17,14 l 1,0 0,1 -1,0 z M 18,14 l 1,0 0,1 -1,0 z M 20,14 l 1,0 0,1 -1,0 z M 27,14 l 1,0 0,1 -1,0 z M 31,14 l 1,0 0,1 -1,0 z M 1,15 l 1,0 0,1 -1,0 z M 2,15 l 1,0 0,1 -1,0 z M 4,15 l 1,0 0,1 -1,0 z M 5,15 l 1,0 0,1 -1,0 z M 7,15 l 1,0 0,1 -1,0 z M 9,15 l 1,0 0,1 -1,0 z M 12,15 l 1,0 0,1 -1,0 z M 13,15 l 1,0 0,1 -1,0 z M 21,15 l 1,0 0,1 -1,0 z M 22,15 l 1,0 0,1 -1,0 z M 23,15 l 1,0 0,1 -1,0 z M 24,15 l 1,0 0,1 -1,0 z M 26,15 l 1,0 0,1 -1,0 z M 27,15 l 1,0 0,1 -1,0 z M 30,15 l 1,0 0,1 -1,0 z M 0,16 l 1,0 0,1 -1,0 z M 2,16 l 1,0 0,1 -1,0 z M 4,16 l 1,0 0,1 -1,0 z M 6,16 l 1,0 0,1 -1,0 z M 9,16 l 1,0 0,1 -1,0 z M 12,16 l 1,0 0,1 -1,0 z M 14,16 l 1,0 0,1 -1,0 z M 16,16 l 1,0 0,1 -1,0 z M 17,16 l 1,0 0,1 -1,0 z M 19,16 l 1,0 0,1 -1,0 z M 20,16 l 1,0 0,1 -1,0 z M 21,16 l 1,0 0,1 -1,0 z M 22,16 l 1,0 0,1 -1,0 z M 24,16 l 1,0 0,1 -1,0 z M 26,16 l 1,0 0,1 -1,0 z M 31,16 l 1,0 0,1 -1,0 z M 3,17 l 1,0 0,1 -1,0 z M 4,17 l 1,0 0,1 -1,0 z M 9,17 l 1,0 0,1 -1,0 z M 16,17 l 1,0 0,1 -1,0 z M 17,17 l 1,0 0,1 -1,0 z M 18,17 l 1,0 0,1 -1,0 z M 19,17 l 1,0 0,1 -1,0 z M 20,17 l 1,0 0,1 -1,0 z M 23,17 l 1,0 0,1 -1,0 z M 24,17 l 1,0 0,1 -1,0 z M 27,17 l 1,0 0,1 -1,0 z M 29,17 l 1,0 0,1 -1,0 z M 31,17 l 1,0 0,1 -1,0 z M 32,17 l 1,0 0,1 -1,0 z M 1,18 l 1,0 0,1 -1,0 z M 2,18 l 1,0 0,1 -1,0 z M 3,18 l 1,0 0,1 -1,0 z M 6,18 l 1,0 0,1 -1,0 z M 8,18 l 1,0 0,1 -1,0 z M 11,18 l 1,0 0,1 -1,0 z M 12,18 l 1,0 0,1 -1,0 z M 15,18 l 1,0 0,1 -1,0 z M 16,18 l 1,0 0,1 -1,0 z M 17,18 l 1,0 0,1 -1,0 z M 18,18 l 1,0 0,1 -1,0 z M 20,18 l 1,0 0,1 -1,0 z M 23,18 l 1,0 0,1 -1,0 z M 26,18 l 1,0 0,1 -1,0 z M 29,18 l 1,0 0,1 -1,0 z M 31,18 l 1,0 0,1 -1,0 z M 0,19 l 1,0 0,1 -1,0 z M 2,19 l 1,0 0,1 -1,0 z M 3,19 l 1,0 0,1 -1,0 z M 4,19 l 1,0 0,1 -1,0 z M 7,19 l 1,0 0,1 -1,0 z M 8,19 l 1,0 0,1 -1,0 z M 9,19 l 1,0 0,1 -1,0 z M 10,19 l 1,0 0,1 -1,0 z M 11,19 l 1,0 0,1 -1,0 z M 14,19 l 1,0 0,1 -1,0 z M 19,19 l 1,0 0,1 -1,0 z M 22,19 l 1,0 0,1 -1,0 z M 23,19 l 1,0 0,1 -1,0 z M 24,19 l 1,0 0,1 -1,0 z M 26,19 l 1,0 0,1 -1,0 z M 27,19 l 1,0 0,1 -1,0 z M 30,19 l 1,0 0,1 -1,0 z M 2,20 l 1,0 0,1 -1,0 z M 3,20 l 1,0 0,1 -1,0 z M 4,20 l 1,0 0,1 -1,0 z M 5,20 l 1,0 0,1 -1,0 z M 6,20 l 1,0 0,1 -1,0 z M 7,20 l 1,0 0,1 -1,0 z M 11,20 l 1,0 0,1 -1,0 z M 15,20 l 1,0 0,1 -1,0 z M 17,20 l 1,0 0,1 -1,0 z M 21,20 l 1,0 0,1 -1,0 z M 23,20 l 1,0 0,1 -1,0 z M 24,20 l 1,0 0,1 -1,0 z M 26,20 l 1,0 0,1 -1,0 z M 27,20 l 1,0 0,1 -1,0 z M 28,20 l 1,0 0,1 -1,0 z M 31,20 l 1,0 0,1 -1,0 z M 0,21 l 1,0 0,1 -1,0 z M 1,21 l 1,0 0,1 -1,0 z M 2,21 l 1,0 0,1 -1,0 z M 5,21 l 1,0 0,1 -1,0 z M 7,21 l 1,0 0,1 -1,0 z M 10,21 l 1,0 0,1 -1,0 z M 12,21 l 1,0 0,1 -1,0 z M 13,21 l 1,0 0,1 -1,0 z M 14,21 l 1,0 0,1 -1,0 z M 16,21 l 1,0 0,1 -1,0 z M 17,21 l 1,0 0,1 -1,0 z M 19,21 l 1,0 0,1 -1,0 z M 21,21 l 1,0 0,1 -1,0 z M 26,21 l 1,0 0,1 -1,0 z M 29,21 l 1,0 0,1 -1,0 z M 31,21 l 1,0 0,1 -1,0 z M 32,21 l 1,0 0,1 -1,0 z M 0,22 l 1,0 0,1 -1,0 z M 2,22 l 1,0 0,1 -1,0 z M 5,22 l 1,0 0,1 -1,0 z M 6,22 l 1,0 0,1 -1,0 z M 7,22 l 1,0 0,1 -1,0 z M 8,22 l 1,0 0,1 -1,0 z M 13,22 l 1,0 0,1 -1,0 z M 14,22 l 1,0 0,1 -1,0 z M 15,22 l 1,0 0,1 -1,0 z M 16,22 l 1,0 0,1 -1,0 z M 17,22 l 1,0 0,1 -1,0 z M 18,22 l 1,0 0,1 -1,0 z M 19,22 l 1,0 0,1 -1,0 z M 20,22 l 1,0 0,1 -1,0 z M 27,22 l 1,0 0,1 -1,0 z M 28,22 l 1,0 0,1 -1,0 z M 29,22 l 1,0 0,1 -1,0 z M 31,22 l 1,0 0,1 -1,0 z M 0,23 l 1,0 0,1 -1,0 z M 4,23 l 1,0 0,1 -1,0 z M 8,23 l 1,0 0,1 -1,0 z M 10,23 l 1,0 0,1 -1,0 z M 12,23 l 1,0 0,1 -1,0 z M 13,23 l 1,0 0,1 -1,0 z M 19,23 l 1,0 0,1 -1,0 z M 21,23 l 1,0 0,1 -1,0 z M 22,23 l 1,0 0,1 -1,0 z M 23,23 l 1,0 0,1 -1,0 z M 24,23 l 1,0 0,1 -1,0 z M 25,23 l 1,0 0,1 -1,0 z M 27,23 l 1,0 0,1 -1,0 z M 29,23 l 1,0 0,1 -1,0 z M 30,23 l 1,0 0,1 -1,0 z M 0,24 l 1,0 0,1 -1,0 z M 4,24 l 1,0 0,1 -1,0 z M 5,24 l 1,0 0,1 -1,0 z M 6,24 l 1,0 0,1 -1,0 z M 8,24 l 1,0 0,1 -1,0 z M 9,24 l 1,0 0,1 -1,0 z M 12,24 l 1,0 0,1 -1,0 z M 14,24 l 1,0 0,1 -1,0 z M 15,24 l 1,0 0,1 -1,0 z M 17,24 l 1,0 0,1 -1,0 z M 18,24 l 1,0 0,1 -1,0 z M 19,24 l 1,0 0,1 -1,0 z M 20,24 l 1,0 0,1 -1,0 z M 22,24 l 1,0 0,1 -1,0 z M 23,24 l 1,0 0,1 -1,0 z M 24,24 l 1,0 0,1 -1,0 z M 25,24 l 1,0 0,1 -1,0 z M 26,24 l 1,0 0,1 -1,0 z M 27,24 l 1,0 0,1 -1,0 z M 28,24 l 1,0 0,1 -1,0 z M 29,24 l 1,0 0,1 -1,0 z M 32,24 l 1,0 0,1 -1,0 z M 8,25 l 1,0 0,1 -1,0 z M 9,25 l 1,0 0,1 -1,0 z M 15,25 l 1,0 0,1 -1,0 z M 18,25 l 1,0 0,1 -1,0 z M 19,25 l 1,0 0,1 -1,0 z M 20,25 l 1,0 0,1 -1,0 z M 23,25 l 1,0 0,1 -1,0 z M 24,25 l 1,0 0,1 -1,0 z M 28,25 l 1,0 0,1 -1,0 z M 30,25 l 1,0 0,1 -1,0 z M 32,25 l 1,0 0,1 -1,0 z M 0,26 l 1,0 0,1 -1,0 z M 1,26 l 1,0 0,1 -1,0 z M 2,26 l 1,0 0,1 -1,0 z M 3,26 l 1,0 0,1 -1,0 z M 4,26 l 1,0 0,1 -1,0 z M 5,26 l 1,0 0,1 -1,0 z M 6,26 l 1,0 0,1 -1,0 z M 8,26 l 1,0 0,1 -1,0 z M 9,26 l 1,0 0,1 -1,0 z M 10,26 l 1,0 0,1 -1,0 z M 11,26 l 1,0 0,1 -1,0 z M 12,26 l 1,0 0,1 -1,0 z M 16,26 l 1,0 0,1 -1,0 z M 17,26 l 1,0 0,1 -1,0 z M 18,26 l 1,0 0,1 -1,0 z M 20,26 l 1,0 0,1 -1,0 z M 21,26 l 1,0 0,1 -1,0 z M 23,26 l 1,0 0,1 -1,0 z M 24,26 l 1,0 0,1 -1,0 z M 26,26 l 1,0 0,1 -1,0 z M 28,26 l 1,0 0,1 -1,0 z M 29,26 l 1,0 0,1 -1,0 z M 31,26 l 1,0 0,1 -1,0 z M 0,27 l 1,0 0,1 -1,0 z M 6,27 l 1,0 0,1 -1,0 z M 9,27 l 1,0 0,1 -1,0 z M 11,27 l 1,0 0,1 -1,0 z M 14,27 l 1,0 0,1 -1,0 z M 19,27 l 1,0 0,1 -1,0 z M 21,27 l 1,0 0,1 -1,0 z M 22,27 l 1,0 0,1 -1,0 z M 24,27 l 1,0 0,1 -1,0 z M 28,27 l 1,0 0,1 -1,0 z M 29,27 l 1,0 0,1 -1,0 z M 30,27 l 1,0 0,1 -1,0 z M 31,27 l 1,0 0,1 -1,0 z M 0,28 l 1,0 0,1 -1,0 z M 2,28 l 1,0 0,1 -1,0 z M 3,28 l 1,0 0,1 -1,0 z M 4,28 l 1,0 0,1 -1,0 z M 6,28 l 1,0 0,1 -1,0 z M 8,28 l 1,0 0,1 -1,0 z M 11,28 l 1,0 0,1 -1,0 z M 17,28 l 1,0 0,1 -1,0 z M 18,28 l 1,0 0,1 -1,0 z M 22,28 l 1,0 0,1 -1,0 z M 24,28 l 1,0 0,1 -1,0 z M 25,28 l 1,0 0,1 -1,0 z M 26,28 l 1,0 0,1 -1,0 z M 27,28 l 1,0 0,1 -1,0 z M 28,28 l 1,0 0,1 -1,0 z M 31,28 l 1,0 0,1 -1,0 z M 32,28 l 1,0 0,1 -1,0 z M 0,29 l 1,0 0,1 -1,0 z M 2,29 l 1,0 0,1 -1,0 z M 3,29 l 1,0 0,1 -1,0 z M 4,29 l 1,0 0,1 -1,0 z M 6,29 l 1,0 0,1 -1,0 z M 8,29 l 1,0 0,1 -1,0 z M 10,29 l 1,0 0,1 -1,0 z M 12,29 l 1,0 0,1 -1,0 z M 13,29 l 1,0 0,1 -1,0 z M 14,29 l 1,0 0,1 -1,0 z M 17,29 l 1,0 0,1 -1,0 z M 18,29 l 1,0 0,1 -1,0 z M 20,29 l 1,0 0,1 -1,0 z M 23,29 l 1,0 0,1 -1,0 z M 27,29 l 1,0 0,1 -1,0 z M 28,29 l 1,0 0,1 -1,0 z M 0,30 l 1,0 0,1 -1,0 z M 2,30 l 1,0 0,1 -1,0 z M 3,30 l 1,0 0,1 -1,0 z M 4,30 l 1,0 0,1 -1,0 z M 6,30 l 1,0 0,1 -1,0 z M 8,30 l 1,0 0,1 -1,0 z M 9,30 l 1,0 0,1 -1,0 z M 13,30 l 1,0 0,1 -1,0 z M 14,30 l 1,0 0,1 -1,0 z M 16,30 l 1,0 0,1 -1,0 z M 18,30 l 1,0 0,1 -1,0 z M 20,30 l 1,0 0,1 -1,0 z M 24,30 l 1,0 0,1 -1,0 z M 25,30 l 1,0 0,1 -1,0 z M 26,30 l 1,0 0,1 -1,0 z M 30,30 l 1,0 0,1 -1,0 z M 0,31 l 1,0 0,1 -1,0 z M 6,31 l 1,0 0,1 -1,0 z M 8,31 l 1,0 0,1 -1,0 z M 9,31 l 1,0 0,1 -1,0 z M 10,31 l 1,0 0,1 -1,0 z M 12,31 l 1,0 0,1 -1,0 z M 13,31 l 1,0 0,1 -1,0 z M 17,31 l 1,0 0,1 -1,0 z M 19,31 l 1,0 0,1 -1,0 z M 22,31 l 1,0 0,1 -1,0 z M 23,31 l 1,0 0,1 -1,0 z M 29,31 l 1,0 0,1 -1,0 z M 30,31 l 1,0 0,1 -1,0 z M 0,32 l 1,0 0,1 -1,0 z M 1,32 l 1,0 0,1 -1,0 z M 2,32 l 1,0 0,1 -1,0 z M 3,32 l 1,0 0,1 -1,0 z M 4,32 l 1,0 0,1 -1,0 z M 5,32 l 1,0 0,1 -1,0 z M 6,32 l 1,0 0,1 -1,0 z M 8,32 l 1,0 0,1 -1,0 z M 10,32 l 1,0 0,1 -1,0 z M 12,32 l 1,0 0,1 -1,0 z M 14,32 l 1,0 0,1 -1,0 z M 17,32 l 1,0 0,1 -1,0 z M 21,32 l 1,0 0,1 -1,0 z M 23,32 l 1,0 0,1 -1,0 z M 24,32 l 1,0 0,1 -1,0 z M 25,32 l 1,0 0,1 -1,0 z M 27,32 l 1,0 0,1 -1,0 z M 28,32 l 1,0 0,1 -1,0 z M 31,32 l 1,0 0,1 -1,0 z " />
           </svg>
-          <div style="font-size: 16px; font-weight: 700; color: var(--primary-dark);">掃碼開啟上傳頁</div>
-          <div style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
-            目前已有 <strong id="qrLiveCount" style="color: var(--primary);">0</strong> 張照片上傳中…
-          </div>
-          <button class="btn-secondary" style="margin-top: 14px;" onclick="switchView('upload')">
-            模擬掃碼 → 直接進入上傳頁
-          </button>
+          <div style="font-size: 16px; font-weight: 900; color: var(--c-green);">掃碼直達上傳頁</div>
+          <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">已上傳 <strong id="qrLiveCount" style="color: var(--c-green);">0</strong> 張</div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ==================== LIGHTBOX MODAL ==================== -->
-  <div class="lightbox" id="lightbox" onclick="closeLightboxOnBackdrop(event)">
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
     <div class="lightbox-card">
-      <button class="lightbox-close" onclick="closeLightbox()" aria-label="關閉">✕</button>
+      <button class="lb-close" onclick="closeLightbox()">✕</button>
       <div class="lightbox-img-pane">
         <img id="lbImg" alt="放大照片" />
       </div>
-      <div class="lightbox-info-pane">
+      <div class="lightbox-info">
         <div>
           <span class="lb-badge" id="lbBadge"></span>
           <h3 class="lb-title" id="lbTitle"></h3>
-          <div class="lb-prompt" id="lbPrompt"></div>
           <div class="lb-note" id="lbNote"></div>
           <div class="lb-author" id="lbAuthor"></div>
         </div>
@@ -1032,179 +748,83 @@
   </div>
 
   <script>
-    // 10 Front Cards + 1 Back Bonus Card (Exact match with Google Doc Section 4 & 7)
-    const CARDS = [
-      { id: "01", short: "01 厚覆蓋壓草", title: "厚覆蓋壓草（Mulching）", layer: "第 1 層：設計與生態預防", prompt: "找出一處利用乾草、落葉、木屑或厚紙板覆蓋土壤的地方，觀察下面有沒有長雜草或土壤是否濕潤。" },
-      { id: "02", short: "02 多樣性混植", title: "多樣性混植（Polyculture）", layer: "第 1 層：設計與生態預防", prompt: "找出至少 3 種不同植物種在一起的區域，想想這樣混植如何幫彼此擋蟲或共享空間。" },
-      { id: "03", short: "03 忌避／芳香植物", title: "忌避／芳香植物", layer: "第 1 層：設計與生態預防", prompt: "找出一種氣味特別濃郁的植物（輕摸聞聞看），它怎麼幫鄰居植物趕走或干擾害蟲？" },
-      { id: "04", short: "04 吸引天敵棲地", title: "吸引天敵的微棲地", layer: "第 2 層：生物防治與天敵棲地", prompt: "找出一個可能吸引益蟲、青蛙、蜥蜴或鳥類來住的角落，拍下這個「生態保全宿舍」。" },
-      { id: "05", short: "05 物理機械防治", title: "物理與機械防治", layer: "第 3 層：物理與機械防治", prompt: "找出一處用「物理阻隔」或「陷阱」保護作物的設計，看看它防的是哪種生物？" },
-      { id: "06", short: "06 雜草＝可用資源", title: "雜草＝可用資源", layer: "雜草新視角", prompt: "找出一種長在基地裡、但其實可以吃、泡茶、餵雞或當堆肥材料的「雜草」。" },
-      { id: "07", short: "07 雜草＝土壤診斷", title: "雜草＝土壤診斷書", layer: "雜草新視角", prompt: "觀察一片雜草長得特別茂盛或特別稀疏的地方，從草種或長勢猜猜看這裡的土壤狀態！" },
-      { id: "08", short: "08 生態容忍度", title: "生態容忍度（留一點給自然）", layer: "生態容忍度", prompt: "找出一株葉片有被蟲咬過、但整棵植物依然很有生命力的作物，拍下「共存」的證據。" },
-      { id: "09", short: "09 分區管理差異", title: "分區（Zone）管理差異", layer: "分區管理（Zone）", prompt: "比較基地中「常走動區」與「外圍區」的除草或照顧方式，拍下其中一處的管理痕跡。" },
-      { id: "10", short: "10 砍倒就地覆蓋", title: "砍倒就地覆蓋（Chop & Drop）", layer: "雜草新視角／覆蓋", prompt: "找出一處剛割下的草、修剪下來的枝葉沒有清運丟掉，而是直接留在地表當養分的地方。" },
-      { id: "bonus", short: "★ 背面彩蛋", title: "隱藏版生態夥伴・自由觀察題", layer: "卡片背面加碼題", prompt: "除了剛剛簡報提到的內容，你在基地裡還發現了什麼「上面沒講，但你覺得也是整合病蟲害管理的一部分」的細節？", isBonus: true }
-    ];
-
-    // Helper: Generate warm botanical SVG illustrations as data URIs for offline-safe demo photos
-    function makeIllustration(bg1, bg2, emoji, label, sub) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
-        <defs>
-          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="${bg1}"/>
-            <stop offset="100%" stop-color="${bg2}"/>
-          </linearGradient>
-        </defs>
-        <rect width="800" height="600" fill="url(#g)"/>
-        <circle cx="670" cy="110" r="95" fill="rgba(255,255,255,0.18)"/>
-        <circle cx="130" cy="500" r="140" fill="rgba(255,255,255,0.12)"/>
-        <rect x="60" y="60" width="680" height="480" rx="28" fill="rgba(255,253,249,0.22)" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-dasharray="10 8"/>
-        <text x="400" y="295" text-anchor="middle" font-size="140">${emoji}</text>
-        <text x="400" y="405" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="34" font-weight="700" fill="#FFFFFF">${label}</text>
-        <text x="400" y="452" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="22" fill="rgba(255,255,255,0.9)">${sub}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    }
-
-    const DEFAULT_PHOTOS = [
-      {
-        id: "demo-1",
-        cardId: "01",
-        author: "第 1 組・小明",
-        note: "果樹底下鋪了厚厚一層乾草和落葉，手伸進去摸土超濕潤涼爽，底下幾乎沒有雜草！",
-        time: "14:28",
-        img: makeIllustration("#92400E", "#D97706", "🍂", "厚落葉覆蓋菜床", "（原型示範實景圖）")
-      },
-      {
-        id: "demo-2",
-        cardId: "bonus",
-        author: "第 3 組・佩珊",
-        note: "菜架角落發現超大張蜘蛛網，上面已經抓到好幾隻小飛蟲，簡報沒提到但超像免費保全！",
-        time: "14:30",
-        img: makeIllustration("#581C87", "#7E22CE", "🕸️", "菜架角落的蜘蛛網", "（背面彩蛋示範圖）")
-      },
-      {
-        id: "demo-3",
-        cardId: "03",
-        author: "第 2 組・郁婷",
-        note: "菜床邊緣穿插種了萬壽菊跟香茅，輕摸味道超濃郁，旁邊葉菜真的比較少蟲咬。",
-        time: "14:31",
-        img: makeIllustration("#B45309", "#EAB308", "🌼", "菜床邊的萬壽菊與香茅", "（原型示範實景圖）")
-      },
-      {
-        id: "demo-4",
-        cardId: "04",
-        author: "第 5 組・志豪",
-        note: "生態池旁邊堆了一處枯木和石頭縫，剛才親眼看到一隻蜥蜴鑽進去躲太陽！",
-        time: "14:33",
-        img: makeIllustration("#1E4E8C", "#2F855A", "🦎", "生態池旁的枯木微棲地", "（原型示範實景圖）")
-      },
-      {
-        id: "demo-5",
-        cardId: "08",
-        author: "第 4 組・建宏",
-        note: "這棵十字花科外葉被咬了好幾個洞，但中間新芽超健康，這就是留一點給自然吃吧！",
-        time: "14:34",
-        img: makeIllustration("#3F6212", "#65A30D", "🥬", "有蟲咬痕但健壯的蔬菜", "（原型示範實景圖）")
-      },
-      {
-        id: "demo-6",
-        cardId: "10",
-        author: "第 6 組・怡君",
-        note: "果園剛割下來的咸豐草沒有清走，直接原地鋪在木瓜樹頭當養分跟覆蓋！",
-        time: "14:35",
-        img: makeIllustration("#365314", "#A16207", "🌾", "割草原地覆蓋果樹頭", "（原型示範實景圖）")
-      },
-      {
-        id: "demo-7",
-        cardId: "bonus",
-        author: "第 2 組・承恩",
-        note: "水溝邊陰涼草叢裡躲著一隻小青蛙，晚上應該會幫忙把菜園裡的蝸牛吃掉！",
-        time: "14:36",
-        img: makeIllustration("#4C1D95", "#0F766E", "🐸", "草叢陰涼處的小青蛙", "（背面彩蛋示範圖）")
-      }
-    ];
-
-    const STORAGE_KEY = "iwpm_40th_pdc_photos_v1";
     const API_URL = "https://script.google.com/macros/s/AKfycbxW4FerrFumTc4lf0loXgSdONEv5RMod-Oq-C3OVbptcKX6JiSMvLf04I1iGG5USPFg/exec";
+
+    const PALETTE_HEX = {
+      green: "#264638",
+      mist:  "#2E4C5B",
+      earth: "#5C3D28",
+      warm:  "#B45309",
+      bonus: "#6B4691"
+    };
+
+    const CARDS = [
+      { id: "01", pal: "green", short: "01 厚覆蓋壓草", title: "厚覆蓋壓草" },
+      { id: "02", pal: "green", short: "02 多樣性混植", title: "多樣性混植" },
+      { id: "03", pal: "green", short: "03 忌避與芳香植物", title: "忌避與芳香植物" },
+      { id: "04", pal: "mist",  short: "04 吸引天敵棲地", title: "吸引天敵的微棲地" },
+      { id: "05", pal: "mist",  short: "05 物理與機械防治", title: "物理與機械防治" },
+      { id: "06", pal: "earth", short: "06 雜草＝可用資源", title: "雜草＝可用資源" },
+      { id: "07", pal: "earth", short: "07 雜草＝土壤診斷書", title: "雜草＝土壤診斷書" },
+      { id: "08", pal: "warm",  short: "08 留一點給自然", title: "留一點給自然" },
+      { id: "09", pal: "warm",  short: "09 分區管理差異", title: "分區管理差異" },
+      { id: "10", pal: "earth", short: "10 砍倒就地覆蓋", title: "砍倒就地覆蓋" },
+      { id: "bonus", pal: "bonus", short: "★ 題目以外的發現", title: "題目以外的發現" }
+    ];
+
     let photos = [];
     let currentFilter = "all";
     let selectedPhotoDataUrl = "";
     let lightboxList = [];
     let lightboxIndex = 0;
     let isFetching = false;
-    let lastJsonSignature = "";
-
-    async function fetchPhotosFromCloud(showLoading = false) {
-      if (isFetching) return;
-      isFetching = true;
-      const statusEl = document.getElementById("syncStatusText");
-      if (showLoading && statusEl) {
-        statusEl.innerHTML = `<strong>🔄 正在從 Google 雲端同步最新照片…</strong>`;
-      }
-      try {
-        const res = await fetch(API_URL + "?t=" + Date.now());
-        const data = await res.json();
-        if (data && data.ok && Array.isArray(data.photos)) {
-          const sig = data.photos.map(p => p.id).join(",");
-          const changed = sig !== lastJsonSignature;
-          lastJsonSignature = sig;
-          photos = data.photos;
-          if (changed || showLoading) {
-            renderWall();
-          } else {
-            updateCounts();
-          }
-          const now = new Date();
-          const ts = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
-          if (statusEl) {
-            statusEl.innerHTML = `<strong>🟢 雲端同步中（最後更新 ${ts}）：</strong>目前共 ${photos.length} 張基地實景照片，每 5 秒自動更新。`;
-          }
-        }
-      } catch (err) {
-        if (statusEl) {
-          statusEl.innerHTML = `<strong>🟡 連線稍慢：</strong>正在重試同步 Google 雲端照片牆，可點右側手動刷新。`;
-        }
-      } finally {
-        isFetching = false;
-      }
-    }
+    let lastSig = "";
 
     function getCardMeta(cardId) {
       return CARDS.find(c => c.id === cardId) || CARDS[0];
     }
 
-    // View Switching
-    function switchView(viewName) {
+    function switchView(name) {
       document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
-      document.getElementById("view-" + viewName).classList.add("active");
+      document.getElementById("view-" + name).classList.add("active");
       document.querySelectorAll(".mode-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.view === viewName);
+        btn.classList.toggle("active", btn.dataset.view === name);
       });
-      if (viewName === "wall") renderWall();
-      if (viewName === "upload") resetUploadForm();
+      if (name === "wall") renderWall();
+      if (name === "upload") resetUploadForm();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // Populate Card Select Dropdown
-    function initUploadDropdown() {
+    function initDropdown() {
       const sel = document.getElementById("cardSelect");
-      sel.innerHTML = CARDS.map(c =>
-        `<option value="${c.id}">${c.isBonus ? "★ 卡片背面：隱藏版生態夥伴・自由觀察題" : `【任務卡 ${c.id}】${c.title}`}</option>`
-      ).join("");
-      updateTaskPreview();
+      sel.innerHTML = CARDS.map(c => `<option value="${c.id}">${c.short}</option>`).join("");
     }
 
-    function updateTaskPreview() {
-      const cardId = document.getElementById("cardSelect").value;
-      const meta = getCardMeta(cardId);
-      const box = document.getElementById("taskPreview");
-      box.className = "task-preview" + (meta.isBonus ? " bonus" : "");
-      box.innerHTML = `<strong>${meta.layer}</strong><br/>${meta.prompt}`;
+    async function fetchPhotosFromCloud(manual = false) {
+      if (isFetching) return;
+      isFetching = true;
+      const lbl = document.getElementById("syncLabel");
+      if (manual && lbl) lbl.textContent = "更新中…";
+      try {
+        const res = await fetch(API_URL + "?t=" + Date.now());
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.photos)) {
+          const sig = data.photos.map(p => p.id).join(",");
+          const changed = sig !== lastSig;
+          lastSig = sig;
+          photos = data.photos;
+          if (changed || manual) renderWall();
+          else updateCounts();
+          const now = new Date();
+          if (lbl) lbl.textContent = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        }
+      } catch (e) {
+        if (lbl) lbl.textContent = "重試中";
+      } finally {
+        isFetching = false;
+      }
     }
 
-    // Image Compression via Canvas
     function handleFileSelect(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1213,8 +833,7 @@
         const img = new Image();
         img.onload = function() {
           const maxW = 1000;
-          let w = img.width;
-          let h = img.height;
+          let w = img.width, h = img.height;
           if (w > maxW) {
             h = Math.round((h * maxW) / w);
             w = maxW;
@@ -1222,46 +841,15 @@
           const canvas = document.createElement("canvas");
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, w, h);
+          canvas.getContext("2d").drawImage(img, 0, 0, w, h);
           selectedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.78);
-          showPhotoPreview(selectedPhotoDataUrl);
+          document.getElementById("previewImg").src = selectedPhotoDataUrl;
+          document.getElementById("previewWrap").style.display = "block";
+          document.getElementById("photoPicker").style.display = "none";
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
-    }
-
-    function fillDemoPhoto() {
-      const cardId = document.getElementById("cardSelect").value;
-      const meta = getCardMeta(cardId);
-      const emojis = { "01": "🍂", "02": "🌱", "03": "🌿", "04": "🐞", "05": "🕸️", "06": "🥗", "07": "🪴", "08": "🐛", "09": "🗺️", "10": "🌾", "bonus": "🦋" };
-      const bg1 = meta.isBonus ? "#6B4691" : "#B45309";
-      const bg2 = meta.isBonus ? "#9333EA" : "#4D7C0F";
-      const svgUrl = makeIllustration(bg1, bg2, emojis[cardId] || "🌱", meta.title, "學員實景測試照片");
-      const img = new Image();
-      img.onload = function() {
-        const canvas = document.createElement("canvas");
-        canvas.width = 800;
-        canvas.height = 600;
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, 800, 600);
-        selectedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.85);
-        showPhotoPreview(selectedPhotoDataUrl);
-      };
-      img.src = svgUrl;
-      if (!document.getElementById("authorInput").value) {
-        document.getElementById("authorInput").value = "測試學員・阿柴";
-      }
-      if (!document.getElementById("noteInput").value) {
-        document.getElementById("noteInput").value = `我在基地角落找到了「${meta.title}」的實景！`;
-      }
-    }
-
-    function showPhotoPreview(url) {
-      document.getElementById("previewImg").src = url;
-      document.getElementById("previewWrap").style.display = "block";
-      document.getElementById("photoPicker").style.display = "none";
     }
 
     function clearSelectedPhoto() {
@@ -1274,42 +862,35 @@
     async function handleUpload(event) {
       event.preventDefault();
       if (!selectedPhotoDataUrl) {
-        alert("請先拍照／選擇一張照片（或點擊「一鍵代入模擬實景圖測試」）！");
+        alert("請先拍照或從相簿選擇照片！");
         return;
       }
       const btn = document.getElementById("submitBtn");
       btn.disabled = true;
-      btn.textContent = "⏳ 正在上傳到雲端照片牆，請稍候…";
+      btn.textContent = "⏳ 上傳中…";
 
       const cardId = document.getElementById("cardSelect").value;
-      const author = document.getElementById("authorInput").value.trim() || "匿名生態偵探";
-      const note = document.getElementById("noteInput").value.trim() || "（已上傳基地實景照片，待口頭分享）";
+      const author = document.getElementById("authorInput").value.trim() || "匿名";
+      const note = document.getElementById("noteInput").value.trim() || "";
 
       try {
         const res = await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            cardId,
-            author,
-            note,
-            imageBase64: selectedPhotoDataUrl
-          })
+          body: JSON.stringify({ cardId, author, note, imageBase64: selectedPhotoDataUrl })
         });
         const result = await res.json();
-        if (!result || !result.ok) {
-          throw new Error((result && result.error) || "上傳回傳異常");
-        }
+        if (!result || !result.ok) throw new Error((result && result.error) || "上傳異常");
         photos.unshift(result.photo);
-        lastJsonSignature = photos.map(p => p.id).join(",");
+        lastSig = photos.map(p => p.id).join(",");
         updateCounts();
         document.getElementById("uploadForm").style.display = "none";
         document.getElementById("uploadSuccess").classList.add("show");
       } catch (err) {
-        alert("上傳失敗（可能基地訊號較弱）：" + err.message + "\n\n建議先用手機拍照留存，回教室連 Wi-Fi 再補傳！");
+        alert("上傳失敗，請先留存於手機相簿，回教室再補傳！\n（" + err.message + "）");
       } finally {
         btn.disabled = false;
-        btn.textContent = "送出上傳到照片牆 →";
+        btn.textContent = "送出上傳";
       }
     }
 
@@ -1320,104 +901,86 @@
       document.getElementById("noteInput").value = "";
     }
 
-    // Render Wall & Filters
     function updateCounts() {
       document.getElementById("totalCountBadge").textContent = photos.length;
-      document.getElementById("wallTotalNum").textContent = photos.length;
       document.getElementById("qrLiveCount").textContent = photos.length;
     }
 
     function renderFilterBar() {
       const bar = document.getElementById("filterBar");
-      const countBy = (id) => photos.filter(p => p.cardId === id).length;
-
-      let html = `<button class="filter-chip ${currentFilter === "all" ? "active" : ""}" onclick="setFilter('all')">全部 <span class="chip-num">(${photos.length})</span></button>`;
-
-      // Put Bonus right after All for easy teacher highlight
-      const bonusCard = CARDS.find(c => c.id === "bonus");
-      html += `<button class="filter-chip bonus-chip ${currentFilter === "bonus" ? "active" : ""}" onclick="setFilter('bonus')">${bonusCard.short} <span class="chip-num">(${countBy("bonus")})</span></button>`;
-
-      CARDS.filter(c => !c.isBonus).forEach(c => {
-        const cnt = countBy(c.id);
-        html += `<button class="filter-chip ${currentFilter === c.id ? "active" : ""}" onclick="setFilter('${c.id}')">${c.short} <span class="chip-num">(${cnt})</span></button>`;
+      const countBy = id => photos.filter(p => p.cardId === id).length;
+      let html = `<button class="filter-chip ${currentFilter === "all" ? "active" : ""}" onclick="setFilter('all')">全部 (${photos.length})</button>`;
+      const bonus = CARDS.find(c => c.id === "bonus");
+      html += `<button class="filter-chip ${currentFilter === "bonus" ? "active" : ""}" data-pal="bonus" onclick="setFilter('bonus')">${bonus.short} (${countBy("bonus")})</button>`;
+      CARDS.filter(c => c.id !== "bonus").forEach(c => {
+        html += `<button class="filter-chip ${currentFilter === c.id ? "active" : ""}" data-pal="${c.pal}" onclick="setFilter('${c.id}')">${c.short} (${countBy(c.id)})</button>`;
       });
-
       bar.innerHTML = html;
     }
 
-    function setFilter(filterId) {
-      currentFilter = filterId;
+    function setFilter(id) {
+      currentFilter = id;
       renderWall();
     }
 
     function renderWall() {
       updateCounts();
       renderFilterBar();
-
       const grid = document.getElementById("photoGrid");
-      const filtered = currentFilter === "all" ? photos : photos.filter(p => p.cardId === currentFilter);
-      lightboxList = filtered;
+      const list = currentFilter === "all" ? photos : photos.filter(p => p.cardId === currentFilter);
+      lightboxList = list;
 
-      if (filtered.length === 0) {
-        const meta = getCardMeta(currentFilter);
-        grid.innerHTML = `
-          <div class="empty-state">
-            <div style="font-size: 36px; margin-bottom: 8px;">🔍</div>
-            <div style="font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px;">
-              目前還沒有「${meta.title}」的上傳照片
-            </div>
-            <p style="font-size: 13px; margin-bottom: 14px;">快切換到手機上傳頁，搶先上傳第一張實景觀察吧！</p>
-            <button class="btn-secondary" style="width:auto; padding:8px 18px;" onclick="switchView('upload')">前往上傳</button>
-          </div>`;
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state">目前還沒有上傳照片</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map((p, idx) => {
+      grid.innerHTML = list.map((p, idx) => {
         const meta = getCardMeta(p.cardId);
-        const fallbackUrl = p.fileId ? `https://drive.google.com/thumbnail?id=${p.fileId}&sz=w1000` : "";
+        const color = PALETTE_HEX[meta.pal];
+        const fb = p.fileId ? `https://drive.google.com/thumbnail?id=${p.fileId}&sz=w1000` : "";
         return `
-          <article class="photo-card ${p.isNew ? "is-new" : ""}" onclick="openLightbox(${idx})">
+          <article class="photo-card" style="--card-color:${color}" onclick="openLightbox(${idx})">
             <div class="card-img-box">
-              <img src="${p.img}" alt="${meta.title}" loading="lazy" onerror="if(this.dataset.fb && !this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fb;}" data-fb="${fallbackUrl}" />
-              <span class="card-tag ${meta.isBonus ? "bonus" : ""}">${meta.short}</span>
+              <img src="${p.img}" alt="${meta.title}" loading="lazy" data-fb="${fb}" onerror="if(this.dataset.fb&&!this.dataset.t){this.dataset.t='1';this.src=this.dataset.fb;}" />
+              <span class="card-tag">${meta.short}</span>
             </div>
             <div class="card-body">
-              <p class="card-note">${escapeHtml(p.note)}</p>
+              ${p.note ? `<p class="card-note">${escapeHtml(p.note)}</p>` : ""}
               <div class="card-meta">
-                <span>👤 ${escapeHtml(p.author)}</span>
-                <span>🕒 ${p.time}</span>
+                <span>${escapeHtml(p.author)}</span>
+                <span>${p.time}</span>
               </div>
             </div>
           </article>`;
       }).join("");
     }
 
-    // Lightbox
     function openLightbox(idx) {
       lightboxIndex = idx;
-      updateLightboxContent();
+      updateLightbox();
       document.getElementById("lightbox").classList.add("open");
       document.body.style.overflow = "hidden";
     }
 
-    function updateLightboxContent() {
+    function updateLightbox() {
       const p = lightboxList[lightboxIndex];
       if (!p) return;
       const meta = getCardMeta(p.cardId);
+      const color = PALETTE_HEX[meta.pal];
       document.getElementById("lbImg").src = p.img;
       const badge = document.getElementById("lbBadge");
-      badge.textContent = meta.isBonus ? "★ 背面彩蛋・自由觀察" : `任務卡 ${meta.id}｜${meta.layer}`;
-      badge.className = "lb-badge" + (meta.isBonus ? " bonus" : "");
+      badge.textContent = meta.short;
+      badge.style.background = color;
       document.getElementById("lbTitle").textContent = meta.title;
-      document.getElementById("lbPrompt").textContent = "任務題目：" + meta.prompt;
-      document.getElementById("lbNote").textContent = "「" + p.note + "」";
-      document.getElementById("lbAuthor").textContent = `拍攝者：${p.author}　｜　上傳時間：${p.time}（第 ${lightboxIndex + 1} / ${lightboxList.length} 張）`;
+      document.getElementById("lbNote").textContent = p.note || "";
+      document.getElementById("lbAuthor").textContent = `${p.author}　｜　${p.time}（${lightboxIndex + 1} / ${lightboxList.length}）`;
     }
 
     function navigateLightbox(delta) {
       if (lightboxList.length <= 1) return;
       lightboxIndex = (lightboxIndex + delta + lightboxList.length) % lightboxList.length;
-      updateLightboxContent();
+      updateLightbox();
     }
 
     function closeLightbox() {
@@ -1425,47 +988,31 @@
       document.body.style.overflow = "";
     }
 
-    function closeLightboxOnBackdrop(e) {
-      if (e.target.id === "lightbox") closeLightbox();
-    }
-
-    document.addEventListener("keydown", (e) => {
+    document.addEventListener("keydown", e => {
       if (!document.getElementById("lightbox").classList.contains("open")) return;
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") navigateLightbox(-1);
       if (e.key === "ArrowRight") navigateLightbox(1);
     });
 
-    // Live sync across browser tabs!
-    window.addEventListener("storage", (e) => {
-      if (e.key === STORAGE_KEY) {
-        loadPhotos();
-        renderWall();
-      }
-    });
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     }
 
-    // Init: support ?mode=upload direct link + 5s auto cloud polling
-    initUploadDropdown();
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialMode = urlParams.get("mode");
-    if (initialMode === "upload" || initialMode === "qr" || initialMode === "wall") {
-      switchView(initialMode);
+    // Init
+    initDropdown();
+    const mode = new URLSearchParams(window.location.search).get("mode");
+    if (mode === "upload") {
+      document.body.classList.add("student-mode");
+      switchView("upload");
+    } else if (mode === "qr") {
+      switchView("qr");
     }
     fetchPhotosFromCloud(true);
     setInterval(() => {
-      const lbOpen = document.getElementById("lightbox").classList.contains("open");
-      const uploadActive = document.getElementById("view-upload").classList.contains("active");
-      if (!lbOpen && !uploadActive) {
-        fetchPhotosFromCloud(false);
-      }
+      const lb = document.getElementById("lightbox").classList.contains("open");
+      const up = document.getElementById("view-upload").classList.contains("active");
+      if (!lb && !up) fetchPhotosFromCloud(false);
     }, 5000);
   </script>
 </body>
