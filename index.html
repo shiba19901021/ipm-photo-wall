@@ -3,54 +3,82 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>整合病蟲害管理｜基地觀察照片牆</title>
+  <title>基地生態觀察相片牆</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #F5F2EB;
-      --surface: #FAF9F4;
-      --white: #FFFFFF;
-      --text: #1C1917;
+      --wood-base: #2B1C12;
+      --wood-mid: #3A2618;
+      --wood-dark: #1E130B;
+      --paper: #FFFFFF;
+      --paper-warm: #FCFBF8;
+      --kraft: rgba(224, 189, 138, 0.9);
+      --ink: #1C1917;
       --muted: #57534E;
-      --border: #DDD6CA;
+      --light-ink: #F7EFE4;
+      --light-muted: #CBBBA6;
+      --line: rgba(232, 200, 155, 0.18);
 
       --c-green: #264638;
-      --c-mist: #2E4C5B;
+      --c-mist:  #2E4C5B;
       --c-earth: #5C3D28;
-      --c-warm: #B45309;
+      --c-warm:  #B45309;
       --c-bonus: #6B4691;
-      --accent: #E9B949;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background-color: var(--wood-base);
+      background-image:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 224, 178, 0.08) 0%, transparent 62%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 235, 205, 0.028) 0px,
+          rgba(255, 235, 205, 0.028) 1px,
+          transparent 1px,
+          transparent 7px,
+          rgba(0, 0, 0, 0.06) 7px,
+          rgba(0, 0, 0, 0.06) 9px,
+          transparent 9px,
+          transparent 22px
+        ),
+        repeating-linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.22) 0px,
+          rgba(0, 0, 0, 0.22) 1.5px,
+          rgba(255, 228, 190, 0.04) 1.5px,
+          rgba(255, 228, 190, 0.04) 3px,
+          transparent 3px,
+          transparent 84px
+        ),
+        linear-gradient(160deg, var(--wood-mid) 0%, var(--wood-base) 52%, var(--wood-dark) 100%);
+      background-attachment: fixed;
+      color: var(--light-ink);
       line-height: 1.55;
       min-height: 100vh;
     }
 
-    /* Topbar (hidden in student ?mode=upload) */
+    .serif { font-family: "Noto Serif TC", "Noto Sans TC", serif; }
+
+    /* ==================== TOPBAR ==================== */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: var(--c-green);
-      color: #FAF8F2;
-      padding: 12px 20px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+      background: rgba(34, 21, 12, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      padding: 13px 22px;
     }
 
-    body.student-mode .topbar {
-      display: none;
-    }
+    body.student-mode .topbar { display: none; }
 
     .topbar-inner {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -62,13 +90,15 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .brand-title {
-      font-size: 18px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 20px;
       font-weight: 900;
-      letter-spacing: 0.4px;
+      letter-spacing: 1.5px;
+      color: var(--light-ink);
     }
 
     .sync-pill {
@@ -76,18 +106,17 @@
       align-items: center;
       gap: 6px;
       font-size: 12px;
-      color: #DFECE4;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 3px 10px;
+      color: var(--light-muted);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--line);
+      padding: 3px 11px;
       border-radius: 999px;
       cursor: pointer;
-      border: none;
       font-family: inherit;
+      transition: background 0.15s;
     }
 
-    .sync-pill:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
+    .sync-pill:hover { background: rgba(255, 255, 255, 0.14); color: #FFF; }
 
     .sync-dot {
       width: 7px;
@@ -98,7 +127,8 @@
 
     .mode-tabs {
       display: flex;
-      background: rgba(0, 0, 0, 0.22);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--line);
       padding: 4px;
       border-radius: 999px;
       gap: 4px;
@@ -107,11 +137,11 @@
     .mode-btn {
       border: none;
       background: transparent;
-      color: #DFECE4;
+      color: var(--light-muted);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s;
@@ -120,48 +150,69 @@
       gap: 6px;
     }
 
+    .mode-btn:hover { color: #FFF; }
+
     .mode-btn.active {
-      background: var(--accent);
-      color: #1C1917;
+      background: #D4AE7B;
+      color: #1A140E;
     }
 
     .badge-count {
-      background: rgba(0, 0, 0, 0.15);
+      background: rgba(0, 0, 0, 0.16);
       padding: 0 7px;
       border-radius: 999px;
       font-size: 12px;
     }
 
-    /* Container */
+    /* ==================== CONTAINER ==================== */
     .container {
-      max-width: 1240px;
+      max-width: 1280px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 24px 20px 64px;
     }
 
     body.student-mode .container {
-      padding: 16px 14px 36px;
+      padding: 26px 14px 44px;
     }
 
     .view-section { display: none; }
     .view-section.active { display: block; }
 
-    /* ==================== WALL VIEW ==================== */
+    /* ==================== COMPACT GROUPED FILTER BAR ==================== */
+    .filter-wrap {
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 7px;
-      margin-bottom: 18px;
-      padding: 12px;
-      background: var(--white);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
+      padding: 8px 12px;
+      background: rgba(255, 244, 228, 0.055);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      width: fit-content;
+      max-width: 100%;
     }
 
+    .sub-filter-bar {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-left: 10px;
+    }
+
+    .sub-filter-bar.show { display: flex; }
+
     .filter-chip {
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
+      border: 1px solid transparent;
+      background: transparent;
+      color: #E2D5C3;
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
@@ -169,90 +220,141 @@
       border-radius: 999px;
       cursor: pointer;
       transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .filter-chip:hover { opacity: 0.85; }
+    .filter-chip:hover { background: rgba(255, 255, 255, 0.1); color: #FFF; }
+
+    .chip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
 
     .filter-chip.active {
-      color: #FFFFFF;
-      border-color: transparent;
-      background: var(--c-green);
+      color: #1A140E;
+      background: #D4AE7B;
     }
 
-    .filter-chip[data-pal="green"].active { background: var(--c-green); }
-    .filter-chip[data-pal="mist"].active  { background: var(--c-mist); }
-    .filter-chip[data-pal="earth"].active { background: var(--c-earth); }
-    .filter-chip[data-pal="warm"].active  { background: var(--c-warm); }
-    .filter-chip[data-pal="bonus"].active { background: var(--c-bonus); }
+    .filter-chip[data-pal="green"].active { background: #3D735B; color: #FFF; }
+    .filter-chip[data-pal="mist"].active  { background: #46788F; color: #FFF; }
+    .filter-chip[data-pal="earth"].active { background: #8A5D3E; color: #FFF; }
+    .filter-chip[data-pal="warm"].active  { background: #D97706; color: #FFF; }
+    .filter-chip[data-pal="bonus"].active { background: #8B5FBF; color: #FFF; }
 
+    .filter-chip.active .chip-dot {
+      background: rgba(255, 255, 255, 0.85) !important;
+    }
+
+    .sub-chip {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: #D6C7B5;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sub-chip:hover { background: rgba(255, 255, 255, 0.13); color: #FFF; }
+    .sub-chip.active { background: #F7EFE4; color: #1C1917; border-color: #F7EFE4; }
+
+    /* ==================== POLAROID PHOTO GRID ==================== */
     .photo-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 16px;
+      gap: 32px 26px;
+      padding-top: 8px;
     }
 
-    .photo-card {
-      background: var(--white);
-      border: 1.8px solid var(--card-color, var(--c-green));
-      border-radius: 14px;
-      overflow: hidden;
+    .pol-card {
+      background: var(--paper);
+      color: var(--ink);
+      padding: 11px 11px 18px;
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.48);
+      position: relative;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
 
-    .photo-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    .pol-card:nth-child(6n+1) { transform: rotate(-1.7deg); }
+    .pol-card:nth-child(6n+2) { transform: rotate(1.4deg) translateY(5px); }
+    .pol-card:nth-child(6n+3) { transform: rotate(-1.1deg) translateY(2px); }
+    .pol-card:nth-child(6n+4) { transform: rotate(1.8deg) translateY(4px); }
+    .pol-card:nth-child(6n+5) { transform: rotate(-0.9deg); }
+    .pol-card:nth-child(6n+6) { transform: rotate(1.3deg) translateY(3px); }
+
+    .pol-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.03);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.62);
+      z-index: 10;
     }
 
-    .card-img-box {
+    /* Diagonal Kraft Tape */
+    .kraft-tape {
+      position: absolute;
+      top: -10px;
+      left: 18px;
+      width: 64px;
+      height: 20px;
+      background: var(--kraft);
+      transform: rotate(-7deg);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.26);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .pol-card:nth-child(even) .kraft-tape {
+      left: auto;
+      right: 22px;
+      transform: rotate(6deg);
+    }
+
+    .pol-img-box {
       position: relative;
       width: 100%;
       aspect-ratio: 4 / 3;
-      background: #EAE6DF;
+      background: #E8E5DE;
       overflow: hidden;
     }
 
-    .card-img-box img {
+    .pol-img-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .card-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      background: var(--card-color, var(--c-green));
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-    }
-
+    /* Teacher subtle corner controls */
     .card-actions {
       position: absolute;
       top: 8px;
       right: 8px;
       display: flex;
       gap: 6px;
-      z-index: 3;
+      z-index: 5;
+      opacity: 0.45;
+      transition: opacity 0.18s ease;
     }
+
+    .pol-card:hover .card-actions { opacity: 1; }
 
     .card-act-btn {
       width: 28px;
       height: 28px;
       border-radius: 50%;
       border: none;
-      background: rgba(28, 25, 23, 0.72);
+      background: rgba(20, 27, 32, 0.8);
       color: #FFFFFF;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 900;
       display: grid;
       place-items: center;
@@ -260,113 +362,119 @@
       transition: background 0.15s, transform 0.15s;
     }
 
-    .card-act-btn:hover {
-      background: rgba(28, 25, 23, 0.95);
-      transform: scale(1.08);
-    }
+    .card-act-btn:hover { background: #141B20; transform: scale(1.1); }
+    .card-act-btn.del:hover { background: #DC2626; }
 
-    .card-act-btn.del:hover {
-      background: #DC2626;
-    }
-
-    /* Edit Modal */
-    .edit-modal-card {
-      background: var(--white);
-      border-radius: 16px;
-      max-width: 440px;
-      width: 100%;
-      overflow: hidden;
-      border: 2px solid var(--c-green);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-
-    .edit-modal-body {
-      padding: 18px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .edit-modal-btns {
-      display: flex;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .card-body {
-      padding: 12px 14px;
+    .pol-body {
+      padding: 12px 4px 2px;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      position: relative;
+      min-height: 82px;
     }
 
-    .card-note {
-      font-size: 14.5px;
-      color: var(--text);
+    .pol-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 4px;
+      padding-right: 42px;
+    }
+
+    .pol-note {
+      font-size: 13.5px;
+      color: #3F3B37;
+      line-height: 1.5;
       display: -webkit-box;
-      -webkit-line-clamp: 3;
+      -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
       overflow: hidden;
+      padding-right: 44px;
     }
 
-    .card-meta {
-      display: flex;
-      justify-content: space-between;
+    .pol-meta {
+      margin-top: 8px;
       font-size: 12px;
-      color: var(--muted);
-      border-top: 1px dashed var(--border);
-      padding-top: 6px;
+      color: #78716C;
+      padding-right: 46px;
+    }
+
+    /* Four-color rotated rubber stamp */
+    .pol-stamp {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border: 1.8px solid var(--card-color, var(--c-green));
+      color: var(--card-color, var(--c-green));
+      border-radius: 4px;
+      transform: rotate(-7deg);
+      letter-spacing: 0.5px;
+      background: rgba(255, 255, 255, 0.85);
     }
 
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
-      padding: 56px 20px;
-      background: var(--white);
-      border: 1.5px dashed var(--border);
-      border-radius: 14px;
-      color: var(--muted);
+      padding: 64px 20px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      color: var(--light-muted);
       font-size: 15px;
     }
 
-    /* ==================== UPLOAD VIEW (CLEAN MOBILE) ==================== */
-    .upload-card {
-      max-width: 460px;
-      margin: 0 auto;
-      background: var(--white);
-      border: 2px solid var(--c-green);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    /* ==================== UPLOAD VIEW (POLAROID FORM) ==================== */
+    .upload-pol {
+      max-width: 440px;
+      margin: 8px auto 0;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 26px 22px 26px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .upload-pol .kraft-tape {
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 96px;
+      height: 24px;
     }
 
     .upload-head {
-      background: var(--c-green);
-      color: #FAF8F2;
-      padding: 16px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      border-bottom: 1.5px dashed #DDD6CA;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
     }
 
     .upload-head h1 {
-      font-size: 19px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 21px;
       font-weight: 900;
+      color: var(--ink);
     }
 
-    .upload-badge {
-      background: var(--accent);
-      color: #1C1917;
-      font-size: 12px;
+    .upload-stamp {
+      font-size: 11.5px;
       font-weight: 900;
-      padding: 2px 9px;
-      border-radius: 5px;
+      color: var(--c-mist);
+      border: 1.5px solid var(--c-mist);
+      padding: 2px 8px;
+      border-radius: 4px;
+      transform: rotate(-4deg);
     }
 
     .upload-form {
-      padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -374,16 +482,16 @@
 
     .field label {
       display: block;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 800;
       margin-bottom: 6px;
-      color: var(--text);
+      color: var(--ink);
     }
 
     .opt {
       font-size: 12px;
       font-weight: 400;
-      color: var(--muted);
+      color: #78716C;
       margin-left: 4px;
     }
 
@@ -392,23 +500,24 @@
       font-family: inherit;
       font-size: 16px;
       padding: 11px 13px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      background: #FFFFFF;
-      color: var(--text);
+      border: 1.5px solid #D6CEC0;
+      border-radius: 8px;
+      background: #FCFBF8;
+      color: var(--ink);
     }
 
     select:focus, input[type="text"]:focus, textarea:focus {
       outline: none;
-      border-color: var(--c-green);
+      border-color: var(--c-mist);
+      background: #FFFFFF;
     }
 
     .photo-picker {
       position: relative;
-      border: 2px dashed var(--c-green);
-      border-radius: 12px;
-      background: #F4F7F5;
-      padding: 24px 16px;
+      border: 2px dashed #A8B5BC;
+      border-radius: 10px;
+      background: #F4F7F9;
+      padding: 26px 16px;
       text-align: center;
       cursor: pointer;
     }
@@ -423,18 +532,18 @@
     }
 
     .picker-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
-      color: var(--c-green);
+      color: var(--c-mist);
       margin-top: 4px;
     }
 
     .preview-wrap {
       display: none;
       position: relative;
-      border-radius: 12px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1.5px solid var(--border);
+      border: 1.5px solid #D6CEC0;
       background: #000;
     }
 
@@ -449,7 +558,7 @@
       position: absolute;
       top: 8px;
       right: 8px;
-      background: rgba(28, 25, 23, 0.8);
+      background: rgba(20, 27, 32, 0.85);
       color: #FFFFFF;
       border: none;
       border-radius: 999px;
@@ -461,28 +570,27 @@
 
     .btn-primary {
       width: 100%;
-      background: var(--c-green);
+      background: #3A2618;
       color: #FFFFFF;
       border: none;
-      border-radius: 12px;
+      border-radius: 8px;
       padding: 14px;
       font-family: inherit;
       font-size: 16px;
       font-weight: 800;
       cursor: pointer;
+      transition: background 0.15s;
     }
 
-    .btn-primary:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    .btn-primary:hover { background: #5C3D28; }
+    .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .btn-outline {
       width: 100%;
-      background: var(--surface);
-      color: var(--c-green);
-      border: 1.5px solid var(--c-green);
-      border-radius: 12px;
+      background: #FFFFFF;
+      color: #1E282E;
+      border: 1.5px solid #CBD5DB;
+      border-radius: 8px;
       padding: 12px;
       font-family: inherit;
       font-size: 15px;
@@ -493,38 +601,46 @@
     .upload-success {
       display: none;
       text-align: center;
-      padding: 32px 20px;
+      padding: 32px 12px 14px;
     }
 
     .upload-success.show { display: block; }
 
-    /* ==================== QR PROJECTOR VIEW ==================== */
-    .qr-slide {
-      max-width: 920px;
-      margin: 16px auto;
-      background: var(--white);
-      border: 2.5px solid var(--c-green);
-      border-radius: 20px;
-      padding: 36px;
+    /* ==================== QR PROJECTOR POLAROID ==================== */
+    .qr-pol {
+      max-width: 900px;
+      margin: 24px auto;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 36px 38px;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.52);
+      position: relative;
       display: grid;
       grid-template-columns: 1.2fr 1fr;
       gap: 32px;
       align-items: center;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .qr-pol .kraft-tape {
+      top: -12px;
+      left: 44px;
+      width: 110px;
+      height: 26px;
     }
 
     @media (max-width: 720px) {
-      .qr-slide { grid-template-columns: 1fr; padding: 24px; }
+      .qr-pol { grid-template-columns: 1fr; padding: 24px; }
     }
 
     .qr-steps {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 20px;
+      gap: 15px;
+      margin-top: 22px;
       font-size: 18px;
       font-weight: 500;
+      color: #292524;
     }
 
     .qr-steps li {
@@ -537,7 +653,7 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      background: var(--c-green);
+      background: #1E282E;
       color: #FFFFFF;
       font-weight: 900;
       font-size: 15px;
@@ -547,10 +663,9 @@
     }
 
     .qr-box {
-      background: var(--surface);
-      border: 2px solid var(--c-green);
-      border-radius: 16px;
-      padding: 20px;
+      background: #FCFBF8;
+      border: 1.8px solid #1E282E;
+      padding: 18px;
       text-align: center;
     }
 
@@ -561,54 +676,58 @@
       margin: 0 auto 10px;
     }
 
-    /* ==================== LIGHTBOX ==================== */
-    .lightbox {
+    /* ==================== POLAROID LIGHTBOX & EDIT MODAL ==================== */
+    .modal-overlay {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(28, 25, 23, 0.9);
+      background: rgba(12, 16, 19, 0.9);
+      backdrop-filter: blur(6px);
       padding: 20px;
       align-items: center;
       justify-content: center;
     }
 
-    .lightbox.open { display: flex; }
+    .modal-overlay.open { display: flex; }
 
-    .lightbox-card {
-      background: var(--white);
-      border-radius: 16px;
-      max-width: 980px;
+    .lb-pol {
+      background: var(--paper);
+      color: var(--ink);
+      max-width: 1000px;
       width: 100%;
       max-height: 90vh;
-      overflow: hidden;
+      padding: 18px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.65);
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 22px;
       position: relative;
     }
 
     @media (max-width: 768px) {
-      .lightbox-card { grid-template-columns: 1fr; overflow-y: auto; }
+      .lb-pol { grid-template-columns: 1fr; overflow-y: auto; }
     }
 
-    .lightbox-img-pane {
-      background: #141210;
+    .lb-img-pane {
+      background: #141B20;
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 300px;
-      max-height: 86vh;
+      min-height: 320px;
+      max-height: 82vh;
+      overflow: hidden;
     }
 
-    .lightbox-img-pane img {
+    .lb-img-pane img {
       width: 100%;
       height: 100%;
-      max-height: 86vh;
+      max-height: 82vh;
       object-fit: contain;
     }
 
-    .lightbox-info {
-      padding: 26px 24px;
+    .lb-info {
+      padding: 10px 8px 6px 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -617,64 +736,87 @@
 
     .lb-close {
       position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 36px;
-      height: 36px;
+      top: -14px;
+      right: -14px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: none;
-      background: rgba(0, 0, 0, 0.65);
+      border: 2px solid #FFFFFF;
+      background: #1E282E;
       color: #FFFFFF;
       font-size: 18px;
       cursor: pointer;
       z-index: 5;
     }
 
-    .lb-badge {
+    .lb-stamp {
       display: inline-block;
-      color: #FFFFFF;
       font-size: 13px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 6px;
-      margin-bottom: 10px;
+      font-weight: 900;
+      padding: 3px 11px;
+      border: 2px solid currentColor;
+      border-radius: 4px;
+      transform: rotate(-3deg);
+      margin-bottom: 12px;
     }
 
     .lb-title {
-      font-size: 24px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 26px;
       font-weight: 900;
       margin-bottom: 14px;
+      color: var(--ink);
     }
 
     .lb-note {
       font-size: 19px;
       line-height: 1.65;
-      color: var(--text);
+      color: #292524;
     }
 
     .lb-author {
-      margin-top: 14px;
+      margin-top: 16px;
       font-size: 14px;
-      color: var(--muted);
+      color: #78716C;
     }
 
     .lb-nav {
       display: flex;
       gap: 10px;
-      border-top: 1px dashed var(--border);
+      border-top: 1px dashed #D6CEC0;
       padding-top: 14px;
     }
 
     .lb-nav button {
       flex: 1;
       padding: 10px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
+      border-radius: 8px;
+      border: 1.5px solid #D6CEC0;
+      background: #FCFBF8;
       font-family: inherit;
       font-size: 14px;
       font-weight: 800;
+      color: var(--ink);
       cursor: pointer;
+    }
+
+    .lb-nav button:hover { border-color: #1E282E; }
+
+    /* Edit Modal */
+    .edit-pol {
+      background: var(--paper);
+      color: var(--ink);
+      max-width: 430px;
+      width: 100%;
+      padding: 24px 22px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
+      position: relative;
+    }
+
+    .edit-btns {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
     }
   </style>
 </head>
@@ -683,8 +825,8 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-title">🌱 基地觀察照片牆</span>
-        <button class="sync-pill" id="syncPill" onclick="fetchPhotosFromCloud(true)">
+        <span class="brand-title">基地生態觀察相片牆</span>
+        <button class="sync-pill" onclick="fetchPhotosFromCloud(true)">
           <span class="sync-dot"></span>
           <span id="syncLabel">同步中</span> ↻
         </button>
@@ -692,7 +834,7 @@
 
       <nav class="mode-tabs">
         <button class="mode-btn active" data-view="wall" onclick="switchView('wall')">
-          照片牆 <span class="badge-count" id="totalCountBadge">0</span>
+          相片牆 <span class="badge-count" id="totalCountBadge">0</span>
         </button>
         <button class="mode-btn" data-view="upload" onclick="switchView('upload')">
           上傳頁
@@ -707,16 +849,19 @@
   <main class="container">
     <!-- ==================== VIEW 1: WALL ==================== -->
     <section id="view-wall" class="view-section active">
-      <div class="filter-bar" id="filterBar"></div>
+      <div class="filter-wrap">
+        <div class="filter-bar" id="filterBar"></div>
+      </div>
       <div class="photo-grid" id="photoGrid"></div>
     </section>
 
     <!-- ==================== VIEW 2: UPLOAD ==================== -->
     <section id="view-upload" class="view-section">
-      <div class="upload-card">
+      <div class="upload-pol">
+        <div class="kraft-tape"></div>
         <div class="upload-head">
-          <h1>📷 上傳基地觀察照</h1>
-          <span class="upload-badge">生態觀察任務</span>
+          <h1>上傳觀察照片</h1>
+          <span class="upload-stamp">實地採集</span>
         </div>
 
         <form class="upload-form" id="uploadForm" onsubmit="handleUpload(event)">
@@ -729,7 +874,7 @@
             <label>2. 拍照或從相簿選擇</label>
             <div class="photo-picker" id="photoPicker">
               <input type="file" id="photoInput" accept="image/*" onchange="handleFileSelect(event)" />
-              <div style="font-size: 32px;">📷</div>
+              <div style="font-size: 30px;">📷</div>
               <div class="picker-title">點擊拍照 ／ 選取相簿照片</div>
             </div>
             <div class="preview-wrap" id="previewWrap">
@@ -752,8 +897,8 @@
         </form>
 
         <div class="upload-success" id="uploadSuccess">
-          <div style="font-size: 48px; margin-bottom: 8px;">🎉</div>
-          <h2 style="font-size: 22px; color: var(--c-green); margin-bottom: 18px;">上傳成功！</h2>
+          <div style="font-size: 46px; margin-bottom: 8px;">🎉</div>
+          <h2 class="serif" style="font-size: 22px; color: var(--c-green); margin-bottom: 18px;">上傳成功！</h2>
           <button class="btn-primary" onclick="resetUploadForm()">繼續上傳下一張</button>
         </div>
       </div>
@@ -761,13 +906,14 @@
 
     <!-- ==================== VIEW 3: QR PROJECTOR ==================== -->
     <section id="view-qr" class="view-section">
-      <div class="qr-slide">
+      <div class="qr-pol">
+        <div class="kraft-tape"></div>
         <div>
-          <h2 style="font-size: 32px; color: var(--c-green); font-weight: 900;">基地實景卡片對對碰</h2>
+          <h2 class="serif" style="font-size: 32px; color: var(--ink); font-weight: 900;">基地實景卡片對對碰</h2>
           <ol class="qr-steps">
             <li><span class="step-num">1</span>領取任務卡，找出基地實景</li>
             <li><span class="step-num">2</span>掃碼拍照上傳（也可從相簿選圖）</li>
-            <li><span class="step-num">3</span>歡迎加碼拍下題目以外的發現！</li>
+            <li><span class="step-num">3</span>歡迎加碼拍下題目以外的新發現！</li>
           </ol>
         </div>
         <div class="qr-box">
@@ -775,21 +921,22 @@
             <rect fill="#FFFFFF" x="0" y="0" width="33" height="33" />
             <path fill="#1C1917" d="M 0,0 l 1,0 0,1 -1,0 z M 1,0 l 1,0 0,1 -1,0 z M 2,0 l 1,0 0,1 -1,0 z M 3,0 l 1,0 0,1 -1,0 z M 4,0 l 1,0 0,1 -1,0 z M 5,0 l 1,0 0,1 -1,0 z M 6,0 l 1,0 0,1 -1,0 z M 10,0 l 1,0 0,1 -1,0 z M 12,0 l 1,0 0,1 -1,0 z M 13,0 l 1,0 0,1 -1,0 z M 14,0 l 1,0 0,1 -1,0 z M 15,0 l 1,0 0,1 -1,0 z M 18,0 l 1,0 0,1 -1,0 z M 19,0 l 1,0 0,1 -1,0 z M 20,0 l 1,0 0,1 -1,0 z M 21,0 l 1,0 0,1 -1,0 z M 22,0 l 1,0 0,1 -1,0 z M 23,0 l 1,0 0,1 -1,0 z M 26,0 l 1,0 0,1 -1,0 z M 27,0 l 1,0 0,1 -1,0 z M 28,0 l 1,0 0,1 -1,0 z M 29,0 l 1,0 0,1 -1,0 z M 30,0 l 1,0 0,1 -1,0 z M 31,0 l 1,0 0,1 -1,0 z M 32,0 l 1,0 0,1 -1,0 z M 0,1 l 1,0 0,1 -1,0 z M 6,1 l 1,0 0,1 -1,0 z M 8,1 l 1,0 0,1 -1,0 z M 10,1 l 1,0 0,1 -1,0 z M 13,1 l 1,0 0,1 -1,0 z M 15,1 l 1,0 0,1 -1,0 z M 16,1 l 1,0 0,1 -1,0 z M 17,1 l 1,0 0,1 -1,0 z M 18,1 l 1,0 0,1 -1,0 z M 20,1 l 1,0 0,1 -1,0 z M 26,1 l 1,0 0,1 -1,0 z M 32,1 l 1,0 0,1 -1,0 z M 0,2 l 1,0 0,1 -1,0 z M 2,2 l 1,0 0,1 -1,0 z M 3,2 l 1,0 0,1 -1,0 z M 4,2 l 1,0 0,1 -1,0 z M 6,2 l 1,0 0,1 -1,0 z M 12,2 l 1,0 0,1 -1,0 z M 14,2 l 1,0 0,1 -1,0 z M 19,2 l 1,0 0,1 -1,0 z M 21,2 l 1,0 0,1 -1,0 z M 22,2 l 1,0 0,1 -1,0 z M 24,2 l 1,0 0,1 -1,0 z M 26,2 l 1,0 0,1 -1,0 z M 28,2 l 1,0 0,1 -1,0 z M 29,2 l 1,0 0,1 -1,0 z M 30,2 l 1,0 0,1 -1,0 z M 32,2 l 1,0 0,1 -1,0 z M 0,3 l 1,0 0,1 -1,0 z M 2,3 l 1,0 0,1 -1,0 z M 3,3 l 1,0 0,1 -1,0 z M 4,3 l 1,0 0,1 -1,0 z M 6,3 l 1,0 0,1 -1,0 z M 8,3 l 1,0 0,1 -1,0 z M 9,3 l 1,0 0,1 -1,0 z M 10,3 l 1,0 0,1 -1,0 z M 12,3 l 1,0 0,1 -1,0 z M 15,3 l 1,0 0,1 -1,0 z M 16,3 l 1,0 0,1 -1,0 z M 17,3 l 1,0 0,1 -1,0 z M 19,3 l 1,0 0,1 -1,0 z M 21,3 l 1,0 0,1 -1,0 z M 22,3 l 1,0 0,1 -1,0 z M 26,3 l 1,0 0,1 -1,0 z M 28,3 l 1,0 0,1 -1,0 z M 29,3 l 1,0 0,1 -1,0 z M 30,3 l 1,0 0,1 -1,0 z M 32,3 l 1,0 0,1 -1,0 z M 0,4 l 1,0 0,1 -1,0 z M 2,4 l 1,0 0,1 -1,0 z M 3,4 l 1,0 0,1 -1,0 z M 4,4 l 1,0 0,1 -1,0 z M 6,4 l 1,0 0,1 -1,0 z M 9,4 l 1,0 0,1 -1,0 z M 13,4 l 1,0 0,1 -1,0 z M 18,4 l 1,0 0,1 -1,0 z M 24,4 l 1,0 0,1 -1,0 z M 26,4 l 1,0 0,1 -1,0 z M 28,4 l 1,0 0,1 -1,0 z M 29,4 l 1,0 0,1 -1,0 z M 30,4 l 1,0 0,1 -1,0 z M 32,4 l 1,0 0,1 -1,0 z M 0,5 l 1,0 0,1 -1,0 z M 6,5 l 1,0 0,1 -1,0 z M 8,5 l 1,0 0,1 -1,0 z M 9,5 l 1,0 0,1 -1,0 z M 11,5 l 1,0 0,1 -1,0 z M 12,5 l 1,0 0,1 -1,0 z M 13,5 l 1,0 0,1 -1,0 z M 15,5 l 1,0 0,1 -1,0 z M 16,5 l 1,0 0,1 -1,0 z M 18,5 l 1,0 0,1 -1,0 z M 20,5 l 1,0 0,1 -1,0 z M 26,5 l 1,0 0,1 -1,0 z M 32,5 l 1,0 0,1 -1,0 z M 0,6 l 1,0 0,1 -1,0 z M 1,6 l 1,0 0,1 -1,0 z M 2,6 l 1,0 0,1 -1,0 z M 3,6 l 1,0 0,1 -1,0 z M 4,6 l 1,0 0,1 -1,0 z M 5,6 l 1,0 0,1 -1,0 z M 6,6 l 1,0 0,1 -1,0 z M 8,6 l 1,0 0,1 -1,0 z M 10,6 l 1,0 0,1 -1,0 z M 12,6 l 1,0 0,1 -1,0 z M 14,6 l 1,0 0,1 -1,0 z M 16,6 l 1,0 0,1 -1,0 z M 18,6 l 1,0 0,1 -1,0 z M 20,6 l 1,0 0,1 -1,0 z M 22,6 l 1,0 0,1 -1,0 z M 24,6 l 1,0 0,1 -1,0 z M 26,6 l 1,0 0,1 -1,0 z M 27,6 l 1,0 0,1 -1,0 z M 28,6 l 1,0 0,1 -1,0 z M 29,6 l 1,0 0,1 -1,0 z M 30,6 l 1,0 0,1 -1,0 z M 31,6 l 1,0 0,1 -1,0 z M 32,6 l 1,0 0,1 -1,0 z M 9,7 l 1,0 0,1 -1,0 z M 10,7 l 1,0 0,1 -1,0 z M 11,7 l 1,0 0,1 -1,0 z M 13,7 l 1,0 0,1 -1,0 z M 14,7 l 1,0 0,1 -1,0 z M 15,7 l 1,0 0,1 -1,0 z M 19,7 l 1,0 0,1 -1,0 z M 21,7 l 1,0 0,1 -1,0 z M 22,7 l 1,0 0,1 -1,0 z M 23,7 l 1,0 0,1 -1,0 z M 24,7 l 1,0 0,1 -1,0 z M 0,8 l 1,0 0,1 -1,0 z M 1,8 l 1,0 0,1 -1,0 z M 2,8 l 1,0 0,1 -1,0 z M 3,8 l 1,0 0,1 -1,0 z M 4,8 l 1,0 0,1 -1,0 z M 6,8 l 1,0 0,1 -1,0 z M 7,8 l 1,0 0,1 -1,0 z M 8,8 l 1,0 0,1 -1,0 z M 9,8 l 1,0 0,1 -1,0 z M 11,8 l 1,0 0,1 -1,0 z M 15,8 l 1,0 0,1 -1,0 z M 17,8 l 1,0 0,1 -1,0 z M 19,8 l 1,0 0,1 -1,0 z M 20,8 l 1,0 0,1 -1,0 z M 22,8 l 1,0 0,1 -1,0 z M 23,8 l 1,0 0,1 -1,0 z M 24,8 l 1,0 0,1 -1,0 z M 25,8 l 1,0 0,1 -1,0 z M 27,8 l 1,0 0,1 -1,0 z M 29,8 l 1,0 0,1 -1,0 z M 31,8 l 1,0 0,1 -1,0 z M 3,9 l 1,0 0,1 -1,0 z M 4,9 l 1,0 0,1 -1,0 z M 7,9 l 1,0 0,1 -1,0 z M 10,9 l 1,0 0,1 -1,0 z M 12,9 l 1,0 0,1 -1,0 z M 14,9 l 1,0 0,1 -1,0 z M 17,9 l 1,0 0,1 -1,0 z M 19,9 l 1,0 0,1 -1,0 z M 22,9 l 1,0 0,1 -1,0 z M 23,9 l 1,0 0,1 -1,0 z M 24,9 l 1,0 0,1 -1,0 z M 28,9 l 1,0 0,1 -1,0 z M 30,9 l 1,0 0,1 -1,0 z M 31,9 l 1,0 0,1 -1,0 z M 32,9 l 1,0 0,1 -1,0 z M 2,10 l 1,0 0,1 -1,0 z M 4,10 l 1,0 0,1 -1,0 z M 6,10 l 1,0 0,1 -1,0 z M 8,10 l 1,0 0,1 -1,0 z M 10,10 l 1,0 0,1 -1,0 z M 13,10 l 1,0 0,1 -1,0 z M 15,10 l 1,0 0,1 -1,0 z M 16,10 l 1,0 0,1 -1,0 z M 18,10 l 1,0 0,1 -1,0 z M 19,10 l 1,0 0,1 -1,0 z M 20,10 l 1,0 0,1 -1,0 z M 21,10 l 1,0 0,1 -1,0 z M 23,10 l 1,0 0,1 -1,0 z M 25,10 l 1,0 0,1 -1,0 z M 27,10 l 1,0 0,1 -1,0 z M 29,10 l 1,0 0,1 -1,0 z M 31,10 l 1,0 0,1 -1,0 z M 8,11 l 1,0 0,1 -1,0 z M 12,11 l 1,0 0,1 -1,0 z M 14,11 l 1,0 0,1 -1,0 z M 17,11 l 1,0 0,1 -1,0 z M 19,11 l 1,0 0,1 -1,0 z M 21,11 l 1,0 0,1 -1,0 z M 22,11 l 1,0 0,1 -1,0 z M 23,11 l 1,0 0,1 -1,0 z M 24,11 l 1,0 0,1 -1,0 z M 25,11 l 1,0 0,1 -1,0 z M 26,11 l 1,0 0,1 -1,0 z M 27,11 l 1,0 0,1 -1,0 z M 30,11 l 1,0 0,1 -1,0 z M 0,12 l 1,0 0,1 -1,0 z M 2,12 l 1,0 0,1 -1,0 z M 5,12 l 1,0 0,1 -1,0 z M 6,12 l 1,0 0,1 -1,0 z M 8,12 l 1,0 0,1 -1,0 z M 9,12 l 1,0 0,1 -1,0 z M 10,12 l 1,0 0,1 -1,0 z M 12,12 l 1,0 0,1 -1,0 z M 13,12 l 1,0 0,1 -1,0 z M 17,12 l 1,0 0,1 -1,0 z M 19,12 l 1,0 0,1 -1,0 z M 22,12 l 1,0 0,1 -1,0 z M 24,12 l 1,0 0,1 -1,0 z M 27,12 l 1,0 0,1 -1,0 z M 28,12 l 1,0 0,1 -1,0 z M 29,12 l 1,0 0,1 -1,0 z M 4,13 l 1,0 0,1 -1,0 z M 5,13 l 1,0 0,1 -1,0 z M 7,13 l 1,0 0,1 -1,0 z M 8,13 l 1,0 0,1 -1,0 z M 9,13 l 1,0 0,1 -1,0 z M 15,13 l 1,0 0,1 -1,0 z M 17,13 l 1,0 0,1 -1,0 z M 19,13 l 1,0 0,1 -1,0 z M 20,13 l 1,0 0,1 -1,0 z M 22,13 l 1,0 0,1 -1,0 z M 27,13 l 1,0 0,1 -1,0 z M 31,13 l 1,0 0,1 -1,0 z M 32,13 l 1,0 0,1 -1,0 z M 0,14 l 1,0 0,1 -1,0 z M 2,14 l 1,0 0,1 -1,0 z M 3,14 l 1,0 0,1 -1,0 z M 4,14 l 1,0 0,1 -1,0 z M 6,14 l 1,0 0,1 -1,0 z M 7,14 l 1,0 0,1 -1,0 z M 9,14 l 1,0 0,1 -1,0 z M 11,14 l 1,0 0,1 -1,0 z M 12,14 l 1,0 0,1 -1,0 z M 15,14 l 1,0 0,1 -1,0 z M 16,14 l 1,0 0,1 -1,0 z M 17,14 l 1,0 0,1 -1,0 z M 18,14 l 1,0 0,1 -1,0 z M 20,14 l 1,0 0,1 -1,0 z M 27,14 l 1,0 0,1 -1,0 z M 31,14 l 1,0 0,1 -1,0 z M 0,15 l 1,0 0,1 -1,0 z M 1,15 l 1,0 0,1 -1,0 z M 2,15 l 1,0 0,1 -1,0 z M 8,15 l 1,0 0,1 -1,0 z M 10,15 l 1,0 0,1 -1,0 z M 11,15 l 1,0 0,1 -1,0 z M 13,15 l 1,0 0,1 -1,0 z M 14,15 l 1,0 0,1 -1,0 z M 21,15 l 1,0 0,1 -1,0 z M 22,15 l 1,0 0,1 -1,0 z M 23,15 l 1,0 0,1 -1,0 z M 24,15 l 1,0 0,1 -1,0 z M 26,15 l 1,0 0,1 -1,0 z M 27,15 l 1,0 0,1 -1,0 z M 30,15 l 1,0 0,1 -1,0 z M 2,16 l 1,0 0,1 -1,0 z M 6,16 l 1,0 0,1 -1,0 z M 7,16 l 1,0 0,1 -1,0 z M 9,16 l 1,0 0,1 -1,0 z M 11,16 l 1,0 0,1 -1,0 z M 13,16 l 1,0 0,1 -1,0 z M 14,16 l 1,0 0,1 -1,0 z M 16,16 l 1,0 0,1 -1,0 z M 17,16 l 1,0 0,1 -1,0 z M 19,16 l 1,0 0,1 -1,0 z M 20,16 l 1,0 0,1 -1,0 z M 21,16 l 1,0 0,1 -1,0 z M 22,16 l 1,0 0,1 -1,0 z M 24,16 l 1,0 0,1 -1,0 z M 26,16 l 1,0 0,1 -1,0 z M 31,16 l 1,0 0,1 -1,0 z M 0,17 l 1,0 0,1 -1,0 z M 2,17 l 1,0 0,1 -1,0 z M 5,17 l 1,0 0,1 -1,0 z M 7,17 l 1,0 0,1 -1,0 z M 12,17 l 1,0 0,1 -1,0 z M 13,17 l 1,0 0,1 -1,0 z M 16,17 l 1,0 0,1 -1,0 z M 17,17 l 1,0 0,1 -1,0 z M 18,17 l 1,0 0,1 -1,0 z M 19,17 l 1,0 0,1 -1,0 z M 20,17 l 1,0 0,1 -1,0 z M 23,17 l 1,0 0,1 -1,0 z M 24,17 l 1,0 0,1 -1,0 z M 27,17 l 1,0 0,1 -1,0 z M 29,17 l 1,0 0,1 -1,0 z M 31,17 l 1,0 0,1 -1,0 z M 32,17 l 1,0 0,1 -1,0 z M 1,18 l 1,0 0,1 -1,0 z M 2,18 l 1,0 0,1 -1,0 z M 5,18 l 1,0 0,1 -1,0 z M 6,18 l 1,0 0,1 -1,0 z M 7,18 l 1,0 0,1 -1,0 z M 8,18 l 1,0 0,1 -1,0 z M 9,18 l 1,0 0,1 -1,0 z M 13,18 l 1,0 0,1 -1,0 z M 15,18 l 1,0 0,1 -1,0 z M 16,18 l 1,0 0,1 -1,0 z M 17,18 l 1,0 0,1 -1,0 z M 18,18 l 1,0 0,1 -1,0 z M 20,18 l 1,0 0,1 -1,0 z M 23,18 l 1,0 0,1 -1,0 z M 26,18 l 1,0 0,1 -1,0 z M 29,18 l 1,0 0,1 -1,0 z M 31,18 l 1,0 0,1 -1,0 z M 0,19 l 1,0 0,1 -1,0 z M 1,19 l 1,0 0,1 -1,0 z M 2,19 l 1,0 0,1 -1,0 z M 4,19 l 1,0 0,1 -1,0 z M 5,19 l 1,0 0,1 -1,0 z M 8,19 l 1,0 0,1 -1,0 z M 9,19 l 1,0 0,1 -1,0 z M 12,19 l 1,0 0,1 -1,0 z M 14,19 l 1,0 0,1 -1,0 z M 19,19 l 1,0 0,1 -1,0 z M 22,19 l 1,0 0,1 -1,0 z M 23,19 l 1,0 0,1 -1,0 z M 24,19 l 1,0 0,1 -1,0 z M 26,19 l 1,0 0,1 -1,0 z M 27,19 l 1,0 0,1 -1,0 z M 30,19 l 1,0 0,1 -1,0 z M 1,20 l 1,0 0,1 -1,0 z M 2,20 l 1,0 0,1 -1,0 z M 3,20 l 1,0 0,1 -1,0 z M 6,20 l 1,0 0,1 -1,0 z M 7,20 l 1,0 0,1 -1,0 z M 12,20 l 1,0 0,1 -1,0 z M 15,20 l 1,0 0,1 -1,0 z M 17,20 l 1,0 0,1 -1,0 z M 21,20 l 1,0 0,1 -1,0 z M 23,20 l 1,0 0,1 -1,0 z M 24,20 l 1,0 0,1 -1,0 z M 26,20 l 1,0 0,1 -1,0 z M 27,20 l 1,0 0,1 -1,0 z M 28,20 l 1,0 0,1 -1,0 z M 31,20 l 1,0 0,1 -1,0 z M 0,21 l 1,0 0,1 -1,0 z M 1,21 l 1,0 0,1 -1,0 z M 7,21 l 1,0 0,1 -1,0 z M 8,21 l 1,0 0,1 -1,0 z M 9,21 l 1,0 0,1 -1,0 z M 10,21 l 1,0 0,1 -1,0 z M 14,21 l 1,0 0,1 -1,0 z M 16,21 l 1,0 0,1 -1,0 z M 17,21 l 1,0 0,1 -1,0 z M 19,21 l 1,0 0,1 -1,0 z M 21,21 l 1,0 0,1 -1,0 z M 26,21 l 1,0 0,1 -1,0 z M 29,21 l 1,0 0,1 -1,0 z M 31,21 l 1,0 0,1 -1,0 z M 32,21 l 1,0 0,1 -1,0 z M 0,22 l 1,0 0,1 -1,0 z M 5,22 l 1,0 0,1 -1,0 z M 6,22 l 1,0 0,1 -1,0 z M 8,22 l 1,0 0,1 -1,0 z M 11,22 l 1,0 0,1 -1,0 z M 12,22 l 1,0 0,1 -1,0 z M 13,22 l 1,0 0,1 -1,0 z M 15,22 l 1,0 0,1 -1,0 z M 16,22 l 1,0 0,1 -1,0 z M 17,22 l 1,0 0,1 -1,0 z M 18,22 l 1,0 0,1 -1,0 z M 19,22 l 1,0 0,1 -1,0 z M 20,22 l 1,0 0,1 -1,0 z M 27,22 l 1,0 0,1 -1,0 z M 28,22 l 1,0 0,1 -1,0 z M 29,22 l 1,0 0,1 -1,0 z M 31,22 l 1,0 0,1 -1,0 z M 0,23 l 1,0 0,1 -1,0 z M 2,23 l 1,0 0,1 -1,0 z M 7,23 l 1,0 0,1 -1,0 z M 9,23 l 1,0 0,1 -1,0 z M 11,23 l 1,0 0,1 -1,0 z M 14,23 l 1,0 0,1 -1,0 z M 19,23 l 1,0 0,1 -1,0 z M 21,23 l 1,0 0,1 -1,0 z M 22,23 l 1,0 0,1 -1,0 z M 23,23 l 1,0 0,1 -1,0 z M 24,23 l 1,0 0,1 -1,0 z M 25,23 l 1,0 0,1 -1,0 z M 27,23 l 1,0 0,1 -1,0 z M 29,23 l 1,0 0,1 -1,0 z M 30,23 l 1,0 0,1 -1,0 z M 0,24 l 1,0 0,1 -1,0 z M 2,24 l 1,0 0,1 -1,0 z M 3,24 l 1,0 0,1 -1,0 z M 4,24 l 1,0 0,1 -1,0 z M 5,24 l 1,0 0,1 -1,0 z M 6,24 l 1,0 0,1 -1,0 z M 7,24 l 1,0 0,1 -1,0 z M 8,24 l 1,0 0,1 -1,0 z M 9,24 l 1,0 0,1 -1,0 z M 10,24 l 1,0 0,1 -1,0 z M 11,24 l 1,0 0,1 -1,0 z M 12,24 l 1,0 0,1 -1,0 z M 13,24 l 1,0 0,1 -1,0 z M 14,24 l 1,0 0,1 -1,0 z M 15,24 l 1,0 0,1 -1,0 z M 17,24 l 1,0 0,1 -1,0 z M 18,24 l 1,0 0,1 -1,0 z M 19,24 l 1,0 0,1 -1,0 z M 20,24 l 1,0 0,1 -1,0 z M 22,24 l 1,0 0,1 -1,0 z M 23,24 l 1,0 0,1 -1,0 z M 24,24 l 1,0 0,1 -1,0 z M 25,24 l 1,0 0,1 -1,0 z M 26,24 l 1,0 0,1 -1,0 z M 27,24 l 1,0 0,1 -1,0 z M 28,24 l 1,0 0,1 -1,0 z M 29,24 l 1,0 0,1 -1,0 z M 32,24 l 1,0 0,1 -1,0 z M 8,25 l 1,0 0,1 -1,0 z M 12,25 l 1,0 0,1 -1,0 z M 13,25 l 1,0 0,1 -1,0 z M 14,25 l 1,0 0,1 -1,0 z M 15,25 l 1,0 0,1 -1,0 z M 18,25 l 1,0 0,1 -1,0 z M 19,25 l 1,0 0,1 -1,0 z M 20,25 l 1,0 0,1 -1,0 z M 23,25 l 1,0 0,1 -1,0 z M 24,25 l 1,0 0,1 -1,0 z M 28,25 l 1,0 0,1 -1,0 z M 30,25 l 1,0 0,1 -1,0 z M 32,25 l 1,0 0,1 -1,0 z M 0,26 l 1,0 0,1 -1,0 z M 1,26 l 1,0 0,1 -1,0 z M 2,26 l 1,0 0,1 -1,0 z M 3,26 l 1,0 0,1 -1,0 z M 4,26 l 1,0 0,1 -1,0 z M 5,26 l 1,0 0,1 -1,0 z M 6,26 l 1,0 0,1 -1,0 z M 8,26 l 1,0 0,1 -1,0 z M 12,26 l 1,0 0,1 -1,0 z M 13,26 l 1,0 0,1 -1,0 z M 16,26 l 1,0 0,1 -1,0 z M 17,26 l 1,0 0,1 -1,0 z M 18,26 l 1,0 0,1 -1,0 z M 20,26 l 1,0 0,1 -1,0 z M 21,26 l 1,0 0,1 -1,0 z M 23,26 l 1,0 0,1 -1,0 z M 24,26 l 1,0 0,1 -1,0 z M 26,26 l 1,0 0,1 -1,0 z M 28,26 l 1,0 0,1 -1,0 z M 29,26 l 1,0 0,1 -1,0 z M 31,26 l 1,0 0,1 -1,0 z M 0,27 l 1,0 0,1 -1,0 z M 6,27 l 1,0 0,1 -1,0 z M 9,27 l 1,0 0,1 -1,0 z M 10,27 l 1,0 0,1 -1,0 z M 12,27 l 1,0 0,1 -1,0 z M 14,27 l 1,0 0,1 -1,0 z M 19,27 l 1,0 0,1 -1,0 z M 21,27 l 1,0 0,1 -1,0 z M 22,27 l 1,0 0,1 -1,0 z M 24,27 l 1,0 0,1 -1,0 z M 28,27 l 1,0 0,1 -1,0 z M 29,27 l 1,0 0,1 -1,0 z M 30,27 l 1,0 0,1 -1,0 z M 31,27 l 1,0 0,1 -1,0 z M 0,28 l 1,0 0,1 -1,0 z M 2,28 l 1,0 0,1 -1,0 z M 3,28 l 1,0 0,1 -1,0 z M 4,28 l 1,0 0,1 -1,0 z M 6,28 l 1,0 0,1 -1,0 z M 8,28 l 1,0 0,1 -1,0 z M 9,28 l 1,0 0,1 -1,0 z M 10,28 l 1,0 0,1 -1,0 z M 11,28 l 1,0 0,1 -1,0 z M 13,28 l 1,0 0,1 -1,0 z M 14,28 l 1,0 0,1 -1,0 z M 17,28 l 1,0 0,1 -1,0 z M 18,28 l 1,0 0,1 -1,0 z M 22,28 l 1,0 0,1 -1,0 z M 24,28 l 1,0 0,1 -1,0 z M 25,28 l 1,0 0,1 -1,0 z M 26,28 l 1,0 0,1 -1,0 z M 27,28 l 1,0 0,1 -1,0 z M 28,28 l 1,0 0,1 -1,0 z M 31,28 l 1,0 0,1 -1,0 z M 32,28 l 1,0 0,1 -1,0 z M 0,29 l 1,0 0,1 -1,0 z M 2,29 l 1,0 0,1 -1,0 z M 3,29 l 1,0 0,1 -1,0 z M 4,29 l 1,0 0,1 -1,0 z M 6,29 l 1,0 0,1 -1,0 z M 8,29 l 1,0 0,1 -1,0 z M 9,29 l 1,0 0,1 -1,0 z M 10,29 l 1,0 0,1 -1,0 z M 12,29 l 1,0 0,1 -1,0 z M 14,29 l 1,0 0,1 -1,0 z M 17,29 l 1,0 0,1 -1,0 z M 18,29 l 1,0 0,1 -1,0 z M 20,29 l 1,0 0,1 -1,0 z M 23,29 l 1,0 0,1 -1,0 z M 26,29 l 1,0 0,1 -1,0 z M 27,29 l 1,0 0,1 -1,0 z M 28,29 l 1,0 0,1 -1,0 z M 0,30 l 1,0 0,1 -1,0 z M 2,30 l 1,0 0,1 -1,0 z M 3,30 l 1,0 0,1 -1,0 z M 4,30 l 1,0 0,1 -1,0 z M 6,30 l 1,0 0,1 -1,0 z M 8,30 l 1,0 0,1 -1,0 z M 11,30 l 1,0 0,1 -1,0 z M 13,30 l 1,0 0,1 -1,0 z M 16,30 l 1,0 0,1 -1,0 z M 18,30 l 1,0 0,1 -1,0 z M 20,30 l 1,0 0,1 -1,0 z M 24,30 l 1,0 0,1 -1,0 z M 30,30 l 1,0 0,1 -1,0 z M 0,31 l 1,0 0,1 -1,0 z M 6,31 l 1,0 0,1 -1,0 z M 8,31 l 1,0 0,1 -1,0 z M 10,31 l 1,0 0,1 -1,0 z M 11,31 l 1,0 0,1 -1,0 z M 12,31 l 1,0 0,1 -1,0 z M 13,31 l 1,0 0,1 -1,0 z M 14,31 l 1,0 0,1 -1,0 z M 17,31 l 1,0 0,1 -1,0 z M 19,31 l 1,0 0,1 -1,0 z M 22,31 l 1,0 0,1 -1,0 z M 23,31 l 1,0 0,1 -1,0 z M 26,31 l 1,0 0,1 -1,0 z M 29,31 l 1,0 0,1 -1,0 z M 30,31 l 1,0 0,1 -1,0 z M 0,32 l 1,0 0,1 -1,0 z M 1,32 l 1,0 0,1 -1,0 z M 2,32 l 1,0 0,1 -1,0 z M 3,32 l 1,0 0,1 -1,0 z M 4,32 l 1,0 0,1 -1,0 z M 5,32 l 1,0 0,1 -1,0 z M 6,32 l 1,0 0,1 -1,0 z M 8,32 l 1,0 0,1 -1,0 z M 11,32 l 1,0 0,1 -1,0 z M 12,32 l 1,0 0,1 -1,0 z M 13,32 l 1,0 0,1 -1,0 z M 17,32 l 1,0 0,1 -1,0 z M 21,32 l 1,0 0,1 -1,0 z M 23,32 l 1,0 0,1 -1,0 z M 24,32 l 1,0 0,1 -1,0 z M 25,32 l 1,0 0,1 -1,0 z M 27,32 l 1,0 0,1 -1,0 z M 28,32 l 1,0 0,1 -1,0 z M 31,32 l 1,0 0,1 -1,0 z " />
           </svg>
-          <div style="font-size: 16px; font-weight: 900; color: var(--c-green);">掃碼上傳「題目以外的新發現」</div>
-          <div style="font-size: 13px; color: var(--muted); margin-top: 4px;">已上傳 <strong id="qrLiveCount" style="color: var(--c-green);">0</strong> 張</div>
+          <div style="font-size: 15px; font-weight: 900; color: var(--ink);">掃碼上傳「題目以外的新發現」</div>
+          <div style="font-size: 13px; color: #78716C; margin-top: 4px;">已上傳 <strong id="qrLiveCount" style="color: var(--ink);">0</strong> 張</div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Edit Modal (Teacher) -->
-  <div class="lightbox" id="editModal" onclick="if(event.target.id==='editModal') closeEditModal()">
-    <div class="edit-modal-card">
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal" onclick="if(event.target.id==='editModal') closeEditModal()">
+    <div class="edit-pol">
+      <div class="kraft-tape" style="top:-10px; left:24px; width:70px; height:20px;"></div>
       <div class="upload-head">
-        <h1 style="font-size: 17px;">✎ 編輯照片卡片</h1>
-        <button type="button" onclick="closeEditModal()" style="background:none;border:none;color:#FAF8F2;font-size:18px;cursor:pointer;">✕</button>
+        <h1 style="font-size: 18px;">✎ 編輯照片卡片</h1>
+        <button type="button" onclick="closeEditModal()" style="background:none;border:none;color:#57534E;font-size:18px;cursor:pointer;">✕</button>
       </div>
-      <form class="edit-modal-body" onsubmit="saveCardEdit(event)">
+      <form class="upload-form" onsubmit="saveCardEdit(event)">
         <input type="hidden" id="editPhotoId" />
         <div class="field">
           <label for="editCardSelect">任務卡分類</label>
@@ -803,7 +950,7 @@
           <label for="editNoteInput">觀察筆記</label>
           <textarea id="editNoteInput" rows="3" maxlength="120"></textarea>
         </div>
-        <div class="edit-modal-btns">
+        <div class="edit-btns">
           <button type="button" class="btn-outline" onclick="closeEditModal()">取消</button>
           <button type="submit" class="btn-primary" id="saveEditBtn">儲存同步</button>
         </div>
@@ -811,16 +958,16 @@
     </div>
   </div>
 
-  <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
-    <div class="lightbox-card">
+  <!-- Polaroid Lightbox -->
+  <div class="modal-overlay" id="lightbox" onclick="if(event.target.id==='lightbox') closeLightbox()">
+    <div class="lb-pol">
       <button class="lb-close" onclick="closeLightbox()">✕</button>
-      <div class="lightbox-img-pane">
+      <div class="lb-img-pane">
         <img id="lbImg" alt="放大照片" />
       </div>
-      <div class="lightbox-info">
+      <div class="lb-info">
         <div>
-          <span class="lb-badge" id="lbBadge"></span>
+          <span class="lb-stamp" id="lbStamp"></span>
           <h3 class="lb-title" id="lbTitle"></h3>
           <div class="lb-note" id="lbNote"></div>
           <div class="lb-author" id="lbAuthor"></div>
@@ -845,29 +992,61 @@
     };
 
     const CARDS = [
-      { id: "01", pal: "green", short: "01 厚覆蓋壓草", title: "厚覆蓋壓草" },
-      { id: "02", pal: "green", short: "02 多樣性混植", title: "多樣性混植" },
-      { id: "03", pal: "green", short: "03 忌避與芳香植物", title: "忌避與芳香植物" },
-      { id: "04", pal: "mist",  short: "04 吸引天敵棲地", title: "吸引天敵的微棲地" },
-      { id: "05", pal: "mist",  short: "05 物理與機械防治", title: "物理與機械防治" },
-      { id: "06", pal: "earth", short: "06 雜草＝可用資源", title: "雜草＝可用資源" },
-      { id: "07", pal: "earth", short: "07 雜草＝土壤診斷書", title: "雜草＝土壤診斷書" },
-      { id: "08", pal: "warm",  short: "08 留一點給自然", title: "留一點給自然" },
-      { id: "09", pal: "warm",  short: "09 分區管理差異", title: "分區管理差異" },
-      { id: "10", pal: "earth", short: "10 砍倒就地覆蓋", title: "砍倒就地覆蓋" },
-      { id: "bonus", pal: "bonus", short: "★ 題目以外的發現", title: "題目以外的發現" }
+      { id: "01", stamp: "01", pal: "green", short: "01 厚覆蓋壓草", title: "厚覆蓋壓草" },
+      { id: "02", stamp: "02", pal: "green", short: "02 多樣性混植", title: "多樣性混植" },
+      { id: "03", stamp: "03", pal: "green", short: "03 忌避與芳香植物", title: "忌避與芳香植物" },
+      { id: "04", stamp: "04", pal: "mist",  short: "04 吸引天敵棲地", title: "吸引天敵的微棲地" },
+      { id: "05", stamp: "05", pal: "mist",  short: "05 物理與機械防治", title: "物理與機械防治" },
+      { id: "06", stamp: "06", pal: "earth", short: "06 雜草＝可用資源", title: "雜草＝可用資源" },
+      { id: "07", stamp: "07", pal: "earth", short: "07 雜草＝土壤診斷書", title: "雜草＝土壤診斷書" },
+      { id: "08", stamp: "08", pal: "warm",  short: "08 留一點給自然", title: "留一點給自然" },
+      { id: "09", stamp: "09", pal: "warm",  short: "09 分區管理差異", title: "分區管理差異" },
+      { id: "10", stamp: "10", pal: "earth", short: "10 砍倒就地覆蓋", title: "砍倒就地覆蓋" },
+      { id: "bonus", stamp: "★", pal: "bonus", short: "★ 題目以外的發現", title: "題目以外的發現" }
+    ];
+
+    const GROUPS = [
+      { id: "green", label: "設計預防", color: "#52A37D", cards: ["01", "02", "03"] },
+      { id: "mist",  label: "天敵與物理", color: "#68A4BF", cards: ["04", "05"] },
+      { id: "earth", label: "雜草視角", color: "#C48A5E", cards: ["06", "07", "10"] },
+      { id: "warm",  label: "容忍與分區", color: "#F59E0B", cards: ["08", "09"] },
+      { id: "bonus", label: "★ 新發現", color: "#B085E0", cards: ["bonus"] }
     ];
 
     let photos = [];
-    let currentFilter = "all";
+    let currentGroup = "all";
+    let currentCardFilter = "all";
     let selectedPhotoDataUrl = "";
     let lightboxList = [];
     let lightboxIndex = 0;
     let isFetching = false;
     let lastSig = "";
 
+    function formatUploadTime(p) {
+      const m = String(p.id || "").match(/^p_(\d{13})$/);
+      if (m) {
+        const d = new Date(Number(m[1]));
+        if (!isNaN(d.getTime())) {
+          const y = d.getFullYear();
+          const mo = String(d.getMonth() + 1).padStart(2, "0");
+          const day = String(d.getDate()).padStart(2, "0");
+          const hh = String(d.getHours()).padStart(2, "0");
+          const mm = String(d.getMinutes()).padStart(2, "0");
+          return `${y}/${mo}/${day} ${hh}:${mm}`;
+        }
+      }
+      return String(p.time || "");
+    }
+
+    function normalizeCardId(raw) {
+      const s = String(raw || "").trim();
+      if (/^\d$/.test(s)) return "0" + s;
+      return s || "01";
+    }
+
     function getCardMeta(cardId) {
-      return CARDS.find(c => c.id === cardId) || CARDS[0];
+      const id = normalizeCardId(cardId);
+      return CARDS.find(c => c.id === id) || CARDS[0];
     }
 
     function switchView(name) {
@@ -896,10 +1075,11 @@
         const res = await fetch(API_URL + "?t=" + Date.now());
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.photos)) {
-          const sig = data.photos.map(p => `${p.id}|${p.cardId}|${p.author}|${p.note}`).join(",");
+          const normalized = data.photos.map(p => ({ ...p, cardId: normalizeCardId(p.cardId) }));
+          const sig = normalized.map(p => `${p.id}|${p.cardId}|${p.author}|${p.note}`).join(",");
           const changed = sig !== lastSig;
           lastSig = sig;
-          photos = data.photos;
+          photos = normalized;
           if (changed || manual) renderWall();
           else updateCounts();
           const now = new Date();
@@ -969,7 +1149,7 @@
         const result = await res.json();
         if (!result || !result.ok) throw new Error((result && result.error) || "上傳異常");
         photos.unshift(result.photo);
-        lastSig = photos.map(p => p.id).join(",");
+        lastSig = photos.map(p => `${p.id}|${p.cardId}|${p.author}|${p.note}`).join(",");
         updateCounts();
         document.getElementById("uploadForm").style.display = "none";
         document.getElementById("uploadSuccess").classList.add("show");
@@ -995,18 +1175,19 @@
 
     function renderFilterBar() {
       const bar = document.getElementById("filterBar");
-      const countBy = id => photos.filter(p => p.cardId === id).length;
-      let html = `<button class="filter-chip ${currentFilter === "all" ? "active" : ""}" onclick="setFilter('all')">全部 (${photos.length})</button>`;
-      const bonus = CARDS.find(c => c.id === "bonus");
-      html += `<button class="filter-chip ${currentFilter === "bonus" ? "active" : ""}" data-pal="bonus" onclick="setFilter('bonus')">${bonus.short} (${countBy("bonus")})</button>`;
-      CARDS.filter(c => c.id !== "bonus").forEach(c => {
-        html += `<button class="filter-chip ${currentFilter === c.id ? "active" : ""}" data-pal="${c.pal}" onclick="setFilter('${c.id}')">${c.short} (${countBy(c.id)})</button>`;
+      const countByGroup = g => photos.filter(p => g.cards.includes(normalizeCardId(p.cardId))).length;
+
+      let html = `<button class="filter-chip ${currentGroup === "all" ? "active" : ""}" onclick="setGroup('all')">全部 ${photos.length}</button>`;
+      GROUPS.forEach(g => {
+        const cnt = countByGroup(g);
+        const dot = g.id === "bonus" ? "" : `<span class="chip-dot" style="background:${g.color}"></span>`;
+        html += `<button class="filter-chip ${currentGroup === g.id ? "active" : ""}" data-pal="${g.id}" onclick="setGroup('${g.id}')">${dot}${g.label} ${cnt}</button>`;
       });
       bar.innerHTML = html;
     }
 
-    function setFilter(id) {
-      currentFilter = id;
+    function setGroup(gid) {
+      currentGroup = gid;
       renderWall();
     }
 
@@ -1014,7 +1195,11 @@
       updateCounts();
       renderFilterBar();
       const grid = document.getElementById("photoGrid");
-      const list = currentFilter === "all" ? photos : photos.filter(p => p.cardId === currentFilter);
+      let list = photos;
+      if (currentGroup !== "all") {
+        const g = GROUPS.find(x => x.id === currentGroup);
+        if (g) list = photos.filter(p => g.cards.includes(normalizeCardId(p.cardId)));
+      }
       lightboxList = list;
 
       if (list.length === 0) {
@@ -1027,27 +1212,28 @@
         const color = PALETTE_HEX[meta.pal];
         const fb = p.fileId ? `https://drive.google.com/thumbnail?id=${p.fileId}&sz=w1000` : "";
         return `
-          <article class="photo-card" style="--card-color:${color}" onclick="openLightbox(${idx})">
-            <div class="card-img-box">
+          <article class="pol-card" style="--card-color:${color}" onclick="openLightbox(${idx})">
+            <div class="kraft-tape"></div>
+            <div class="pol-img-box">
               <img src="${p.img}" alt="${meta.title}" loading="lazy" data-fb="${fb}" onerror="if(this.dataset.fb&&!this.dataset.t){this.dataset.t='1';this.src=this.dataset.fb;}" />
-              <span class="card-tag">${meta.short}</span>
               <div class="card-actions">
                 <button type="button" class="card-act-btn" title="編輯卡片" onclick="event.stopPropagation(); openEditModal('${p.id}')">✎</button>
                 <button type="button" class="card-act-btn del" title="移除卡片" onclick="event.stopPropagation(); deletePhoto('${p.id}')">−</button>
               </div>
             </div>
-            <div class="card-body">
-              ${p.note ? `<p class="card-note">${escapeHtml(p.note)}</p>` : ""}
-              <div class="card-meta">
-                <span>${escapeHtml(p.author)}</span>
-                <span>${p.time}</span>
+            <div class="pol-body">
+              <div>
+                <div class="pol-title">${meta.title}</div>
+                ${p.note ? `<p class="pol-note">${escapeHtml(p.note)}</p>` : ""}
               </div>
+              <div class="pol-meta">${escapeHtml(p.author)} ・ ${formatUploadTime(p)}</div>
+              <span class="pol-stamp">${meta.stamp}</span>
             </div>
           </article>`;
       }).join("");
     }
 
-    // Teacher Edit & Delete (Synced with Google Sheet)
+    // Teacher Edit & Delete
     function openEditModal(photoId) {
       const p = photos.find(x => x.id === photoId);
       if (!p) return;
@@ -1092,7 +1278,7 @@
         closeEditModal();
         renderWall();
       } catch (err) {
-        alert("編輯同步失敗：" + err.message + "\n（請確認 Apps Script 已更新並部署新版本）");
+        alert("編輯同步失敗：" + err.message);
       } finally {
         btn.disabled = false;
         btn.textContent = "儲存同步";
@@ -1116,10 +1302,11 @@
         lastSig = photos.map(p => `${p.id}|${p.cardId}|${p.author}|${p.note}`).join(",");
         renderWall();
       } catch (err) {
-        alert("移除失敗：" + err.message + "\n（請確認 Apps Script 已更新並部署新版本）");
+        alert("移除失敗：" + err.message);
       }
     }
 
+    // Lightbox
     function openLightbox(idx) {
       lightboxIndex = idx;
       updateLightbox();
@@ -1133,12 +1320,13 @@
       const meta = getCardMeta(p.cardId);
       const color = PALETTE_HEX[meta.pal];
       document.getElementById("lbImg").src = p.img;
-      const badge = document.getElementById("lbBadge");
-      badge.textContent = meta.short;
-      badge.style.background = color;
+      const stamp = document.getElementById("lbStamp");
+      stamp.textContent = meta.short;
+      stamp.style.color = color;
+      stamp.style.borderColor = color;
       document.getElementById("lbTitle").textContent = meta.title;
       document.getElementById("lbNote").textContent = p.note || "";
-      document.getElementById("lbAuthor").textContent = `${p.author}　｜　${p.time}（${lightboxIndex + 1} / ${lightboxList.length}）`;
+      document.getElementById("lbAuthor").textContent = `${p.author}　｜　${formatUploadTime(p)}（${lightboxIndex + 1} / ${lightboxList.length}）`;
     }
 
     function navigateLightbox(delta) {
@@ -1163,7 +1351,7 @@
       return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     }
 
-    // Init: support ?mode=upload&card=04 (or card=bonus)
+    // Init
     initDropdown();
     const params = new URLSearchParams(window.location.search);
     const mode = params.get("mode");
