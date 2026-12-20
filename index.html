@@ -854,13 +854,13 @@
   </header>
 
   <main class="container">
-    <!-- Prototype Notice -->
+    <!-- Live Sync Status Banner -->
     <div class="proto-banner">
-      <div>
-        <strong>✨ 互動原型展示模式：</strong>
-        可自由切換「學員手機上傳」與「教室大螢幕牆」實際體驗拍照上傳、標籤篩選與全螢幕分享（照片暫存於本機瀏覽器，支援雙分頁即時同步）。
+      <div id="syncStatusText">
+        <strong>🟢 已連線 Google 雲端即時照片牆：</strong>
+        手機拍照上傳後會自動存進 Google Drive，大螢幕每 5 秒自動同步更新。
       </div>
-      <button class="btn-ghost" onclick="resetDemoData()">↺ 重置預設示範照片</button>
+      <button class="btn-ghost" onclick="fetchPhotosFromCloud(true)">↻ 立即重新整理</button>
     </div>
 
     <!-- ==================== VIEW 1: BIG SCREEN WALL ==================== -->
@@ -923,7 +923,7 @@
             <textarea id="noteInput" rows="2" placeholder="例：翻開厚落葉下面土很濕潤，幾乎沒有雜草！" maxlength="120"></textarea>
           </div>
 
-          <button type="submit" class="btn-submit">送出上傳到照片牆 →</button>
+          <button type="submit" class="btn-submit" id="submitBtn">送出上傳到照片牆 →</button>
         </form>
 
         <div class="upload-success" id="uploadSuccess">
@@ -1127,38 +1127,48 @@
     ];
 
     const STORAGE_KEY = "iwpm_40th_pdc_photos_v1";
+    const API_URL = "https://script.google.com/macros/s/AKfycbxW4FerrFumTc4lf0loXgSdONEv5RMod-Oq-C3OVbptcKX6JiSMvLf04I1iGG5USPFg/exec";
     let photos = [];
     let currentFilter = "all";
     let selectedPhotoDataUrl = "";
     let lightboxList = [];
     let lightboxIndex = 0;
+    let isFetching = false;
+    let lastJsonSignature = "";
 
-    function loadPhotos() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          photos = JSON.parse(raw);
-          return;
-        }
-      } catch (e) {}
-      photos = [...DEFAULT_PHOTOS];
-      savePhotos();
-    }
-
-    function savePhotos() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(photos));
-      } catch (e) {
-        alert("瀏覽器暫存空間已滿，建議點擊「重置預設示範照片」後再試！");
+    async function fetchPhotosFromCloud(showLoading = false) {
+      if (isFetching) return;
+      isFetching = true;
+      const statusEl = document.getElementById("syncStatusText");
+      if (showLoading && statusEl) {
+        statusEl.innerHTML = `<strong>🔄 正在從 Google 雲端同步最新照片…</strong>`;
       }
-    }
-
-    function resetDemoData() {
-      if (!confirm("確定要重置回預設的 7 張示範照片嗎？")) return;
-      photos = [...DEFAULT_PHOTOS];
-      savePhotos();
-      currentFilter = "all";
-      renderWall();
+      try {
+        const res = await fetch(API_URL + "?t=" + Date.now());
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.photos)) {
+          const sig = data.photos.map(p => p.id).join(",");
+          const changed = sig !== lastJsonSignature;
+          lastJsonSignature = sig;
+          photos = data.photos;
+          if (changed || showLoading) {
+            renderWall();
+          } else {
+            updateCounts();
+          }
+          const now = new Date();
+          const ts = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+          if (statusEl) {
+            statusEl.innerHTML = `<strong>🟢 雲端同步中（最後更新 ${ts}）：</strong>目前共 ${photos.length} 張基地實景照片，每 5 秒自動更新。`;
+          }
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.innerHTML = `<strong>🟡 連線稍慢：</strong>正在重試同步 Google 雲端照片牆，可點右側手動刷新。`;
+        }
+      } finally {
+        isFetching = false;
+      }
     }
 
     function getCardMeta(cardId) {
@@ -1228,8 +1238,18 @@
       const emojis = { "01": "🍂", "02": "🌱", "03": "🌿", "04": "🐞", "05": "🕸️", "06": "🥗", "07": "🪴", "08": "🐛", "09": "🗺️", "10": "🌾", "bonus": "🦋" };
       const bg1 = meta.isBonus ? "#6B4691" : "#B45309";
       const bg2 = meta.isBonus ? "#9333EA" : "#4D7C0F";
-      selectedPhotoDataUrl = makeIllustration(bg1, bg2, emojis[cardId] || "🌱", meta.title, "學員實景測試照片");
-      showPhotoPreview(selectedPhotoDataUrl);
+      const svgUrl = makeIllustration(bg1, bg2, emojis[cardId] || "🌱", meta.title, "學員實景測試照片");
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 800;
+        canvas.height = 600;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, 800, 600);
+        selectedPhotoDataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        showPhotoPreview(selectedPhotoDataUrl);
+      };
+      img.src = svgUrl;
       if (!document.getElementById("authorInput").value) {
         document.getElementById("authorInput").value = "測試學員・阿柴";
       }
@@ -1251,34 +1271,46 @@
       document.getElementById("photoPicker").style.display = "block";
     }
 
-    function handleUpload(event) {
+    async function handleUpload(event) {
       event.preventDefault();
       if (!selectedPhotoDataUrl) {
         alert("請先拍照／選擇一張照片（或點擊「一鍵代入模擬實景圖測試」）！");
         return;
       }
+      const btn = document.getElementById("submitBtn");
+      btn.disabled = true;
+      btn.textContent = "⏳ 正在上傳到雲端照片牆，請稍候…";
+
       const cardId = document.getElementById("cardSelect").value;
       const author = document.getElementById("authorInput").value.trim() || "匿名生態偵探";
       const note = document.getElementById("noteInput").value.trim() || "（已上傳基地實景照片，待口頭分享）";
-      const now = new Date();
-      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
-      const newPhoto = {
-        id: "user-" + Date.now(),
-        cardId,
-        author,
-        note,
-        time: timeStr,
-        img: selectedPhotoDataUrl,
-        isNew: true
-      };
-
-      photos.unshift(newPhoto);
-      savePhotos();
-      updateCounts();
-
-      document.getElementById("uploadForm").style.display = "none";
-      document.getElementById("uploadSuccess").classList.add("show");
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            cardId,
+            author,
+            note,
+            imageBase64: selectedPhotoDataUrl
+          })
+        });
+        const result = await res.json();
+        if (!result || !result.ok) {
+          throw new Error((result && result.error) || "上傳回傳異常");
+        }
+        photos.unshift(result.photo);
+        lastJsonSignature = photos.map(p => p.id).join(",");
+        updateCounts();
+        document.getElementById("uploadForm").style.display = "none";
+        document.getElementById("uploadSuccess").classList.add("show");
+      } catch (err) {
+        alert("上傳失敗（可能基地訊號較弱）：" + err.message + "\n\n建議先用手機拍照留存，回教室連 Wi-Fi 再補傳！");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "送出上傳到照片牆 →";
+      }
     }
 
     function resetUploadForm() {
@@ -1342,10 +1374,11 @@
 
       grid.innerHTML = filtered.map((p, idx) => {
         const meta = getCardMeta(p.cardId);
+        const fallbackUrl = p.fileId ? `https://drive.google.com/thumbnail?id=${p.fileId}&sz=w1000` : "";
         return `
           <article class="photo-card ${p.isNew ? "is-new" : ""}" onclick="openLightbox(${idx})">
             <div class="card-img-box">
-              <img src="${p.img}" alt="${meta.title}" loading="lazy" />
+              <img src="${p.img}" alt="${meta.title}" loading="lazy" onerror="if(this.dataset.fb && !this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fb;}" data-fb="${fallbackUrl}" />
               <span class="card-tag ${meta.isBonus ? "bonus" : ""}">${meta.short}</span>
             </div>
             <div class="card-body">
@@ -1419,10 +1452,21 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Init
-    loadPhotos();
+    // Init: support ?mode=upload direct link + 5s auto cloud polling
     initUploadDropdown();
-    renderWall();
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialMode = urlParams.get("mode");
+    if (initialMode === "upload" || initialMode === "qr" || initialMode === "wall") {
+      switchView(initialMode);
+    }
+    fetchPhotosFromCloud(true);
+    setInterval(() => {
+      const lbOpen = document.getElementById("lightbox").classList.contains("open");
+      const uploadActive = document.getElementById("view-upload").classList.contains("active");
+      if (!lbOpen && !uploadActive) {
+        fetchPhotosFromCloud(false);
+      }
+    }, 5000);
   </script>
 </body>
 </html>
