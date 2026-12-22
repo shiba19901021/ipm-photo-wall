@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美食碳險家：從玩中學低碳生活｜阿柴（游鏡騰）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    /* ===========================================
+       FIXED 1920x1080 VIEWPORT STAGE
+       =========================================== */
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #0F1A15;
+    }
+
+    .deck-viewport {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      background: #0F1A15;
+    }
+
+    .deck-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: 0 0;
+      overflow: hidden;
+      background: #172620;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s var(--ease-apple), visibility 0.45s var(--ease-apple);
+    }
+
+    .slide.active,
+    .slide.visible {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 1;
+    }
+
+    img, svg { max-width: 100%; max-height: 100%; }
+
+    /* ===========================================
+       THEME A: FOREST CHALKBOARD COOKING CLASS
+       =========================================== */
+    :root {
+      --board: #172620;
+      --board-card: rgba(15, 27, 22, 0.78);
+      --board-light: #22382F;
+      --cream: #FAF6EE;
+      --cream-sub: #EFE8DA;
+      --ink: #17231E;
+      --ink-sub: #3E4D46;
+      --light: #FFFFFF;
+      --light-sub: #DCE6E0;
+      --gold: #F2B84B;
+      --tomato: #D95D39;
+      --herb: #2F6F55;
+      --herb-soft: #E3F1EA;
+      --line: rgba(242, 184, 75, 0.28);
+      --ease-apple: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      font-weight: 700;
+      color: var(--light);
+    }
+
+    .slide {
+      background-color: var(--board);
+      background-image:
+        radial-gradient(ellipse at 25% 18%, rgba(242, 184, 75, 0.08) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 85%, rgba(47, 111, 85, 0.16) 0%, transparent 55%),
+        linear-gradient(155deg, #1B2D26 0%, #15231D 60%, #101C17 100%);
+      padding: 66px 86px 76px;
+    }
+
+    /* Subtle chalkboard dashed frame */
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 26px;
+      border: 2px dashed rgba(242, 184, 75, 0.26);
+      border-radius: 18px;
+      pointer-events: none;
+    }
+
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s var(--ease-apple), transform 0.6s var(--ease-apple);
+    }
+    .slide.visible .reveal { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.05s; }
+    .d2 { transition-delay: 0.14s; }
+    .d3 { transition-delay: 0.23s; }
+
+    .slide-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 18px;
+      margin-bottom: 30px;
+      flex-shrink: 0;
+    }
+
+    .slide-h2 {
+      font-size: 62px;
+      font-weight: 900;
+      color: var(--light);
+      line-height: 1.15;
+    }
+
+    .slide-kicker {
+      display: inline-block;
+      font-size: 24px;
+      font-weight: 900;
+      color: #17231E;
+      background: var(--gold);
+      padding: 8px 22px;
+      border-radius: 999px;
+    }
+
+    .menu-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 34px 36px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+      position: relative;
+    }
+
+    .board-box {
+      background: var(--board-card);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 32px 36px;
+    }
+
+    /* ===========================================
+       SLIDE 1: COVER
+       =========================================== */
+    .s1-grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .s1-pill {
+      display: inline-block;
+      background: rgba(242, 184, 75, 0.16);
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      font-size: 26px;
+      font-weight: 900;
+      padding: 10px 24px;
+      border-radius: 999px;
+      margin-bottom: 28px;
+    }
+
+    .s1-title {
+      font-size: 98px;
+      font-weight: 900;
+      line-height: 1.14;
+      color: var(--light);
+      margin-bottom: 28px;
+    }
+
+    .s1-title span { color: var(--gold); }
+
+    .s1-sub {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--light-sub);
+      line-height: 1.5;
+      margin-bottom: 48px;
+    }
+
+    .s1-author {
+      display: inline-block;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--gold);
+      border-top: 2px solid var(--line);
+      padding-top: 22px;
+    }
+
+    .s1-menu {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 40px 42px;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.48);
+      border-top: 12px solid var(--tomato);
+    }
+
+    .s1-menu-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px dashed #CFC5B4;
+      padding-bottom: 18px;
+      margin-bottom: 26px;
+    }
+
+    .s1-menu-title { font-size: 38px; font-weight: 900; color: var(--herb); }
+    .s1-menu-tag {
+      background: var(--tomato);
+      color: #FFF;
+      font-size: 22px;
+      font-weight: 900;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    .s1-menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .s1-menu-list li {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: var(--cream-sub);
+      padding: 18px 22px;
+      border-radius: 12px;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .s1-menu-foot {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      text-align: center;
+      border-top: 2px dashed #CFC5B4;
+      padding-top: 22px;
+    }
+
+    .s1-stat-n { font-size: 38px; font-weight: 900; color: var(--tomato); }
+    .s1-stat-l { font-size: 20px; font-weight: 900; color: var(--ink-sub); margin-top: 2px; }
+
+    /* ===========================================
+       SLIDE 2: WATERMELON QUOTE
+       =========================================== */
+    .s2-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 48px;
+      align-items: stretch;
+    }
+
+    .quote-bubble {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 22px;
+      padding: 46px 46px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 26px;
+      border-left: 12px solid var(--gold);
+    }
+
+    .quote-big {
+      font-size: 58px;
+      font-weight: 900;
+      line-height: 1.32;
+      color: var(--ink);
+    }
+
+    .quote-big span { color: var(--tomato); }
+
+    .quote-who {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--herb);
+    }
+
+    .s2-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .s2-card {
+      flex: 1;
+      background: var(--board-card);
+      border: 2px solid var(--line);
+      border-left: 10px solid var(--gold);
+      border-radius: 16px;
+      padding: 34px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .s2-card.c2 { border-left-color: #52B788; }
+    .s2-card h3 { font-size: 38px; font-weight: 900; color: var(--gold); }
+    .s2-card.c2 h3 { color: #74D3A3; }
+    .s2-card p { font-size: 30px; font-weight: 700; color: var(--light); line-height: 1.5; }
+
+    .s2-banner {
+      margin-top: 30px;
+      background: var(--gold);
+      color: #17231E;
+      border-radius: 14px;
+      padding: 22px 34px;
+      font-size: 34px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    /* ===========================================
+       SLIDE 3: OVERVIEW & MODULES
+       =========================================== */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .kpi-card {
+      background: var(--board-card);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .kpi-num { font-size: 62px; font-weight: 900; color: var(--gold); line-height: 1; }
+    .kpi-txt strong { display: block; font-size: 30px; font-weight: 900; color: var(--light); }
+    .kpi-txt span { font-size: 22px; font-weight: 700; color: var(--light-sub); }
+
+    .mod-grid {
+      display: grid;
+      grid-template-columns: 1fr 70px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .mod-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 36px 38px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.4);
+      border-top: 10px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mod-card.outdoor { border-top-color: var(--tomato); }
+    .mod-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--herb);
+      color: #FFF;
+      font-size: 22px;
+      font-weight: 900;
+      padding: 6px 18px;
+      border-radius: 999px;
+    }
+    .mod-card.outdoor .mod-tag { background: var(--tomato); }
+    .mod-card h3 { font-size: 44px; font-weight: 900; }
+    .mod-card p { font-size: 29px; font-weight: 700; color: var(--ink-sub); line-height: 1.5; }
+
+    .mod-arrow {
+      display: grid;
+      place-items: center;
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    /* ===========================================
+       SLIDE 4: PERMACULTURE 3 ETHICS
+       =========================================== */
+    .ethics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 34px;
+      height: 620px;
+    }
+
+    .ethic-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 40px 36px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 12px solid var(--herb);
+    }
+
+    .ethic-card.e2 { border-top-color: var(--gold); }
+    .ethic-card.e3 { border-top-color: var(--tomato); }
+
+    .ethic-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 24px;
+      font-size: 50px;
+    }
+
+    .ethic-card h3 { font-size: 46px; font-weight: 900; margin-bottom: 16px; }
+    .ethic-card p { font-size: 31px; font-weight: 700; color: var(--ink-sub); line-height: 1.55; }
+
+    .ethic-foot {
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 2px dashed #CFC5B4;
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--herb);
+    }
+    .ethic-card.e2 .ethic-foot { color: #B47812; }
+    .ethic-card.e3 .ethic-foot { color: var(--tomato); }
+
+    /* ===========================================
+       SLIDE 5 (NEW): ROUND 1 LITTLE CHEFS MISSION
+       =========================================== */
+    .r1-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: stretch;
+      height: 640px;
+    }
+
+    .r1-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .r1-steps li {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--cream-sub);
+      border-radius: 14px;
+      padding: 24px 26px;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .r1-num {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--herb);
+      color: #FFF;
+      font-size: 28px;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .r1-right {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .r1-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .r1-pill {
+      background: var(--board-card);
+      border: 2px solid var(--line);
+      border-radius: 14px;
+      padding: 24px 22px;
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--light);
+      text-align: center;
+    }
+
+    .r1-ask-box {
+      flex: 1;
+      background: var(--gold);
+      color: #17231E;
+      border-radius: 18px;
+      padding: 36px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+    }
+
+    .r1-ask-sub { font-size: 30px; font-weight: 900; color: #4A3714; }
+    .r1-ask-big { font-size: 52px; font-weight: 900; line-height: 1.25; color: #17231E; }
+
+    /* ===========================================
+       SLIDE 6: FOOD JOURNEY + 4 CARBON CLUES
+       =========================================== */
+    .journey-strip {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 32px 36px;
+      margin-bottom: 34px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+
+    .journey-head {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--herb);
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .journey-nodes {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .j-node {
+      flex: 1;
+      background: var(--cream-sub);
+      border-radius: 14px;
+      padding: 18px 10px;
+      text-align: center;
+    }
+
+    .j-ico { font-size: 46px; display: block; margin-bottom: 6px; }
+    .j-lbl { font-size: 24px; font-weight: 900; color: var(--ink); }
+    .j-arr { font-size: 34px; font-weight: 900; color: var(--tomato); flex-shrink: 0; }
+
+    .clue-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 26px;
+    }
+
+    .clue-card {
+      background: var(--board-card);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 34px 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .clue-ico { font-size: 56px; }
+    .clue-card h3 { font-size: 36px; font-weight: 900; color: var(--gold); }
+    .clue-card p { font-size: 26px; font-weight: 700; color: var(--light-sub); line-height: 1.45; }
+
+    /* ===========================================
+       SLIDE 6: INTERACTIVE CARBON GUESS + 4 PRINCIPLES
+       =========================================== */
+    .s6-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.95fr;
+      gap: 44px;
+      align-items: stretch;
+      height: 690px;
+    }
+
+    .guess-panel {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 34px 38px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .guess-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed #CFC5B4;
+    }
+
+    .guess-head h3 { font-size: 36px; font-weight: 900; color: var(--ink); }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #17231E;
+      border: none;
+      border-radius: 999px;
+      padding: 12px 26px;
+      font-family: inherit;
+      font-size: 24px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .guess-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .g-row {
+      background: var(--cream-sub);
+      border-radius: 14px;
+      padding: 20px 24px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .g-row:hover { background: #E5DCCB; }
+
+    .g-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .g-name { font-size: 34px; font-weight: 900; }
+
+    .g-right {
+      position: relative;
+      min-width: 240px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .g-hint {
+      position: absolute;
+      right: 0;
+      font-size: 24px;
+      font-weight: 900;
+      color: #7D7262;
+      transition: opacity 0.25s;
+    }
+
+    .g-score {
+      position: absolute;
+      right: 0;
+      font-size: 34px;
+      font-weight: 900;
+      opacity: 0;
+      transform: translateY(5px);
+      transition: opacity 0.35s var(--ease-apple), transform 0.35s var(--ease-apple);
+    }
+
+    .g-row.opened .g-hint { opacity: 0; }
+    .g-row.opened .g-score { opacity: 1; transform: translateY(0); }
+
+    .g-bar-track {
+      width: 100%;
+      height: 16px;
+      background: #DDD5C7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .g-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.55s var(--ease-apple);
+    }
+
+    .g-row.opened .g-bar-fill { width: var(--pct); }
+
+    .prin-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .prin-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .prin-card {
+      background: var(--board-card);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .prin-card h4 { font-size: 34px; font-weight: 900; color: var(--gold); }
+    .prin-card p { font-size: 25px; font-weight: 700; color: var(--light-sub); line-height: 1.45; }
+
+    .prin-quote {
+      background: var(--herb);
+      color: #FFF;
+      border-radius: 14px;
+      padding: 22px 28px;
+      font-size: 28px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    /* ===========================================
+       SLIDE 7: ROUND 1 vs ROUND 2 ANIMATED BAR CHART
+       =========================================== */
+    .r-controls {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .r-btn {
+      padding: 14px 30px;
+      border-radius: 999px;
+      border: 2px solid var(--line);
+      background: var(--board-card);
+      color: var(--light);
+      font-family: inherit;
+      font-size: 26px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .r-btn.active { background: var(--gold); color: #17231E; border-color: var(--gold); }
+
+    .r-stage {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 44px 52px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+      height: 560px;
+    }
+
+    .bars-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      height: 440px;
+      border-bottom: 4px solid #CFC5B4;
+      padding: 0 20px;
+    }
+
+    .bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      width: 300px;
+      height: 100%;
+    }
+
+    .bar-val {
+      font-size: 46px;
+      font-weight: 900;
+      margin-bottom: 14px;
+      color: var(--tomato);
+    }
+
+    .bar-col.r2 .bar-val { color: var(--herb); }
+
+    .bar-rect {
+      width: 150px;
+      border-radius: 16px 16px 0 0;
+      background: linear-gradient(180deg, #E56B45, #B84222);
+      transition: height 0.7s var(--ease-apple);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .bar-col.r2 .bar-rect {
+      background: linear-gradient(180deg, #3C8D6B, #22543F);
+    }
+
+    .bar-lbl {
+      margin-top: 16px;
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .r-insight {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .drop-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--herb);
+      color: #FFF;
+      font-size: 36px;
+      font-weight: 900;
+      padding: 12px 28px;
+      border-radius: 14px;
+    }
+
+    .r-insight h3 { font-size: 42px; font-weight: 900; line-height: 1.3; }
+    .r-insight p { font-size: 30px; font-weight: 700; color: var(--ink-sub); line-height: 1.55; }
+    .r-note { font-size: 21px; font-weight: 700; color: #7C7366; }
+
+    /* ===========================================
+       SLIDE 8: EARTH KITCHEN
+       =========================================== */
+    .formula-bar {
+      display: grid;
+      grid-template-columns: 1fr 60px 1fr 60px 1fr;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+
+    .f-box {
+      background: var(--board-card);
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 26px;
+      text-align: center;
+    }
+
+    .f-box.res { background: var(--tomato); border-color: var(--tomato); }
+    .f-box strong { display: block; font-size: 34px; font-weight: 900; color: var(--gold); }
+    .f-box.res strong { color: #FFF; }
+    .f-box span { font-size: 23px; font-weight: 700; color: var(--light-sub); }
+    .f-box.res span { color: #FFF5F0; }
+    .f-op { text-align: center; font-size: 48px; font-weight: 900; color: var(--gold); }
+
+    .photo-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      height: 500px;
+    }
+
+    .photo-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 18px 18px 24px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .photo-box {
+      flex: 1;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .replace-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(17, 24, 21, 0.82);
+      color: #FFF;
+      font-size: 19px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 6px;
+    }
+
+    .photo-cap { font-size: 34px; font-weight: 900; }
+    .photo-sub { font-size: 24px; font-weight: 700; color: var(--ink-sub); margin-top: 4px; }
+
+    /* ===========================================
+       SLIDE 9: SOIL TO TABLE, BACK TO SOIL
+       =========================================== */
+    .loop-grid {
+      display: grid;
+      grid-template-columns: 1fr 64px 1fr 64px 1fr;
+      gap: 12px;
+      align-items: stretch;
+      height: 520px;
+    }
+
+    .loop-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px 24px 26px;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 10px solid var(--herb);
+    }
+
+    .loop-card.l2 { border-top-color: var(--gold); }
+    .loop-card.l3 { border-top-color: #3A7CA5; }
+
+    .loop-photo {
+      width: 100%;
+      height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .loop-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .loop-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 22px;
+      font-weight: 900;
+      color: #FFF;
+      background: var(--herb);
+      padding: 5px 16px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+    .loop-card.l2 .loop-num { background: #B87B14; }
+    .loop-card.l3 .loop-num { background: #3A7CA5; }
+
+    .loop-card h3 { font-size: 36px; font-weight: 900; margin-bottom: 10px; }
+    .loop-card p { font-size: 25px; font-weight: 700; color: var(--ink-sub); line-height: 1.48; }
+
+    .loop-arr {
+      display: grid;
+      place-items: center;
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--gold);
+    }
+
+    .loop-banner {
+      margin-top: 34px;
+      background: var(--gold);
+      color: #17231E;
+      border-radius: 14px;
+      padding: 24px 36px;
+      font-size: 40px;
+      font-weight: 900;
+      text-align: center;
+    }
+
+    /* ===========================================
+       SLIDE 10: LIFE SKILLS UNLOCKED
+       =========================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 34px;
+      height: 520px;
+    }
+
+    .skill-card {
+      background: var(--board-card);
+      border: 2.5px solid var(--line);
+      border-radius: 18px;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .skill-ico { font-size: 68px; }
+    .skill-card h3 { font-size: 40px; font-weight: 900; color: var(--gold); line-height: 1.25; }
+    .skill-card p { font-size: 30px; font-weight: 700; color: var(--light); line-height: 1.5; }
+
+    /* ===========================================
+       SLIDE 11: CLOSING & Q&A
+       =========================================== */
+    .s11-grid {
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .qa-pill {
+      display: inline-block;
+      background: var(--gold);
+      color: #17231E;
+      font-size: 28px;
+      font-weight: 900;
+      padding: 10px 28px;
+      border-radius: 999px;
+      margin-bottom: 30px;
+    }
+
+    .s11-quote {
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1.26;
+      color: var(--light);
+      margin-bottom: 42px;
+    }
+
+    .s11-quote span { color: var(--gold); }
+
+    .s11-contact {
+      border-top: 2px solid var(--line);
+      padding-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--light-sub);
+    }
+
+    .s11-contact strong { font-size: 38px; color: var(--light); }
+
+    .oven-frame {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 20px;
+      padding: 22px 22px 28px;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.48);
+      height: 680px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===========================================
+       CHROME
+       =========================================== */
+    .progress-track {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 1000;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--gold);
+      width: 0%;
+      transition: width 0.45s var(--ease-apple);
+    }
+
+    .deck-controls {
+      position: fixed;
+      right: 36px;
+      bottom: 24px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-btn, .slide-counter {
+      background: rgba(15, 26, 21, 0.88);
+      color: var(--light);
+      border: 1.5px solid rgba(242, 184, 75, 0.4);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    .ctrl-btn { cursor: pointer; }
+    .slide-counter { color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="deck-viewport">
+    <main class="deck-stage" id="deckStage">
+
+      <!-- ==================== P01: COVER ==================== -->
+      <section class="slide active visible">
+        <div class="s1-grid">
+          <div>
+            <div class="s1-pill reveal d1">樸門實踐分享・低碳食農教育</div>
+            <h1 class="s1-title reveal d1"><span>美食碳險家</span><br/>從玩中學低碳生活</h1>
+            <p class="s1-sub reveal d2">
+              把「碳足跡」與「樸門循環」變好玩，<br/>
+              讓孩子從餐桌選擇走向土地實踐
+            </p>
+            <div class="s1-author reveal d3">阿柴（游鏡騰）｜觸口自然教育中心 環境教育教師</div>
+          </div>
+
+          <div class="s1-menu reveal d2">
+            <div class="s1-menu-head">
+              <div class="s1-menu-title">今日上菜菜單</div>
+              <span class="s1-menu-tag">全日實作課</span>
+            </div>
+            <ul class="s1-menu-list">
+              <li>🥗 前菜｜西瓜樹有多高？食物的連結</li>
+              <li>🥣 湯品｜室內《小小主廚》兩輪碳排遊戲</li>
+              <li>🔥 主菜｜戶外《大地廚房》枯枝土窯料理</li>
+              <li>🌱 甜點｜從土裡來、回土裡去的循環</li>
+            </ul>
+            <div class="s1-menu-foot">
+              <div><div class="s1-stat-n">30+</div><div class="s1-stat-l">執行場次</div></div>
+              <div><div class="s1-stat-n">800+</div><div class="s1-stat-l">參與人次</div></div>
+              <div><div class="s1-stat-n">5.5hr</div><div class="s1-stat-l">沉浸體驗</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P02: WATERMELON QUOTE ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">食物究竟從哪裡來？</h2>
+          <span class="slide-kicker">課程起點</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="s2-grid reveal d2">
+            <div class="quote-bubble">
+              <div class="quote-big">
+                「西瓜這麼大，<br/><span>西瓜樹</span>一定很高吧？」
+              </div>
+              <div class="quote-who">—— 課程現場孩子的真實發問</div>
+            </div>
+
+            <div class="s2-right">
+              <div class="s2-card">
+                <h3>與食物來源沒有連結</h3>
+                <p>孩子每天都在吃飯，卻很少知道食材原本長什麼樣子、怎麼種出來、走了多遠才到餐桌。</p>
+              </div>
+              <div class="s2-card c2">
+                <h3>改變從日常小選擇開始</h3>
+                <p>氣候變遷無法一夕解決，但每天三餐「選什麼吃」，就是人人都能立刻開始的氣候行動。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="s2-banner reveal d3">
+            從「戶外廚房」出發，長成一套完整的低碳食農教育課程
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P03: COURSE OVERVIEW ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">《美食碳險家》課程全景</h2>
+          <span class="slide-kicker">雙模組設計</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="kpi-row reveal d2">
+            <div class="kpi-card">
+              <div class="kpi-num">30+</div>
+              <div class="kpi-txt"><strong>累計辦理場次</strong><span>國小 10 歲以上與親子家庭</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num">800+</div>
+              <div class="kpi-txt"><strong>實際參與人次</strong><span>從遊戲中建立低碳飲食習慣</span></div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-num">5.5hr</div>
+              <div class="kpi-txt"><strong>09:00–14:30 全日</strong><span>上午室內遊戲＋中午戶外實煮</span></div>
+            </div>
+          </div>
+
+          <div class="mod-grid reveal d3">
+            <div class="mod-card">
+              <span class="mod-tag">上午・室內遊戲</span>
+              <h3>小小主廚</h3>
+              <p>
+                透過兩輪料理設計競賽：<br/>
+                第 1 輪憑直覺選材，揭曉食材碳分數後<br/>
+                第 2 輪重新調整菜單，親眼看見選擇的差別。
+              </p>
+            </div>
+            <div class="mod-arrow">➔</div>
+            <div class="mod-card outdoor">
+              <span class="mod-tag">中午・戶外實作</span>
+              <h3>大地廚房</h3>
+              <p>撿拾園區修剪枯枝當燃料，用手工土窯煮出低碳午餐，並完成廚餘堆肥與中水花園澆灌，把整個資源循環走一遍。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P04: PERMACULTURE ETHICS ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">樸門三倫理，怎麼串起整堂課？</h2>
+          <span class="slide-kicker">核心精神</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="ethics-grid reveal d2">
+            <div class="ethic-card">
+              <div>
+                <div class="ethic-icon" style="background: var(--herb-soft);">🌍</div>
+                <h3>照顧地球</h3>
+                <p>看見食物背後的隱藏碳足跡，主動挑選對土地與環境衝擊更低的食材與能源。</p>
+              </div>
+              <div class="ethic-foot">→ 認識碳排、用枯枝取代瓦斯</div>
+            </div>
+
+            <div class="ethic-card e2">
+              <div>
+                <div class="ethic-icon" style="background: #FDF1D6;">🤝</div>
+                <h3>照顧人</h3>
+                <p>挑選新鮮、當季的原型食物，學會自己動手做飯，照顧自己與身旁夥伴的健康。</p>
+              </div>
+              <div class="ethic-foot">→ 認識原型食物、動手煮一餐</div>
+            </div>
+
+            <div class="ethic-card e3">
+              <div>
+                <div class="ethic-icon" style="background: #FCE7DF;">🌾</div>
+                <h3>公平分享</h3>
+                <p>大家一起分工共煮、共享熱騰騰的一餐；把上一梯學生用廚餘與肥水滋養出的菜園野菜，傳承分享給下一梯夥伴品嚐。</p>
+              </div>
+              <div class="ethic-foot">→ 共煮共享、把土地豐盛分享給下一梯</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P05 (NEW): ROUND 1 LITTLE CHEFS ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">室內①：第 1 輪任務——當個小小主廚！</h2>
+          <span class="slide-kicker">遊戲開場</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="r1-grid">
+            <div class="menu-card reveal d2" style="display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="font-size:36px; font-weight:900; color:var(--herb); margin-bottom:20px; padding-bottom:14px; border-bottom:2px dashed #CFC5B4;">
+                👨‍🍳 小朋友第 1 輪都在玩什麼？
+              </div>
+              <ol class="r1-steps">
+                <li><span class="r1-num">1</span>扮演小小主廚，到處蒐集食材卡片</li>
+                <li><span class="r1-num">2</span>設計出一道「最受歡迎」的拿手料理</li>
+                <li><span class="r1-num">3</span>全班投票表決，選出人氣冠軍！</li>
+              </ol>
+              <div style="margin-top:22px; background:#FCE7DF; color:var(--tomato); border-radius:12px; padding:18px 24px; font-size:29px; font-weight:900; text-align:center;">
+                你猜小朋友通常都選什麼？ → 大部分都先選「好吃」！
+              </div>
+            </div>
+
+            <div class="r1-right reveal d3">
+              <div style="font-size:30px; font-weight:900; color:var(--gold);">選食材時，大家通常會考慮……</div>
+              <div class="r1-pills">
+                <div class="r1-pill">😋 好不好吃</div>
+                <div class="r1-pill">💰 價格高低</div>
+                <div class="r1-pill">✨ 外觀賣相</div>
+                <div class="r1-pill">🥦 營養價值</div>
+              </div>
+              <div class="r1-ask-box">
+                <div class="r1-ask-sub">除了這些，我們還考慮了什麼？</div>
+                <div class="r1-ask-big">「有人考慮過『產地』嗎？」</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P06: FOOD JOURNEY ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">室內②：食物的碳足跡旅程</h2>
+          <span class="slide-kicker">看見看不見的</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="journey-strip reveal d2">
+            <div class="journey-head">每一口食物上桌前，都走過一段長長的旅程</div>
+            <div class="journey-nodes">
+              <div class="j-node"><span class="j-ico">🐄</span><span class="j-lbl">產地飼養</span></div>
+              <span class="j-arr">→</span>
+              <div class="j-node"><span class="j-ico">🏭</span><span class="j-lbl">加工製造</span></div>
+              <span class="j-arr">→</span>
+              <div class="j-node"><span class="j-ico">📦</span><span class="j-lbl">層層包裝</span></div>
+              <span class="j-arr">→</span>
+              <div class="j-node"><span class="j-ico">🚢</span><span class="j-lbl">長途運輸</span></div>
+              <span class="j-arr">→</span>
+              <div class="j-node"><span class="j-ico">🛒</span><span class="j-lbl">賣場冷藏</span></div>
+              <span class="j-arr">→</span>
+              <div class="j-node"><span class="j-ico">🍳</span><span class="j-lbl">烹調上桌</span></div>
+            </div>
+          </div>
+
+          <div class="clue-grid reveal d3">
+            <div class="clue-card">
+              <div class="clue-ico">📍</div>
+              <h3>產地距離</h3>
+              <p>進口食材跨海飛來 vs. 在地當季現採</p>
+            </div>
+            <div class="clue-card">
+              <div class="clue-ico">🏷️</div>
+              <h3>生產方式</h3>
+              <p>溫室加溫與過度加工，都會拉高碳排</p>
+            </div>
+            <div class="clue-card">
+              <div class="clue-ico">🚚</div>
+              <h3>運輸冷鏈</h3>
+              <p>空運、冷凍保存越久，耗能越高</p>
+            </div>
+            <div class="clue-card">
+              <div class="clue-ico">🌱</div>
+              <h3>食材種類</h3>
+              <p>紅肉反芻動物 vs. 禽肉、豆類與蔬果</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P07: INTERACTIVE CARBON GUESS ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">室內③：猜猜食材碳分數！（現場互動）</h2>
+          <span class="slide-kicker">點擊揭曉</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="s6-grid">
+            <div class="guess-panel reveal d2">
+              <div class="guess-head">
+                <h3>簡易碳排分數（1–10 分）</h3>
+                <button class="btn-gold" onclick="revealAllCarbon()">全部揭曉</button>
+              </div>
+              <div class="guess-list">
+                <div class="g-row" onclick="toggleCarbon(this)" style="--pct:100%;">
+                  <div class="g-top">
+                    <span class="g-name">🥩 進口牛肉</span>
+                    <div class="g-right">
+                      <span class="g-hint">點擊揭曉 →</span>
+                      <span class="g-score" style="color:#C0392B;">10 分（極高）</span>
+                    </div>
+                  </div>
+                  <div class="g-bar-track"><div class="g-bar-fill" style="background:#D95D39;"></div></div>
+                </div>
+
+                <div class="g-row" onclick="toggleCarbon(this)" style="--pct:60%;">
+                  <div class="g-top">
+                    <span class="g-name">🥓 豬肉</span>
+                    <div class="g-right">
+                      <span class="g-hint">點擊揭曉 →</span>
+                      <span class="g-score" style="color:#B87B14;">6 分（中高）</span>
+                    </div>
+                  </div>
+                  <div class="g-bar-track"><div class="g-bar-fill" style="background:#E09F3E;"></div></div>
+                </div>
+
+                <div class="g-row" onclick="toggleCarbon(this)" style="--pct:40%;">
+                  <div class="g-top">
+                    <span class="g-name">🍗 雞肉</span>
+                    <div class="g-right">
+                      <span class="g-hint">點擊揭曉 →</span>
+                      <span class="g-score" style="color:#2F6F55;">4 分（中等）</span>
+                    </div>
+                  </div>
+                  <div class="g-bar-track"><div class="g-bar-fill" style="background:#529471;"></div></div>
+                </div>
+
+                <div class="g-row" onclick="toggleCarbon(this)" style="--pct:15%;">
+                  <div class="g-top">
+                    <span class="g-name">🥬 在地當季蔬菜</span>
+                    <div class="g-right">
+                      <span class="g-hint">點擊揭曉 →</span>
+                      <span class="g-score" style="color:#1E6B4B;">1 分（超低碳）</span>
+                    </div>
+                  </div>
+                  <div class="g-bar-track"><div class="g-bar-fill" style="background:#2F6F55;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="prin-panel reveal d3">
+              <div class="prin-grid">
+                <div class="prin-card">
+                  <h4>🌦️ 當季在地</h4>
+                  <p>順應節氣生長，省去溫室與跨海運輸</p>
+                </div>
+                <div class="prin-card">
+                  <h4>🧺 傳統市場</h4>
+                  <p>散裝裸賣少包裝，直接支持在地攤商</p>
+                </div>
+                <div class="prin-card">
+                  <h4>🪴 陽台種菜</h4>
+                  <p>零食物里程，陽台香草隨摘隨煮</p>
+                </div>
+                <div class="prin-card">
+                  <h4>🌿 採集野菜</h4>
+                  <p>認識身邊可食野草，零碳又富野味</p>
+                </div>
+              </div>
+              <div class="prin-quote">「看見原本看不見的，就是改變的起點。」</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P08: ROUND 1 vs ROUND 2 ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">室內④：從驚訝到行動（兩輪對比）</h2>
+          <span class="slide-kicker">動態圖表</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="r-controls reveal d2">
+            <button class="r-btn active" id="rb1" onclick="setRoundMode(1)">只看第 1 輪</button>
+            <button class="r-btn" id="rb2" onclick="setRoundMode(2)">兩輪對比（揭曉後）</button>
+          </div>
+
+          <div class="r-stage reveal d2">
+            <div class="bars-wrap">
+              <div class="bar-col">
+                <div class="bar-val" id="val1">35 / 50</div>
+                <div class="bar-rect" id="bar1" style="height: 310px;"></div>
+                <div class="bar-lbl">第 1 輪・憑直覺選</div>
+              </div>
+              <div class="bar-col r2">
+                <div class="bar-val" id="val2">？ / 50</div>
+                <div class="bar-rect" id="bar2" style="height: 18px;"></div>
+                <div class="bar-lbl">第 2 輪・揭曉後重選</div>
+              </div>
+            </div>
+
+            <div class="r-insight">
+              <span class="drop-badge" id="dropBadge" style="background:#D95D39;">第 1 輪：憑直覺選材</span>
+              <h3 id="rTitle">對很多小朋友來說，<br/>「好吃」往往代表貴、進口或高碳肉品</h3>
+              <p id="rDesc">
+                還不知道食材碳排前，大家自然會依照口味、價格與平常喜好挑食材，總分常常高達 35 分以上。
+              </p>
+              <div class="r-note">※ 數值為 1–10 分簡易教學工具之課堂典型觀察案例</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P08: EARTH KITCHEN ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">戶外①：大地廚房・用自然能源做飯</h2>
+          <span class="slide-kicker">實作體驗</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="formula-bar reveal d2">
+            <div class="f-box"><strong>🥬 低碳在地食材</strong><span>當季蔬果＋園區野菜</span></div>
+            <div class="f-op">＋</div>
+            <div class="f-box"><strong>🪵 園區修剪枯枝</strong><span>免費再生自然燃料</span></div>
+            <div class="f-op">＝</div>
+            <div class="f-box res"><strong>🔥 手工土窯一餐</strong><span>熱騰騰的低碳午餐</span></div>
+          </div>
+
+          <div class="photo-3 reveal d3">
+            <div class="photo-card">
+              <div class="photo-box">
+                <img src="img/p8_cob_build.jpg" alt="親手打造手工土窯" style="width:100%; height:100%; object-fit:cover; display:block;" />
+              </div>
+              <div class="photo-cap">1. 親手打造手工土窯</div>
+              <div class="photo-sub">用自然土磚建起高效省能灶</div>
+            </div>
+
+            <div class="photo-card">
+              <div class="photo-box">
+                <img src="img/p8_ingredients.jpg" alt="挑選低碳在地食材" style="width:100%; height:100%; object-fit:cover; display:block;" />
+              </div>
+              <div class="photo-cap">2. 挑選低碳在地食材</div>
+              <div class="photo-sub">認識當季原型蔬果與低碳選材</div>
+            </div>
+
+            <div class="photo-card">
+              <div class="photo-box">
+                <img src="img/p8_kitchen_class.jpg" alt="大地廚房實作料理" style="width:100%; height:100%; object-fit:cover; display:block;" />
+              </div>
+              <div class="photo-cap">3. 大地廚房共煮一餐</div>
+              <div class="photo-sub">枯枝生火、親手做出低碳午餐</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P09: SOIL TO TABLE, BACK TO SOIL ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">戶外②：從土裡來，回土裡去</h2>
+          <span class="slide-kicker">閉環循環</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="loop-grid reveal d2">
+            <div class="loop-card">
+              <div>
+                <div class="loop-photo">
+                  <img src="img/p9_foraging.jpg" alt="園區現採野菜" />
+                  <span class="loop-num">01 採集</span>
+                </div>
+                <h3>園區現採野菜</h3>
+                <p>親手採摘在地野草入菜與擺盤，品味土地最直接的風味。</p>
+              </div>
+            </div>
+
+            <div class="loop-arr">➔</div>
+
+            <div class="loop-card l2">
+              <div>
+                <div class="loop-photo">
+                  <img src="img/p9_compost.jpg" alt="廚餘落葉變沃土" style="object-position: 15% 100%; transform: scale(1.18); transform-origin: 15% 100%;" />
+                  <span class="loop-num">02 堆肥</span>
+                </div>
+                <h3>廚餘落葉變沃土</h3>
+                <p>將菜葉果皮與乾落葉層層堆肥，轉化為滋養下一季作物的養分。</p>
+              </div>
+            </div>
+
+            <div class="loop-arr">➔</div>
+
+            <div class="loop-card l3">
+              <div>
+                <div class="loop-photo">
+                  <img src="img/p9_greywater.jpg" alt="中水花園循環" />
+                  <span class="loop-num">03 淨水</span>
+                </div>
+                <h3>中水花園循環</h3>
+                <p>廚房洗菜水直接導入中水植物床淨化，回到大自然、不汙染水源。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="loop-banner reveal d3">
+            ♻️ 「在自然界裡，沒有廢棄物。」
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P10: LIFE SKILLS UNLOCKED ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">帶走的不只是知識，而是生活能力</h2>
+          <span class="slide-kicker">氣候韌性</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="skills-grid reveal d2">
+            <div class="skill-card">
+              <div class="skill-ico">🍳</div>
+              <h3>從被動吃飯<br/>→ 主動料理</h3>
+              <p>不只知道怎麼選低碳食材，更能走進廚房，替自己與家人煮出一頓飯。</p>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-ico">🔥</div>
+              <h3>與火及自然<br/>能源建立連結</h3>
+              <p>理解每一份熱能都來自環境資源，學會珍惜能源、善用在地的枯枝。</p>
+            </div>
+
+            <div class="skill-card">
+              <div class="skill-ico">🔄</div>
+              <h3>從只顧著吃<br/>→ 全循環收拾</h3>
+              <p>吃完飯不是結束，把廚餘堆肥、中水導流做成日常習慣，真正完成循環。</p>
+            </div>
+          </div>
+
+          <div class="s2-banner reveal d3">
+            讓永續成為日常實踐，而不只是課本裡的知識
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== P11: CLOSING & Q&A ==================== -->
+      <section class="slide">
+        <div class="s11-grid">
+          <div>
+            <div class="qa-pill reveal d1">Q&A・交流討論</div>
+            <div class="s11-quote reveal d2">
+              永續，是在<span>日常生活</span>中<br/>實踐出來的。
+            </div>
+            <div class="s11-contact reveal d3">
+              <strong>阿柴（游鏡騰）</strong>
+              <span>觸口自然教育中心 環境教育教師</span>
+              <span style="color: var(--gold);">shiba19901021@gmail.com</span>
+            </div>
+          </div>
+
+          <div class="oven-frame reveal d3">
+            <div class="photo-box">
+              <img src="img/p11_cob_oven.jpg" alt="大地廚房手工土窯" style="width:100%; height:100%; object-fit:cover; display:block;" />
+            </div>
+            <div class="photo-cap">謝謝聆聽！歡迎提問交流</div>
+            <div class="photo-sub">大地廚房・手工土窯與火箭爐</div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="deck-controls">
+    <button class="ctrl-btn" onclick="deck.prev()" title="上一頁 (←)">←</button>
+    <span class="slide-counter" id="slideCounter">01 / 11</span>
+    <button class="ctrl-btn" onclick="deck.next()" title="下一頁 (→ / Space)">→</button>
+    <button class="ctrl-btn" onclick="toggleFullscreen()" title="快捷鍵 F 全螢幕">⛶</button>
+  </div>
+
+  <script>
+    class SlidePresentation {
+      constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.current = 0;
+        this.stage = document.getElementById('deckStage');
+        this.scaleStage();
+        window.addEventListener('resize', () => this.scaleStage());
+        this.bindKeys();
+        const hashIdx = parseInt(window.location.hash.replace('#', ''), 10);
+        this.show(!isNaN(hashIdx) && hashIdx >= 1 && hashIdx <= this.slides.length ? hashIdx - 1 : 0);
+      }
+
+      scaleStage() {
+        const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+        const x = (window.innerWidth - 1920 * factor) / 2;
+        const y = (window.innerHeight - 1080 * factor) / 2;
+        this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+      }
+
+      show(idx) {
+        if (idx < 0 || idx >= this.slides.length) return;
+        this.current = idx;
+        this.slides.forEach((s, i) => {
+          s.classList.toggle('active', i === idx);
+          s.classList.toggle('visible', i === idx);
+        });
+        document.getElementById('slideCounter').textContent =
+          `${String(idx + 1).padStart(2, '0')} / ${String(this.slides.length).padStart(2, '0')}`;
+        document.getElementById('progressFill').style.width =
+          `${((idx + 1) / this.slides.length) * 100}%`;
+      }
+
+      next() { this.show(this.current + 1); }
+      prev() { this.show(this.current - 1); }
+
+      bindKeys() {
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+            e.preventDefault();
+            this.next();
+          } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+            e.preventDefault();
+            this.prev();
+          } else if (e.key === 'f' || e.key === 'F') {
+            toggleFullscreen();
+          }
+        });
+      }
+    }
+
+    const deck = new SlidePresentation();
+
+    function toggleCarbon(el) {
+      el.classList.toggle('opened');
+    }
+
+    function revealAllCarbon() {
+      document.querySelectorAll('.g-row').forEach(el => el.classList.add('opened'));
+    }
+
+    function setRoundMode(mode) {
+      document.getElementById('rb1').classList.toggle('active', mode === 1);
+      document.getElementById('rb2').classList.toggle('active', mode === 2);
+      const bar2 = document.getElementById('bar2');
+      const val2 = document.getElementById('val2');
+      const badge = document.getElementById('dropBadge');
+      const title = document.getElementById('rTitle');
+      const desc = document.getElementById('rDesc');
+
+      if (mode === 1) {
+        bar2.style.height = '18px';
+        val2.textContent = '？ / 50';
+        badge.textContent = '第 1 輪：憑直覺選材';
+        badge.style.background = '#D95D39';
+        title.innerHTML = '對很多小朋友來說，<br/>「好吃」往往代表貴、進口或高碳肉品';
+        desc.textContent = '還不知道食材碳排前，大家自然會依照口味、價格與平常喜好挑食材，總分常常高達 35 分以上。';
+      } else {
+        bar2.style.height = '135px';
+        val2.textContent = '15 / 50';
+        badge.textContent = '碳分數大降 57%！';
+        badge.style.background = '#2F6F55';
+        title.innerHTML = '只換掉幾個關鍵食材，<br/>一樣好吃、碳排腰斬';
+        desc.textContent = '第 1 輪大家往往覺得「貴或進口才好吃」；揭曉碳分數後，孩子主動把高碳肉品換成在地蔬果與禽肉，美味完全不打折！';
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+  </script>
+</body>
+</html>
