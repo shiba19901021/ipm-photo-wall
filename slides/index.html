@@ -404,7 +404,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 28px;
-      height: 700px;
+      height: 640px;
       align-items: stretch;
     }
 
@@ -412,13 +412,22 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px 20px 28px;
+      padding: 20px 20px 24px;
     }
 
     .grid-4 .photo-slot {
       flex: 1;
       aspect-ratio: auto;
-      min-height: 430px;
+      min-height: 390px;
+    }
+
+    .s3-more {
+      margin-top: 22px;
+      text-align: right;
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--gold);
+      letter-spacing: 0.04em;
     }
 
     /* ===========================================
@@ -1132,22 +1141,11 @@
           <div class="grid-4 reveal d2">
             <div class="polaroid">
               <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p3_diag.jpg" alt="土壤診斷書" style="width:100%; height:100%; object-fit:cover; transform:scale(1.04); display:block;" />
-              </div>
-              <div>
-                <div class="pol-cap">土壤診斷書</div>
-                <div class="pol-sub">反映板結、過濕與貧瘠</div>
-              </div>
-            </div>
-
-            <div class="polaroid">
-              <div class="kraft-tape"></div>
               <div class="photo-slot" style="background: #F4F0E8;">
-                <img src="img/p3_cover.jpg" alt="護土與固氮" style="width:100%; height:100%; object-fit:cover; display:block;" />
+                <img src="img/p3_cover.jpg" alt="保護土壤" style="width:100%; height:100%; object-fit:cover; display:block;" />
               </div>
               <div>
-                <div class="pol-cap">護土與固氮</div>
+                <div class="pol-cap">1. 保護土壤</div>
                 <div class="pol-sub">擋烈日豪雨、保護表土</div>
               </div>
             </div>
@@ -1155,25 +1153,37 @@
             <div class="polaroid">
               <div class="kraft-tape"></div>
               <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p3_chop.jpg" alt="砍倒就地覆蓋" style="width:100%; height:100%; object-fit:cover; display:block;" />
+                <img src="img/p9_predator.jpg" alt="提供生物多樣性" style="width:100%; height:100%; object-fit:cover; display:block;" />
               </div>
               <div>
-                <div class="pol-cap">砍倒就地覆蓋</div>
-                <div class="pol-sub">原地鋪回變免費養分</div>
+                <div class="pol-cap">2. 提供生物多樣性</div>
+                <div class="pol-sub">昆蟲與天敵的食物和家</div>
               </div>
             </div>
 
             <div class="polaroid">
               <div class="kraft-tape"></div>
               <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p3_edible.jpg" alt="野菜與飼料" style="width:100%; height:100%; object-fit:cover; display:block;" />
+                <img src="img/p3_chop.jpg" alt="自然養分來源" style="width:100%; height:100%; object-fit:cover; display:block;" />
               </div>
               <div>
-                <div class="pol-cap">野菜與飼料</div>
+                <div class="pol-cap">3. 免費養分來源</div>
+                <div class="pol-sub">砍下的草跟爛掉的根都是養分</div>
+              </div>
+            </div>
+
+            <div class="polaroid">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: #F6F4EC;">
+                <img src="img/p3_edible.jpg" alt="野菜也是食物來源" style="width:100%; height:100%; object-fit:cover; display:block;" />
+              </div>
+              <div>
+                <div class="pol-cap">4. 野菜與飼料</div>
                 <div class="pol-sub">可吃、泡茶、餵雞鴨</div>
               </div>
             </div>
           </div>
+          <div class="s3-more reveal d3">……還有很多很多好處！</div>
         </div>
       </section>
 
