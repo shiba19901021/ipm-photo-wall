@@ -633,33 +633,70 @@
       border-radius: 4px;
     }
 
-    .pyr-split {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 28px;
-      align-items: center;
-      flex: 1;
+    .pyr-ov-head {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--c-green);
+      padding-bottom: 18px;
+      border-bottom: 2px dashed #CFC7BA;
       margin-bottom: 24px;
     }
 
-    .pyr-tags {
+    .pyr-rules {
+      list-style: none;
       display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding-top: 22px;
-      border-top: 2px dashed #CFC7BA;
+      flex-direction: column;
+      gap: 22px;
+      flex: 1;
+      justify-content: center;
     }
 
-    .pyr-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 10px 22px;
-      border-radius: 999px;
-      font-size: 25px;
+    .pyr-rules li {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: #F4F0E8;
+      border-radius: 14px;
+      padding: 24px 26px;
+    }
+
+    .pyr-r-num {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--c-green);
+      color: #FFFFFF;
+      font-size: 28px;
       font-weight: 900;
-      background: #E8F1EC;
-      color: #264638;
-      border: 2px solid #B7D4C5;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pyr-r-title {
+      font-size: 33px;
+      font-weight: 900;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .pyr-r-desc {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      line-height: 1.42;
+    }
+
+    .pyr-ov-foot {
+      margin-top: 22px;
+      background: #264638;
+      color: #FFFFFF;
+      border-radius: 12px;
+      padding: 18px 24px;
+      font-size: 28px;
+      font-weight: 900;
+      text-align: center;
     }
 
     /* ===========================================
@@ -1276,52 +1313,7 @@
         </div>
       </section>
 
-      <!-- ==================== S06: INTERACTIVE PYRAMID ==================== -->
-      <section class="slide">
-        <div class="slide-top reveal d1">
-          <h2 class="slide-h2">整合管理四層金字塔</h2>
-        </div>
-
-        <div class="slide-body">
-          <div class="pyr-layout reveal d2">
-            <div class="pyr-stack">
-              <div class="pyr-tier pyr-t4" id="pt4" onclick="selectTier(4)">
-                <span class="pyr-num">第 4 層・最後手段</span>
-                <span class="pyr-name">天然資材</span>
-              </div>
-              <div class="pyr-tier pyr-t3" id="pt3" onclick="selectTier(3)">
-                <span class="pyr-num">第 3 層</span>
-                <span class="pyr-name">物理與機械防治</span>
-              </div>
-              <div class="pyr-tier pyr-t2" id="pt2" onclick="selectTier(2)">
-                <span class="pyr-num">第 2 層</span>
-                <span class="pyr-name">生物防治與天敵棲地</span>
-              </div>
-              <div class="pyr-tier pyr-t1 selected" id="pt1" onclick="selectTier(1)">
-                <span class="pyr-num">第 1 層・最底層地基</span>
-                <span class="pyr-name">設計與生態預防</span>
-              </div>
-            </div>
-
-            <div class="pyr-detail-box">
-              <div class="kraft-tape"></div>
-              <div class="pyr-split">
-                <div>
-                  <div id="pyrBadge" style="display:inline-block; font-size:24px; font-weight:900; color:#FFF; background:var(--c-green); padding:9px 22px; border-radius:8px; margin-bottom:20px;">第 1 層・最省力</div>
-                  <h3 id="pyrTitle" style="font-size: 46px; font-weight: 900; margin-bottom: 18px; color: var(--ink); line-height: 1.2;">設計與生態預防</h3>
-                  <p id="pyrDesc" style="font-size: 30px; font-weight: 700; line-height: 1.55; color: var(--ink);">
-                    別急著問「要噴什麼」，八成問題靠最底層的活土、混植與覆蓋就能預防。
-                  </p>
-                </div>
-                <div class="diagram-box" id="pyrDiagram"></div>
-              </div>
-              <div class="pyr-tags" id="pyrTags"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== S07: VISUAL COMPARISON (NO TABLE) ==================== -->
+      <!-- ==================== S06: VISUAL COMPARISON (NO TABLE) ==================== -->
       <section class="slide">
         <div class="slide-top reveal d1">
           <h2 class="slide-h2">一般農學 vs. 樸門整合管理</h2>
@@ -1413,6 +1405,65 @@
             <div class="vs-q-box pc">
               <div class="vs-q-tag">樸門設計問</div>
               <div class="vs-q-text">「系統少了什麼連結，才讓蟲或草爆發？」</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S07: PYRAMID OVERVIEW (3 STRATEGY RULES) ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1">
+          <h2 class="slide-h2">整合管理四層金字塔（總覽）</h2>
+        </div>
+
+        <div class="slide-body">
+          <div class="pyr-layout reveal d2">
+            <div class="pyr-stack">
+              <div class="pyr-tier pyr-t4" style="cursor:default;">
+                <span class="pyr-num">第 4 層・最後手段</span>
+                <span class="pyr-name">天然資材</span>
+              </div>
+              <div class="pyr-tier pyr-t3" style="cursor:default;">
+                <span class="pyr-num">第 3 層・溫和阻隔</span>
+                <span class="pyr-name">物理與機械防治</span>
+              </div>
+              <div class="pyr-tier pyr-t2" style="cursor:default;">
+                <span class="pyr-num">第 2 層・生態保全</span>
+                <span class="pyr-name">生物防治與天敵棲地</span>
+              </div>
+              <div class="pyr-tier pyr-t1" style="cursor:default; border-color: var(--gold);">
+                <span class="pyr-num">第 1 層・最底層地基</span>
+                <span class="pyr-name">設計與生態預防</span>
+              </div>
+            </div>
+
+            <div class="pyr-detail-box">
+              <div class="kraft-tape"></div>
+              <div class="pyr-ov-head">金字塔 3 大使用心法</div>
+              <ol class="pyr-rules">
+                <li>
+                  <span class="pyr-r-num">1</span>
+                  <div>
+                    <div class="pyr-r-title">由下往上檢查</div>
+                    <div class="pyr-r-desc">遇到蟲或草，先看土與設計，別急著問「要噴什麼」</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="pyr-r-num">2</span>
+                  <div>
+                    <div class="pyr-r-title">越底層越省力</div>
+                    <div class="pyr-r-desc">八成問題靠第 1～2 層就能自然預防、長期穩定</div>
+                  </div>
+                </li>
+                <li>
+                  <span class="pyr-r-num">3</span>
+                  <div>
+                    <div class="pyr-r-title">用了上層，回頭修下層</div>
+                    <div class="pyr-r-desc">不得已用資材後，要反問系統設計少了什麼連結</div>
+                  </div>
+                </li>
+              </ol>
+              <div class="pyr-ov-foot">⬆️ 接著一層一層看基地裡怎麼做！</div>
             </div>
           </div>
         </div>
@@ -1737,61 +1788,7 @@
       }
     }
 
-    const PYR_DATA = {
-      1: {
-        badge: "第 1 層・最省力", color: "#264638", tagBg: "#E6F2EC", tagBorder: "#B7D4C5",
-        title: "設計與生態預防",
-        desc: "別急著問「要噴什麼」，八成問題靠最底層的活土、混植與覆蓋就能預防。",
-        tags: ["養活土", "多樣性混植", "忌避植物", "厚覆蓋壓草"],
-        img: "img/pyr1.jpg",
-        cap: "活土＋厚覆蓋＋多樣混植"
-      },
-      2: {
-        badge: "第 2 層・生態保全", color: "#2E4C5B", tagBg: "#E7F0F4", tagBorder: "#B4CCD7",
-        title: "生物防治與天敵棲地",
-        desc: "打造開花野草帶、小水窪與枯木堆，邀請益蟲、青蛙、蜥蜴與雞鴨進駐。",
-        tags: ["開花野草帶", "小水窪", "枯木石堆", "雞鴨巡田"],
-        img: "img/pyr2.jpg",
-        cap: "開花蜜源＋水域＋天敵進駐"
-      },
-      3: {
-        badge: "第 3 層・溫和介入", color: "#365B6D", tagBg: "#E7F0F4", tagBorder: "#B4CCD7",
-        title: "物理與機械防治",
-        desc: "局部蟲量偏高或幼苗期，用防蟲網、套袋或徒手抓蟲直接阻隔。",
-        tags: ["細目防蟲網", "果實套袋", "徒手抓蟲", "物理陷阱"],
-        img: "img/pyr3.jpg",
-        cap: "防蟲網拱棚・直接物理阻隔"
-      },
-      4: {
-        badge: "第 4 層・最後防線", color: "#9A3412", tagBg: "#FCECE4", tagBorder: "#E5B49D",
-        title: "天然資材",
-        desc: "天然不等於無害！過量一樣會傷益蟲，只在局部爆發時精準點噴。",
-        tags: ["精準點噴", "保護授粉者", "事後檢討設計"],
-        img: "img/pyr4.jpg",
-        cap: "最後手段・守護益蟲與蜜蜂"
-      }
-    };
-
-    function selectTier(t) {
-      const d = PYR_DATA[t];
-      const badge = document.getElementById('pyrBadge');
-      badge.textContent = d.badge;
-      badge.style.background = d.color;
-      document.getElementById('pyrTitle').textContent = d.title;
-      document.getElementById('pyrDesc').textContent = d.desc;
-      document.getElementById('pyrDiagram').innerHTML = `<img class="diagram-img" src="${d.img}" alt="${d.cap}" /><div class="diagram-cap">${d.cap}</div>`;
-      document.getElementById('pyrTags').innerHTML = d.tags
-        .map(tag => `<span class="pyr-tag" style="background:${d.tagBg}; color:${d.color}; border-color:${d.tagBorder};"># ${tag}</span>`)
-        .join('');
-      for (let i = 1; i <= 4; i++) {
-        const el = document.getElementById('pt' + i);
-        el.classList.toggle('selected', i === t);
-        el.classList.toggle('dim', i !== t);
-      }
-    }
-
     selectZone(1);
-    selectTier(1);
 
     function toggleFullscreen() {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
