@@ -1055,6 +1055,114 @@
       font-size: 15px;
       font-weight: 900;
     }
+
+    /* ===========================================
+       2027-01 DESIGN-FIRST ADDITIONS
+       =========================================== */
+    .src { position: absolute; left: 86px; bottom: 40px; right: 420px; font-size: 20px; color: var(--light-sub); }
+    .src a, .card-src a, .refs a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
+    em { font-style: normal; color: var(--gold); font-weight: 900; }
+    .use-layout { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 60px; align-items: center; }
+    .big-label { font-size: 40px; color: var(--light-sub); }
+    .big-num { font-size: 260px; font-weight: 900; color: var(--gold); line-height: 1.05; }
+    .big-num span { font-size: 80px; margin-left: 18px; color: var(--light-ink); }
+    .big-note { font-size: 30px; color: var(--light-sub); margin-bottom: 50px; }
+    .stat-row { display: flex; gap: 26px; }
+    .stat { flex: 1; background: var(--coffee-card); border: 2px solid var(--line); border-radius: 16px; padding: 28px; }
+    .stat b { display: block; font-size: 54px; font-weight: 900; }
+    .stat span { font-size: 28px; color: var(--light-sub); }
+    .twin-bars { display: flex; align-items: flex-end; justify-content: center; gap: 60px; height: 600px; }
+    .tb { width: 160px; text-align: center; }
+    .tb-fill { border-radius: 12px 12px 0 0; }
+    .tb-lab { font-size: 38px; font-weight: 900; margin-top: 14px; }
+    .game { display: flex; flex-direction: column; gap: 18px; }
+    .game-q { font-size: 34px; color: var(--light-sub); margin-bottom: 6px; }
+    .gbar { display: grid; grid-template-columns: 220px 1fr 170px; align-items: center; gap: 26px; cursor: pointer;
+            background: var(--coffee-card); border: 2px solid var(--line); border-radius: 14px; padding: 14px 28px; }
+    .gbar-name { font-size: 42px; font-weight: 900; }
+    .gbar-track { position: relative; height: 44px; background: rgba(255,255,255,0.10); border-radius: 999px; overflow: hidden; }
+    .gbar-fill { height: 100%; width: 0; border-radius: 999px; transition: width 0.8s var(--ease-apple); }
+    .gbar-q { position: absolute; left: 20px; top: 0; font-size: 30px; line-height: 44px; color: var(--light-sub); }
+    .gbar-val { font-size: 48px; font-weight: 900; color: var(--gold); text-align: right; opacity: 0; transition: opacity 0.5s; }
+    .gbar.open .gbar-fill { width: var(--w); }
+    .gbar.open .gbar-q { display: none; }
+    .gbar.open .gbar-val { opacity: 1; }
+    .game-foot { display: flex; justify-content: flex-start; gap: 36px; align-items: center; font-size: 28px; color: var(--light-sub); }
+    #game2 { gap: 12px; }
+    #game2 .gbar { padding: 8px 28px; }
+    #game2 .btn-reveal-all { padding: 10px 30px; }
+    .tw-box { background: var(--paper); color: var(--ink); border-radius: 14px; padding: 18px 30px; cursor: pointer; }
+    .tw-q { font-size: 36px; font-weight: 900; color: var(--c-warm); }
+    .tw-a { display: none; font-size: 34px; line-height: 1.4; }
+    .tw-a small { display: block; font-size: 22px; color: var(--ink-sub); margin-top: 6px; }
+    .tw-box.open .tw-q { display: none; }
+    .tw-box.open .tw-a { display: block; }
+    .quad { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; height: 700px; }
+    .card-src { font-size: 20px; color: var(--light-sub); margin-top: 16px; font-weight: 500; }
+    .flip-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; height: 540px; }
+    .flip { background: var(--paper); color: var(--ink); border-radius: 12px; padding: 38px 36px; cursor: pointer;
+            box-shadow: 0 22px 48px rgba(0,0,0,0.48); display: flex; flex-direction: column; }
+    .flip-tag { font-size: 46px; font-weight: 900; color: var(--c-green); padding-bottom: 18px; border-bottom: 2px dashed #CFC7BA; }
+    .flip-q { flex: 1; display: grid; place-items: center; font-size: 40px; color: #8A7F72; }
+    .flip-a { display: none; flex: 1; flex-direction: column; justify-content: center; }
+    .flip-a b { font-size: 46px; font-weight: 900; color: var(--c-warm); margin-bottom: 18px; display: block; }
+    .flip-a p { font-size: 31px; line-height: 1.55; }
+    .flip .card-src { color: var(--ink-sub); }
+    .flip.open .flip-q { display: none; }
+    .flip.open .flip-a { display: flex; }
+    .bridge { margin-top: 34px; text-align: center; font-size: 42px; font-weight: 900; background: var(--coffee-card);
+              border: 2px solid var(--line); border-radius: 14px; padding: 26px; }
+    .bridge.slim { margin: 22px 280px 0; font-size: 30px; padding: 14px; }
+    .bridge.warn { margin-top: 22px; font-size: 32px; padding: 16px; border-color: #F59E0B; color: #FEF3C7; }
+    .talk { display: flex; flex-direction: column; gap: 22px; }
+    .talk-intro { font-size: 38px; line-height: 1.6; color: var(--light-sub); }
+    .qline { background: var(--paper); color: var(--ink); border-radius: 14px; padding: 24px 34px; cursor: pointer;
+             min-height: 104px; display: flex; align-items: center; gap: 30px; }
+    .qline-hint { font-size: 28px; color: #8A7F72; font-weight: 900; white-space: nowrap; }
+    .qline-text { font-size: 44px; font-weight: 900; opacity: 0; transition: opacity 0.4s; }
+    .qline.open .qline-text { opacity: 1; }
+    .talk:not(.demo) .qline.open .qline-hint { display: none; }
+    .demo .qline { min-height: 112px; }
+    .demo .qline-hint { width: 260px; color: var(--c-warm); font-size: 30px; }
+    .demo .qline-text { font-size: 38px; }
+    .talk-think { border: 2px solid var(--line); background: var(--coffee-card); border-radius: 14px; padding: 24px 34px; cursor: pointer; min-height: 170px; }
+    .talk-think .qline-hint { color: var(--gold); }
+    .think-body { display: none; font-size: 46px; font-weight: 900; line-height: 1.5; }
+    .talk-think.open .qline-hint { display: none; }
+    .talk-think.open .think-body { display: block; }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+    .step { background: var(--paper); color: var(--ink); border-radius: 12px; padding: 44px 20px; text-align: center; min-height: 420px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; }
+    .step i { font-style: normal; width: 84px; height: 84px; border-radius: 50%; background: var(--c-green); color: #fff; font-size: 42px; display: grid; place-items: center; }
+    .step b { font-size: 52px; font-weight: 900; }
+    .step span { font-size: 30px; line-height: 1.6; color: var(--ink-sub); }
+    .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; height: 540px; }
+    .elem { background: var(--paper); color: var(--ink); border-radius: 12px; padding: 40px 36px; cursor: pointer; }
+    .elem h3 { font-size: 46px; padding-bottom: 20px; border-bottom: 2px dashed #CFC7BA; margin-bottom: 24px; }
+    .elem-q { font-size: 30px; color: #8A7F72; }
+    .elem dl { display: none; }
+    .elem dt { font-size: 30px; color: var(--c-warm); font-weight: 900; margin-top: 18px; }
+    .elem dd { font-size: 34px; line-height: 1.5; margin-top: 6px; }
+    .elem.open .elem-q { display: none; }
+    .elem.open dl { display: block; }
+    .halves { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+    .half { background: var(--coffee-card); border: 2px solid var(--line); border-radius: 16px; padding: 24px 30px; }
+    .half-img { height: 200px; border-radius: 8px; overflow: hidden; }
+    .half-img img { width: 100%; height: 100%; max-height: none; object-fit: cover; display: block; }
+    .half h3 { font-size: 40px; color: var(--gold); margin: 18px 0 8px; }
+    .half ul { list-style: none; }
+    .half li { display: grid; grid-template-columns: 250px 1fr; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+    .half li:last-child { border-bottom: 0; }
+    .half li b { font-size: 30px; font-weight: 900; }
+    .half li span { font-size: 27px; color: var(--light-sub); }
+    .end { text-align: center; }
+    .end-q { font-size: 100px; font-weight: 900; line-height: 1.35; margin-bottom: 60px; }
+    .end ul { list-style: none; display: flex; flex-direction: column; gap: 24px; font-size: 44px; color: var(--light-sub); }
+    .refs { list-style-position: inside; display: flex; flex-direction: column; gap: 22px; font-size: 27px; color: var(--light-sub); }
+    .refs b { color: var(--gold); display: inline-block; min-width: 330px; margin-left: 10px; }
+    @media print { .tw-a, .flip-a, .think-body, .elem dl { display: block !important; }
+      .flip-q, .tw-q, .elem-q, .qline-hint { display: none !important; }
+      .qline-text, .gbar-val { opacity: 1 !important; } .gbar-fill { width: var(--w) !important; } }
   </style>
 </head>
 <body>
@@ -1063,7 +1171,6 @@
 
   <div class="deck-viewport">
     <main class="deck-stage" id="deckStage">
-
       <!-- ==================== S01: COVER ==================== -->
       <section class="slide active visible">
         <div class="s1-grid">
@@ -1091,6 +1198,116 @@
                 <img src="img/p1_wild.jpg" alt="野放留草・覆蓋共生" style="width:100%; height:100%; object-fit:cover; display:block;" />
               </div>
               <div class="pol-cap">野放留草・覆蓋共生</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== N01: GLOBAL USE ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">全世界一年用多少農藥？</h2></div>
+        <div class="slide-body">
+
+          <div class="use-layout">
+            <div class="reveal d2">
+              <div class="big-label">2023 年全球農業用量</div>
+              <div class="big-num">373<span>萬噸</span></div>
+              <div class="big-note">有效成分（殺蟲、殺菌、除草劑等合計）</div>
+              <div class="stat-row">
+                <div class="stat"><b>約 2 倍</b><span>和 1990 年相比</span></div>
+                <div class="stat"><b>+14%</b><span>和 10 年前相比</span></div>
+                <div class="stat"><b>2.4 公斤</b><span>平均每公頃農地</span></div>
+              </div>
+            </div>
+            <div class="twin-bars reveal d3">
+              <div class="tb"><div class="tb-fill" style="height:240px; background:#6E91A1;"></div><div class="tb-lab">1990</div></div>
+              <div class="tb"><div class="tb-fill" style="height:480px; background:#B45309;"></div><div class="tb-lab">2023</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="src">資料來源：<a href="https://www.fao.org/statistics/highlights-archive/highlights-detail/pesticides-use-and-trade-1990-2023/en" target="_blank" rel="noopener">FAO《Pesticides use and trade 1990–2023》</a></div>
+      </section>
+
+      <!-- ==================== N02: GAME CONTINENTS ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">猜猜看：哪一洲用得最兇？</h2></div>
+        <div class="slide-body">
+
+          <div class="game reveal d2" id="game1">
+            <div class="game-q">每公頃農地的農藥用量（公斤，2023）。先舉手投票，再點開！</div>
+            <div class="gbar" onclick="this.classList.toggle('open')"><div class="gbar-name">亞洲</div><div class="gbar-track"><div class="gbar-fill" style="--w:31.7%; background:#B45309;"></div><span class="gbar-q">？</span></div><div class="gbar-val">1.9</div></div>
+            <div class="gbar" onclick="this.classList.toggle('open')"><div class="gbar-name">非洲</div><div class="gbar-track"><div class="gbar-fill" style="--w:13.3%; background:#B45309;"></div><span class="gbar-q">？</span></div><div class="gbar-val">0.8</div></div>
+            <div class="gbar" onclick="this.classList.toggle('open')"><div class="gbar-name">大洋洲</div><div class="gbar-track"><div class="gbar-fill" style="--w:93.3%; background:#B45309;"></div><span class="gbar-q">？</span></div><div class="gbar-val">5.6</div></div>
+            <div class="gbar" onclick="this.classList.toggle('open')"><div class="gbar-name">歐洲</div><div class="gbar-track"><div class="gbar-fill" style="--w:26.7%; background:#B45309;"></div><span class="gbar-q">？</span></div><div class="gbar-val">1.6</div></div>
+            <div class="gbar" onclick="this.classList.toggle('open')"><div class="gbar-name">美洲</div><div class="gbar-track"><div class="gbar-fill" style="--w:80.0%; background:#B45309;"></div><span class="gbar-q">？</span></div><div class="gbar-val">4.8</div></div>
+            <div class="game-foot"><button class="btn-reveal-all" onclick="openAll('game1')">全部揭曉</button><span>世界平均 2.4 公斤</span></div>
+          </div>
+        </div>
+        <div class="src">資料來源：<a href="https://www.fao.org/statistics/highlights-archive/highlights-detail/pesticides-use-and-trade-1990-2023/en" target="_blank" rel="noopener">FAO 2023</a>；<a href="https://ourworldindata.org/grapher/pesticide-use-per-hectare-of-cropland" target="_blank" rel="noopener">Our World in Data（FAO 資料）</a></div>
+      </section>
+
+      <!-- ==================== N03: GAME COUNTRIES ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">第二題：這幾國誰最高？</h2></div>
+        <div class="slide-body">
+
+          <div class="game reveal d2" id="game2">
+            <div class="gbar" onclick="this.classList.toggle('open')"><div class="gbar-name">荷蘭</div><div class="gbar-track"><div class="gbar-fill" style="--w:50.0%; background:#B45309;"></div><span class="gbar-q">？</span></div><div class="gbar-val">7.0</div></div>
+            <div class="gbar" onclick="this.classList.toggle('open')"><div class="gbar-name">印度</div><div class="gbar-track"><div class="gbar-fill" style="--w:2%; background:#B45309;"></div><span class="gbar-q">？</span></div><div class="gbar-val">0.2</div></div>
+            <div class="gbar" onclick="this.classList.toggle('open')"><div class="gbar-name">日本</div><div class="gbar-track"><div class="gbar-fill" style="--w:75.7%; background:#B45309;"></div><span class="gbar-q">？</span></div><div class="gbar-val">10.6</div></div>
+            <div class="gbar" onclick="this.classList.toggle('open')"><div class="gbar-name">法國</div><div class="gbar-track"><div class="gbar-fill" style="--w:25.7%; background:#B45309;"></div><span class="gbar-q">？</span></div><div class="gbar-val">3.6</div></div>
+            <div class="gbar" onclick="this.classList.toggle('open')"><div class="gbar-name">巴西</div><div class="gbar-track"><div class="gbar-fill" style="--w:85.0%; background:#B45309;"></div><span class="gbar-q">？</span></div><div class="gbar-val">11.9</div></div>
+            <div class="tw-box" onclick="this.classList.toggle('open')">
+              <div class="tw-q">那台灣呢？（點我）</div>
+              <div class="tw-a"><b>13.6 公斤／公頃</b>，數字上比上面每一國都高。<small>這是農業部統計，算法和 FAO 不完全相同，只能粗略對照。官方說法：亞熱帶病蟲害多，不能直接比。政策目標是 2027 年化學農藥風險比 2017 年減半，農業部估約降到 57%。</small></div>
+            </div>
+            <div class="game-foot"><button class="btn-reveal-all" onclick="openAll('game2')">全部揭曉</button><span>單位：公斤／公頃農地（2023）</span></div>
+          </div>
+        </div>
+        <div class="src">資料來源：<a href="https://ourworldindata.org/grapher/pesticide-use-per-hectare-of-cropland" target="_blank" rel="noopener">Our World in Data（FAO 資料）</a>；<a href="https://news.tvbs.com.tw/life/2717836" target="_blank" rel="noopener">台灣：TVBS 引農業部統計（2024）</a>；<a href="https://www.cna.com.tw/news/ahel/202604270187.aspx" target="_blank" rel="noopener">中央社（2026）</a></div>
+      </section>
+
+      <!-- ==================== N04: ENVIRONMENT ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">噴下去，影響到誰？</h2></div>
+        <div class="slide-body">
+
+          <div class="quad reveal d2">
+            <div class="point-card"><h3>💧 水和土</h3><p>全球約 <em>64%</em> 農地有農藥污染風險，其中 <em>31%</em> 屬高風險</p><div class="card-src"><a href="https://www.nature.com/articles/s41561-021-00712-5.pdf" target="_blank" rel="noopener">Tang 等，Nature Geoscience 2021</a></div></div>
+            <div class="point-card"><h3>🐝 蜜蜂</h3><p>類尼古丁殺蟲劑的多數用法，對蜜蜂和野蜂都有風險</p><div class="card-src"><a href="https://www.efsa.europa.eu/en/press/news/180228" target="_blank" rel="noopener">歐盟食品安全局 2018</a></div></div>
+            <div class="point-card"><h3>🕷️ 天敵</h3><p>亞洲稻田的廣效殺蟲劑連蜘蛛、寄生蜂一起殺，<em>飛蝨反而大爆發</em></p><div class="card-src"><a href="https://ricetoday.irri.org/letting-nature-manage-its-battles/" target="_blank" rel="noopener">國際稻米研究所 IRRI</a></div></div>
+            <div class="point-card"><h3>🌿 雜草也在演化</h3><p>全球已有 <em>276 種</em>雜草出現除草劑抗藥性</p><div class="card-src"><a href="https://www.weedscience.org/" target="_blank" rel="noopener">抗藥性雜草資料庫（2026/12/31）</a></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== N05: WITHOUT PESTICIDES ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">那，完全不用農藥會怎樣？</h2></div>
+        <div class="slide-body">
+
+          <div class="flip-row reveal d2">
+            <div class="flip" onclick="this.classList.toggle('open')"><div class="flip-tag">什麼都不做</div><div class="flip-q">點我看</div><div class="flip-a"><b>潛在損失很大</b><p>作物完全不防治時，潛在損失最高的是雜草 34%，害蟲 18%、病原 16%</p><div class="card-src"><a href="https://agris.fao.org/search/en/records/65de79ecb766d82b18fd956e" target="_blank" rel="noopener">Oerke 2006</a></div></div></div>
+            <div class="flip" onclick="this.classList.toggle('open')"><div class="flip-tag">改成有機</div><div class="flip-q">點我看</div><div class="flip-a"><b>平均少收 19%</b><p>有機（不用化學農藥和化肥）產量平均低 19.2%；加上輪作或間作，差距縮到約 8～9%</p><div class="card-src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047" target="_blank" rel="noopener">Ponisio 等 2015</a></div></div></div>
+            <div class="flip" onclick="this.classList.toggle('open')"><div class="flip-tag">聰明減量</div><div class="flip-q">點我看</div><div class="flip-a"><b>很多農場做得到</b><p>法國 946 個慣行農場：77% 看不出少用藥和高產高收益有衝突；59% 可減量 42% 而不受影響</p><div class="card-src"><a href="https://www.nature.com/articles/nplants20178" target="_blank" rel="noopener">Lechenet 等，Nature Plants 2017</a></div></div></div>
+          </div>
+          <div class="bridge reveal d3">不是「停用就好」，也不是「不噴不行」：差別在<em>用什麼來代替</em></div>
+        </div>
+      </section>
+
+      <!-- ==================== N06: AUNTIE STORY ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">村子裡的一位阿桑</h2></div>
+        <div class="slide-body">
+
+          <div class="talk reveal d2" id="talk">
+            <div class="talk-intro">以前在一個很重視環境的村子，大家常一起維護環境。有一天我看到一位阿桑在除草，用的是除草劑。</div>
+            <div class="qline" onclick="this.classList.toggle('open')"><span class="qline-hint">點我</span><span class="qline-text">「我沒力氣割草啊，只能用這個。」</span></div>
+            <div class="qline" onclick="this.classList.toggle('open')"><span class="qline-hint">點我</span><span class="qline-text">「不是故意的啦，只是想讓環境乾淨一點。」</span></div>
+            <div class="qline" onclick="this.classList.toggle('open')"><span class="qline-hint">點我</span><span class="qline-text">「不要跟別人說喔。」</span></div>
+            <div class="talk-think" onclick="this.classList.toggle('open')">
+              <div class="qline-hint">我那時候想什麼？（點我）</div>
+              <div class="think-body">「竟然在解釋欸。」<br/>很多人都知道除草劑不好，<em>為什麼還是要用？</em></div>
             </div>
           </div>
         </div>
@@ -1168,155 +1385,26 @@
         </div>
       </section>
 
-      <!-- ==================== S03: WEEDS 4 BIGGER POLAROIDS ==================== -->
+      <!-- ==================== N07: DESIGN FLOW ==================== -->
       <section class="slide">
-        <div class="slide-top reveal d1">
-          <h2 class="slide-h2">雜草新視角：先別急著拔！</h2>
-        </div>
-
+        <div class="slide-top reveal d1"><h2 class="slide-h2">靠設計，少用甚至不用農藥</h2></div>
         <div class="slide-body">
-          <div class="grid-4 reveal d2">
-            <div class="polaroid">
-              <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F4F0E8;">
-                <img src="img/p3_cover.jpg" alt="保護土壤" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              </div>
-              <div>
-                <div class="pol-cap">1. 保護土壤</div>
-                <div class="pol-sub">擋烈日豪雨、保護表土</div>
-              </div>
-            </div>
 
-            <div class="polaroid">
-              <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p3_biodiversity.jpg" alt="提供生物多樣性" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              </div>
-              <div>
-                <div class="pol-cap">2. 提供生物多樣性</div>
-                <div class="pol-sub">昆蟲與天敵的食物和家</div>
-              </div>
-            </div>
-
-            <div class="polaroid">
-              <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p3_chop.jpg" alt="自然養分來源" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              </div>
-              <div>
-                <div class="pol-cap">3. 免費養分來源</div>
-                <div class="pol-sub">砍下的草跟爛掉的根都是養分</div>
-              </div>
-            </div>
-
-            <div class="polaroid">
-              <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p3_edible.jpg" alt="野菜也是食物來源" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              </div>
-              <div>
-                <div class="pol-cap">4. 野菜與飼料</div>
-                <div class="pol-sub">可吃、泡茶、餵雞鴨</div>
-              </div>
-            </div>
+          <div class="flow reveal d2">
+            <div class="step"><i>1</i><b>觀察</b><span>誰在長、誰在吃<br/>從哪裡來</span></div>
+            <div class="step"><i>2</i><b>分區</b><span>哪裡要顧<br/>哪裡放手</span></div>
+            <div class="step"><i>3</i><b>找關係</b><span>需要什麼<br/>產出什麼</span></div>
+            <div class="step"><i>4</i><b>配置</b><span>先預防<br/>最後才處理</span></div>
+            <div class="step"><i>5</i><b>回頭看</b><span>能容忍多少<br/>哪裡要改</span></div>
           </div>
-          <div class="s3-more reveal d3">……還有很多很多好處！</div>
-        </div>
-      </section>
-
-      <!-- ==================== S04: INTERACTIVE ZONES ==================== -->
-      <section class="slide">
-        <div class="slide-top reveal d1">
-          <h2 class="slide-h2">依分區決定管理強度</h2>
-        </div>
-
-        <div class="slide-body">
-          <div class="zone-layout reveal d2">
-            <div class="zone-svg-wrap">
-              <svg width="660" height="660" viewBox="0 0 690 690">
-                <circle class="zone-ring" id="zr5" cx="345" cy="345" r="325" fill="#1F352C" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(5)"/>
-                <circle class="zone-ring" id="zr4" cx="345" cy="345" r="262" fill="#2A4A3B" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(4)"/>
-                <circle class="zone-ring" id="zr3" cx="345" cy="345" r="199" fill="#3B624E" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(3)"/>
-                <circle class="zone-ring" id="zr2" cx="345" cy="345" r="136" fill="#8C5327" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(2)"/>
-                <circle class="zone-ring" id="zr1" cx="345" cy="345" r="76"  fill="#B45309" stroke="#FFFFFF" stroke-width="5" onclick="selectZone(1)"/>
-
-                <text x="345" y="355" text-anchor="middle" fill="#FFF" font-size="28" font-weight="900" pointer-events="none">第 1 區</text>
-                <text x="345" y="242" text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 2 區</text>
-                <text x="345" y="179" text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 3 區</text>
-                <text x="345" y="116" text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 4 區</text>
-                <text x="345" y="56"  text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 5 區</text>
-              </svg>
-            </div>
-
-            <div class="zone-info-card">
-              <div class="kraft-tape"></div>
-              <div class="zone-btns">
-                <button class="z-btn active" id="zb1" onclick="selectZone(1)">第 1 區</button>
-                <button class="z-btn" id="zb2" onclick="selectZone(2)">第 2 區</button>
-                <button class="z-btn" id="zb3" onclick="selectZone(3)">第 3 區</button>
-                <button class="z-btn" id="zb4" onclick="selectZone(4)">第 4 區</button>
-                <button class="z-btn" id="zb5" onclick="selectZone(5)">第 5 區</button>
-              </div>
-              <div class="zone-split">
-                <div>
-                  <div id="zoneTitle" style="font-size: 44px; font-weight: 900; color: var(--c-warm); margin-bottom: 20px; line-height: 1.2;">第 1 區｜門口菜床</div>
-                  <p id="zoneDesc" style="font-size: 31px; font-weight: 700; line-height: 1.55; color: var(--ink);">
-                    每天走動，適合精細管理：厚覆蓋壓草、徒手抓蟲、混植香草。
-                  </p>
-                </div>
-                <div class="diagram-box" id="zoneDiagram"></div>
-              </div>
-              <div>
-                <div style="display:flex; justify-content:space-between; font-size:26px; font-weight:900; color:var(--ink-sub);">
-                  <span>管理強度</span>
-                  <span id="zonePct" style="color: var(--c-warm);">高（85%）</span>
-                </div>
-                <div class="zone-meter-track">
-                  <div class="zone-meter-fill" id="zoneFill" style="width: 85%;"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== S05: ECOLOGICAL TOLERANCE ==================== -->
-      <section class="slide">
-        <div class="slide-top reveal d1">
-          <h2 class="slide-h2">建立「生態容忍度」</h2>
-        </div>
-
-        <div class="slide-body">
-          <div class="s5-layout">
-            <div class="reveal d2">
-              <div class="big-quote">
-                零蟲害，<br/>代表<span>生態失衡</span>。
-              </div>
-              <ul class="s5-points">
-                <li>• 沒有害蟲，<strong>天敵就會餓死或離開</strong></li>
-                <li>• 葉片被咬幾口仍健壯，就是正常共存</li>
-                <li>• <strong>留一點給自然吃</strong>，系統才更穩定</li>
-              </ul>
-            </div>
-
-            <div class="polaroid reveal d3">
-              <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p5_tolerance.jpg" alt="共存的證據" style="width:100%; height:100%; object-fit:cover; transform:scale(1.04); display:block;" />
-              </div>
-              <div>
-                <div class="pol-cap">共存的證據</div>
-                <div class="pol-sub">被咬幾個洞，新芽依然強壯</div>
-              </div>
-            </div>
-          </div>
+          <div class="bridge reveal d3">設計要回答阿桑的問題：<em>沒力氣的人，也做得到嗎？</em></div>
         </div>
       </section>
 
       <!-- ==================== S06: VISUAL COMPARISON (NO TABLE) ==================== -->
       <section class="slide">
         <div class="slide-top reveal d1">
-          <h2 class="slide-h2">一般農學 vs. 樸門整合管理</h2>
+          <h2 class="slide-h2">先換個問法</h2>
         </div>
 
         <div class="slide-body">
@@ -1410,209 +1498,216 @@
         </div>
       </section>
 
-      <!-- ==================== S07: PYRAMID OVERVIEW (3 STRATEGY RULES) ==================== -->
+      <!-- ==================== N08: OBSERVE ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">步驟 1｜觀察：它們從哪裡來？</h2></div>
+        <div class="slide-body">
+
+          <div class="quad reveal d2">
+            <div class="point-card"><h3>🌬️ 草籽</h3><p>風、水流、鞋底、外來的土和堆肥，從哪一側帶進來？</p></div>
+            <div class="point-card"><h3>🐛 害蟲</h3><p>隔壁田、路燈、積水處，哪一邊先出現？什麼季節？</p></div>
+            <div class="point-card"><h3>🐦 天敵</h3><p>鳥、蜂、青蛙住在哪？有沒有路可以走進菜園？</p></div>
+            <div class="point-card"><h3>🧭 畫成扇區</h3><p>把上面三件事標在基地圖上：要<em>擋住</em>、<em>引進</em>還是<em>轉向</em>？</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== S04: INTERACTIVE ZONES ==================== -->
       <section class="slide">
         <div class="slide-top reveal d1">
-          <h2 class="slide-h2">整合管理四層金字塔（總覽）</h2>
+          <h2 class="slide-h2">步驟 2｜分區：決定管理強度</h2>
         </div>
 
         <div class="slide-body">
-          <div class="pyr-layout reveal d2">
-            <div class="pyr-stack">
-              <div class="pyr-tier pyr-t4" style="cursor:default;">
-                <span class="pyr-num">第 4 層・最後手段</span>
-                <span class="pyr-name">天然資材</span>
-              </div>
-              <div class="pyr-tier pyr-t3" style="cursor:default;">
-                <span class="pyr-num">第 3 層・溫和阻隔</span>
-                <span class="pyr-name">物理與機械防治</span>
-              </div>
-              <div class="pyr-tier pyr-t2" style="cursor:default;">
-                <span class="pyr-num">第 2 層・生態保全</span>
-                <span class="pyr-name">生物防治與天敵棲地</span>
-              </div>
-              <div class="pyr-tier pyr-t1" style="cursor:default; border-color: var(--gold);">
-                <span class="pyr-num">第 1 層・最底層地基</span>
-                <span class="pyr-name">設計與生態預防</span>
-              </div>
+          <div class="zone-layout reveal d2">
+            <div class="zone-svg-wrap">
+              <svg width="660" height="660" viewBox="0 0 690 690">
+                <circle class="zone-ring" id="zr5" cx="345" cy="345" r="325" fill="#1F352C" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(5)"/>
+                <circle class="zone-ring" id="zr4" cx="345" cy="345" r="262" fill="#2A4A3B" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(4)"/>
+                <circle class="zone-ring" id="zr3" cx="345" cy="345" r="199" fill="#3B624E" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(3)"/>
+                <circle class="zone-ring" id="zr2" cx="345" cy="345" r="136" fill="#8C5327" stroke="#F0C46B" stroke-width="2.5" onclick="selectZone(2)"/>
+                <circle class="zone-ring" id="zr1" cx="345" cy="345" r="76"  fill="#B45309" stroke="#FFFFFF" stroke-width="5" onclick="selectZone(1)"/>
+
+                <text x="345" y="355" text-anchor="middle" fill="#FFF" font-size="28" font-weight="900" pointer-events="none">第 1 區</text>
+                <text x="345" y="242" text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 2 區</text>
+                <text x="345" y="179" text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 3 區</text>
+                <text x="345" y="116" text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 4 區</text>
+                <text x="345" y="56"  text-anchor="middle" fill="#FFF" font-size="26" font-weight="900" pointer-events="none">第 5 區</text>
+              </svg>
             </div>
 
-            <div class="pyr-detail-box">
+            <div class="zone-info-card">
               <div class="kraft-tape"></div>
-              <div class="pyr-ov-head">金字塔 3 大使用心法</div>
-              <ol class="pyr-rules">
-                <li>
-                  <span class="pyr-r-num">1</span>
-                  <div>
-                    <div class="pyr-r-title">由下往上檢查</div>
-                    <div class="pyr-r-desc">遇到蟲或草，先看土與設計，別急著問「要噴什麼」</div>
-                  </div>
-                </li>
-                <li>
-                  <span class="pyr-r-num">2</span>
-                  <div>
-                    <div class="pyr-r-title">越底層越省力</div>
-                    <div class="pyr-r-desc">八成問題靠第 1～2 層就能自然預防、長期穩定</div>
-                  </div>
-                </li>
-                <li>
-                  <span class="pyr-r-num">3</span>
-                  <div>
-                    <div class="pyr-r-title">用了上層，回頭修下層</div>
-                    <div class="pyr-r-desc">不得已用資材後，要反問系統設計少了什麼連結</div>
-                  </div>
-                </li>
-              </ol>
-              <div class="pyr-ov-foot">⬆️ 接著一層一層看基地裡怎麼做！</div>
+              <div class="zone-btns">
+                <button class="z-btn active" id="zb1" onclick="selectZone(1)">第 1 區</button>
+                <button class="z-btn" id="zb2" onclick="selectZone(2)">第 2 區</button>
+                <button class="z-btn" id="zb3" onclick="selectZone(3)">第 3 區</button>
+                <button class="z-btn" id="zb4" onclick="selectZone(4)">第 4 區</button>
+                <button class="z-btn" id="zb5" onclick="selectZone(5)">第 5 區</button>
+              </div>
+              <div class="zone-split">
+                <div>
+                  <div id="zoneTitle" style="font-size: 44px; font-weight: 900; color: var(--c-warm); margin-bottom: 20px; line-height: 1.2;">第 1 區｜門口菜床</div>
+                  <p id="zoneDesc" style="font-size: 31px; font-weight: 700; line-height: 1.55; color: var(--ink);">
+                    每天走動，適合精細管理：厚覆蓋壓草、徒手抓蟲、混植香草。
+                  </p>
+                </div>
+                <div class="diagram-box" id="zoneDiagram"></div>
+              </div>
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:26px; font-weight:900; color:var(--ink-sub);">
+                  <span>管理強度</span>
+                  <span id="zonePct" style="color: var(--c-warm);">高（85%）</span>
+                </div>
+                <div class="zone-meter-track">
+                  <div class="zone-meter-fill" id="zoneFill" style="width: 85%;"></div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== S08: LAYER 1 ==================== -->
+      <!-- ==================== N09: ELEMENT ANALYSIS ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">步驟 3｜找關係：元素分析</h2></div>
+        <div class="slide-body">
+
+          <div class="trio reveal d2">
+            <div class="elem" onclick="this.classList.toggle('open')"><h3>🐛 紋白蝶幼蟲</h3><div class="elem-q">需要什麼？產出什麼？（點我）</div><dl><dt>需要</dt><dd>十字花科，一大片最好找</dd><dt>產出</dt><dd>蟲糞、變成授粉的蝴蝶、也是鳥和蜂的食物</dd></dl></div>
+            <div class="elem" onclick="this.classList.toggle('open')"><h3>🐝 寄生蜂</h3><div class="elem-q">需要什麼？產出什麼？（點我）</div><dl><dt>需要</dt><dd>成蟲吃花蜜、要有寄主毛蟲、不能被噴到</dd><dt>產出</dt><dd>幫忙壓住毛蟲數量</dd></dl></div>
+            <div class="elem" onclick="this.classList.toggle('open')"><h3>🌿 雜草</h3><div class="elem-q">需要什麼？產出什麼？（點我）</div><dl><dt>需要</dt><dd>陽光、裸露的土、空位</dd><dt>產出</dt><dd>下一頁看四種</dd></dl></div>
+          </div>
+          <div class="bridge reveal d3">把一個元素的<em>產出</em>，接到另一個的<em>需求</em></div>
+        </div>
+      </section>
+
+      <!-- ==================== S03: WEEDS 4 BIGGER POLAROIDS ==================== -->
       <section class="slide">
         <div class="slide-top reveal d1">
-          <h2 class="slide-h2">第 1 層：設計與生態預防</h2>
+          <h2 class="slide-h2">雜草的產出：先別急著拔！</h2>
         </div>
 
         <div class="slide-body">
-          <div class="layer-layout">
-            <div class="point-grid reveal d2">
-              <div class="point-card">
-                <h3>① 養活土</h3>
-                <p>植株本身強壯，害蟲自然挑弱的吃</p>
+          <div class="grid-4 reveal d2">
+            <div class="polaroid">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: #F4F0E8;">
+                <img src="img/p3_cover.jpg" alt="保護土壤" style="width:100%; height:100%; object-fit:cover; display:block;" />
               </div>
-              <div class="point-card">
-                <h3>② 多樣性混植</h3>
-                <p>打亂害蟲找食物的視覺與嗅覺雷達</p>
-              </div>
-              <div class="point-card">
-                <h3>③ 忌避植物</h3>
-                <p>萬壽菊、香茅、蔥蒜用氣味干擾害蟲</p>
-              </div>
-              <div class="point-card">
-                <h3>④ 厚覆蓋壓草</h3>
-                <p>乾草落葉擋光壓草、幫土壤保濕降溫</p>
+              <div>
+                <div class="pol-cap">1. 保護土壤</div>
+                <div class="pol-sub">擋烈日豪雨、保護表土</div>
               </div>
             </div>
 
-            <div class="polaroid reveal d3">
+            <div class="polaroid">
               <div class="kraft-tape"></div>
               <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p8_prevent.jpg" alt="把防線做在種之前" style="width:100%; height:100%; object-fit:cover; display:block;" />
+                <img src="img/p3_biodiversity.jpg" alt="提供生物多樣性" style="width:100%; height:100%; object-fit:cover; display:block;" />
               </div>
-              <div class="pol-cap">把防線做在種之前</div>
+              <div>
+                <div class="pol-cap">2. 提供生物多樣性</div>
+                <div class="pol-sub">昆蟲與天敵的食物和家</div>
+              </div>
             </div>
+
+            <div class="polaroid">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: #F6F4EC;">
+                <img src="img/p3_chop.jpg" alt="自然養分來源" style="width:100%; height:100%; object-fit:cover; display:block;" />
+              </div>
+              <div>
+                <div class="pol-cap">3. 免費養分來源</div>
+                <div class="pol-sub">砍下的草跟爛掉的根都是養分</div>
+              </div>
+            </div>
+
+            <div class="polaroid">
+              <div class="kraft-tape"></div>
+              <div class="photo-slot" style="background: #F6F4EC;">
+                <img src="img/p3_edible.jpg" alt="野菜也是食物來源" style="width:100%; height:100%; object-fit:cover; display:block;" />
+              </div>
+              <div>
+                <div class="pol-cap">4. 野菜與飼料</div>
+                <div class="pol-sub">可吃、泡茶、餵雞鴨</div>
+              </div>
+            </div>
+          </div>
+          <div class="s3-more reveal d3">……還有很多很多好處！</div>
+        </div>
+      </section>
+
+      <!-- ==================== N10: LAYOUT A ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">步驟 4｜配置：先讓問題不發生</h2></div>
+        <div class="slide-body">
+
+          <div class="halves reveal d2">
+            <div class="half"><div class="half-img"><img src="img/p8_prevent.jpg" alt="把防線做在種之前"/></div><h3>第 1 層：設計與生態預防</h3><ul><li><b>養活土</b><span>植株強壯，比較耐蟲</span></li><li><b>多樣混植</b><span>打亂害蟲找食物</span></li><li><b>忌避植物</b><span>萬壽菊、香茅、蔥蒜</span></li><li><b>先佔位</b><span>雜草愛填空位：厚覆蓋、密植、少翻土</span></li></ul></div>
+            <div class="half"><div class="half-img"><img src="img/p9_predator.jpg" alt="免費的生態保全"/></div><h3>第 2 層：天敵棲地</h3><ul><li><b>開花野草帶</b><span>寄生蜂、食蚜蠅、瓢蟲</span></li><li><b>小水窪</b><span>青蛙、蜻蜓、鳥</span></li><li><b>枯木石堆</b><span>蜥蜴、蜘蛛</span></li><li><b>雞鴨鵝巡田</b><span>吃福壽螺、蝸牛、蟲卵</span></li></ul></div>
+          </div>
+          <div class="bridge slim reveal d3">越底層越省力：遇到蟲或草，先看土和設計，<em>別急著問要噴什麼</em></div>
+        </div>
+      </section>
+
+      <!-- ==================== N11: LAYOUT B ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">步驟 4｜配置：真的爆發了再處理</h2></div>
+        <div class="slide-body">
+
+          <div class="halves reveal d2">
+            <div class="half"><div class="half-img"><img src="img/p10_physical.jpg" alt="物理阻隔"/></div><h3>第 3 層：物理與機械</h3><ul><li><b>防蟲網</b><span>幼苗期擋紋白蝶產卵</span></li><li><b>果實套袋</b><span>擋果實蠅</span></li><li><b>徒手抓蟲修剪</b><span>清晨巡田</span></li><li><b>陷阱</b><span>啤酒蝸牛陷阱、黏板</span></li></ul></div>
+            <div class="half"><div class="half-img"><img src="img/pyr4.jpg" alt="保護益蟲與授粉者"/></div><h3>第 4 層：天然資材（最後）</h3><ul><li><b>苦楝油／窄域油</b><span>蚜蟲、粉蝨、紅蜘蛛</span></li><li><b>蘇力菌</b><span>針對菜蟲幼蟲</span></li><li><b>只點噴</b><span>局部爆發才用</span></li><li><b>事後檢討</b><span>回去看設計少了什麼</span></li></ul></div>
+          </div>
+          <div class="bridge slim warn reveal d3">⚠️ 天然不等於無害，過量一樣會誤殺瓢蟲、蜜蜂</div>
+        </div>
+      </section>
+
+      <!-- ==================== N12: WORKED EXAMPLE ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">示範：高麗菜遇到紋白蝶</h2></div>
+        <div class="slide-body">
+
+          <div class="talk demo reveal d2" id="demo">
+            <div class="qline" onclick="this.classList.toggle('open')"><span class="qline-hint">① 觀察（點我）</span><span class="qline-text">整片單一高麗菜，蝶從開闊的那一側飛進來</span></div>
+            <div class="qline" onclick="this.classList.toggle('open')"><span class="qline-hint">② 分區（點我）</span><span class="qline-text">門口第 1 區：每天經過，順手抓得到</span></div>
+            <div class="qline" onclick="this.classList.toggle('open')"><span class="qline-hint">③ 找關係（點我）</span><span class="qline-text">寄生蜂缺花蜜，旁邊沒地方住</span></div>
+            <div class="qline" onclick="this.classList.toggle('open')"><span class="qline-hint">④ 配置（點我）</span><span class="qline-text">分散混植、留香菜開花、幼苗架防蟲網，爆發才用蘇力菌</span></div>
+            <div class="qline" onclick="this.classList.toggle('open')"><span class="qline-hint">⑤ 回頭看（點我）</span><span class="qline-text">外葉咬幾口沒關係；整株被啃光，就回去改配置</span></div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== S09: LAYER 2 ==================== -->
+      <!-- ==================== S05: ECOLOGICAL TOLERANCE ==================== -->
       <section class="slide">
         <div class="slide-top reveal d1">
-          <h2 class="slide-h2">第 2 層：生物防治與天敵棲地</h2>
+          <h2 class="slide-h2">步驟 5｜回頭看：生態容忍度</h2>
         </div>
 
         <div class="slide-body">
-          <div class="layer-layout">
-            <div class="point-grid reveal d2">
-              <div class="point-card">
-                <h3>🌸 開花野草帶</h3>
-                <p>吸引寄生蜂、食蚜蠅、瓢蟲進駐</p>
+          <div class="s5-layout">
+            <div class="reveal d2">
+              <div class="big-quote">
+                零蟲害，<br/>代表<span>生態失衡</span>。
               </div>
-              <div class="point-card">
-                <h3>💧 小水窪與水池</h3>
-                <p>留住青蛙、蜻蜓、鳥類夜間巡田</p>
-              </div>
-              <div class="point-card">
-                <h3>🪵 枯木與石堆</h3>
-                <p>替蜥蜴、蜘蛛蓋免費的保全宿舍</p>
-              </div>
-              <div class="point-card">
-                <h3>🦆 雞鴨鵝巡田</h3>
-                <p>吃福壽螺、蝸牛、蟲卵兼除草</p>
-              </div>
+              <ul class="s5-points">
+                <li>• 沒有害蟲，<strong>天敵就會餓死或離開</strong></li>
+                <li>• 葉片被咬幾口仍健壯，就是正常共存</li>
+                <li>• <strong>留一點給自然吃</strong>，系統才更穩定</li>
+                <li>• 用到資材了？<strong>回去改設計</strong></li>
+              </ul>
             </div>
 
             <div class="polaroid reveal d3">
               <div class="kraft-tape"></div>
               <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p9_predator.jpg" alt="免費的 24 小時生態保全" style="width:100%; height:100%; object-fit:cover; display:block;" />
+                <img src="img/p5_tolerance.jpg" alt="共存的證據" style="width:100%; height:100%; object-fit:cover; transform:scale(1.04); display:block;" />
               </div>
-              <div class="pol-cap">免費的 24 小時生態保全</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== S10: LAYER 3 ==================== -->
-      <section class="slide">
-        <div class="slide-top reveal d1">
-          <h2 class="slide-h2">第 3 層：物理與機械防治</h2>
-        </div>
-
-        <div class="slide-body">
-          <div class="layer-layout">
-            <div class="point-grid reveal d2">
-              <div class="point-card">
-                <h3>🕸️ 細目防蟲網</h3>
-                <p>幼苗期直接隔絕紋白蝶產卵</p>
+              <div>
+                <div class="pol-cap">共存的證據</div>
+                <div class="pol-sub">被咬幾個洞，新芽依然強壯</div>
               </div>
-              <div class="point-card">
-                <h3>🛍️ 果實套袋</h3>
-                <p>防止果實蠅叮咬，完全免用藥</p>
-              </div>
-              <div class="point-card">
-                <h3>✋ 徒手抓蟲修剪</h3>
-                <p>清晨巡田抓蟲、直接剪除病葉</p>
-              </div>
-              <div class="point-card">
-                <h3>🪤 物理陷阱</h3>
-                <p>啤酒蝸牛陷阱、黏板降低蟲口</p>
-              </div>
-            </div>
-
-            <div class="polaroid reveal d3">
-              <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p10_physical.jpg" alt="物理阻隔・溫和介入" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              </div>
-              <div class="pol-cap">物理阻隔・溫和介入</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== S11: LAYER 4 ==================== -->
-      <section class="slide">
-        <div class="slide-top reveal d1">
-          <h2 class="slide-h2">第 4 層：天然資材（最後手段）</h2>
-        </div>
-
-        <div class="slide-body">
-          <div class="layer-layout">
-            <div class="point-grid l4 reveal d2">
-              <div class="point-card">
-                <h3>🌿 苦楝油／窄域油</h3>
-                <p>針對蚜蟲、粉蝨、紅蜘蛛</p>
-              </div>
-              <div class="point-card">
-                <h3>🦠 蘇力菌</h3>
-                <p>專一性針對菜蟲幼蟲</p>
-              </div>
-              <div class="warn-box">
-                ⚠️ 天然不等於無害！<br/>
-                過量一樣會誤殺瓢蟲、蜜蜂等益蟲。<br/>
-                只在局部爆發時精準點噴，事後回頭檢討設計。
-              </div>
-            </div>
-
-            <div class="polaroid reveal d3">
-              <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/pyr4.jpg" alt="保護益蟲與授粉者" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              </div>
-              <div class="pol-cap">保護益蟲與授粉者</div>
             </div>
           </div>
         </div>
@@ -1663,13 +1758,50 @@
         </div>
       </section>
 
+      <!-- ==================== N13: CLOSING ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">回到那位阿桑</h2></div>
+        <div class="slide-body">
+
+          <div class="end reveal d2">
+            <div class="end-q">如果是你，<br/>會怎麼幫阿桑<em>設計</em>？</div>
+            <ul>
+              <li>沒力氣割草，也要做得到</li>
+              <li>環境看起來還是要整齊</li>
+              <li>挑一招，放進今晚的<em>食物森林群落設計</em></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== N14: REFERENCES ==================== -->
+      <section class="slide">
+        <div class="slide-top reveal d1"><h2 class="slide-h2">參考資料</h2></div>
+        <div class="slide-body">
+
+          <ol class="refs reveal d2">
+            <li><b>全球用量</b><a href="https://www.fao.org/statistics/highlights-archive/highlights-detail/pesticides-use-and-trade-1990-2023/en" target="_blank" rel="noopener">FAO, Pesticides use and trade 1990–2023</a></li>
+            <li><b>各洲與各國每公頃用量</b><a href="https://ourworldindata.org/grapher/pesticide-use-per-hectare-of-cropland" target="_blank" rel="noopener">Our World in Data（FAO 資料）</a></li>
+            <li><b>台灣每公頃用量</b><a href="https://news.tvbs.com.tw/life/2717836" target="_blank" rel="noopener">TVBS 新聞引農業部統計，2024/12/13</a></li>
+            <li><b>台灣減藥目標</b><a href="https://www.cna.com.tw/news/ahel/202604270187.aspx" target="_blank" rel="noopener">中央社，2026/4/27</a></li>
+            <li><b>污染風險</b><a href="https://www.nature.com/articles/s41561-021-00712-5.pdf" target="_blank" rel="noopener">Tang et al., Nature Geoscience 14, 2021</a></li>
+            <li><b>蜜蜂</b><a href="https://www.efsa.europa.eu/en/press/news/180228" target="_blank" rel="noopener">EFSA, Neonicotinoids: risks to bees confirmed, 2018</a></li>
+            <li><b>天敵與飛蝨</b><a href="https://ricetoday.irri.org/letting-nature-manage-its-battles/" target="_blank" rel="noopener">IRRI Rice Today</a></li>
+            <li><b>抗藥性雜草</b><a href="https://www.weedscience.org/" target="_blank" rel="noopener">International Herbicide-Resistant Weed Database, 2026/12/31</a></li>
+            <li><b>潛在損失</b><a href="https://agris.fao.org/search/en/records/65de79ecb766d82b18fd956e" target="_blank" rel="noopener">Oerke, Crop losses to pests, 2006</a></li>
+            <li><b>有機產量差距</b><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047" target="_blank" rel="noopener">Ponisio et al., Proc. R. Soc. B, 2015</a></li>
+            <li><b>減藥與收益</b><a href="https://www.nature.com/articles/nplants20178" target="_blank" rel="noopener">Lechenet et al., Nature Plants, 2017</a></li>
+          </ol>
+        </div>
+      </section>
+
     </main>
   </div>
 
   <!-- Minimalist Floating Controls -->
   <div class="deck-controls">
     <button class="ctrl-btn" onclick="deck.prev()" title="上一頁 (←)">←</button>
-    <span class="slide-counter" id="slideCounter">01 / 12</span>
+    <span class="slide-counter" id="slideCounter">01 / 21</span>
     <button class="ctrl-btn" onclick="deck.next()" title="下一頁 (→ / Space)">→</button>
     <button class="ctrl-btn" onclick="toggleFullscreen()" title="快捷鍵 F 全螢幕">⛶</button>
   </div>
@@ -1726,6 +1858,10 @@
     }
 
     const deck = new SlidePresentation();
+
+    function openAll(id) {
+      document.querySelectorAll('#' + id + ' .gbar').forEach(el => el.classList.add('open'));
+    }
 
     function toggleStoryRow(el) {
       el.classList.toggle('opened');
