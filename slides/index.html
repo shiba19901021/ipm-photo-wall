@@ -1196,6 +1196,30 @@
     @media print { .world path { fill: var(--c) !important; } .cont .clabel .q { display: none; } .cont .clabel .n { display: block; } }
     .refs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; font-size: 23px; }
     .refs b { min-width: 240px; }
+    .spec { margin-top: 30px; background: var(--coffee-card); border: 2px solid var(--line); border-radius: 14px; padding: 22px 36px; }
+    .spec-ends { display: flex; justify-content: space-between; font-size: 30px; font-weight: 900; margin-bottom: 14px; }
+    .spec-bar { position: relative; height: 30px; border-radius: 999px; cursor: crosshair;
+                background: linear-gradient(90deg, #6E91A1, #C9B26A 50%, #3D8B62); }
+    .spec-bar.big { height: 54px; }
+    .spec-dot { position: absolute; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
+                background: #fff; border: 7px solid #B45309; box-shadow: 0 4px 10px rgba(0,0,0,0.5); pointer-events: none; }
+    .spec-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; font-size: 28px; color: var(--light-sub); }
+    .spec-clear { font-family: inherit; font-size: 24px; font-weight: 900; padding: 6px 28px; border-radius: 999px;
+                  border: 2px solid var(--line); background: transparent; color: var(--light-ink); cursor: pointer; }
+    #spec1 { margin-top: 24px; }
+    #spec1 .spec-foot { justify-content: flex-start; gap: 16px; font-size: 26px; margin-top: 12px; }
+    #spec1 { padding: 16px 36px; margin-top: 20px; }
+    .s2-wrap .story-col { padding: 24px 38px; }
+    .s2-wrap .story-col-sub { margin-bottom: 16px; padding-bottom: 10px; }
+    .s2-wrap .reveal-row { padding: 14px 24px; margin-bottom: 12px; }
+    .s2-wrap .reveal-row:last-child { margin-bottom: 0; }
+    .spec.axes { margin-top: 0; padding: 18px 32px; }
+    .axis { display: grid; grid-template-columns: 240px 330px 1fr 330px; gap: 24px; align-items: center; padding: 19px 0; }
+    .axis-head { padding: 0 0 4px; font-size: 26px; color: var(--gold); font-weight: 900; }
+    .axis-name { font-size: 34px; font-weight: 900; }
+    .axis-l, .axis-r { font-size: 30px; font-weight: 900; }
+    .axis-l { text-align: right; }
+    .axis-head .axis-l, .axis-head .axis-r { font-size: 26px; }
     @media print { .tw-a, .flip-a, .think-body, .elem dl { display: block !important; }
       .flip-q, .tw-q, .elem-q, .qline-hint { display: none !important; }
       .qline-text, .gbar-val { opacity: 1 !important; } .gbar-fill { width: var(--w) !important; } }
@@ -1342,74 +1366,19 @@
         </div>
       </section>
 
-      <!-- ==================== S02: STORY INTERACTIVE ==================== -->
+      <!-- ==================== S02: STORY SPECTRUM ==================== -->
       <section class="slide">
-        <div class="slide-top reveal d1">
-          <h2 class="slide-h2">真實實驗：園藝博士生 vs. 阿柴</h2>
-        </div>
-
+        <div class="slide-top reveal d1"><h2 class="slide-h2">真實實驗：兩端之間，你站哪裡？</h2></div>
         <div class="slide-body">
+
           <div class="s2-wrap reveal d2">
-            <div class="story-col">
-              <div class="kraft-tape"></div>
-              <div class="story-col-title" style="color: var(--c-mist);">園藝系博士生</div>
-              <div class="story-col-sub">同一塊地・雜草除光光</div>
-
-              <div class="reveal-row" onclick="toggleStoryRow(this)">
-                <span class="reveal-label">照顧工時</span>
-                <div class="reveal-right">
-                  <span class="reveal-hint">點擊揭曉 →</span>
-                  <span class="reveal-val">花很多時間顧</span>
-                </div>
-              </div>
-              <div class="reveal-row" onclick="toggleStoryRow(this)">
-                <span class="reveal-label">作物大小</span>
-                <div class="reveal-right">
-                  <span class="reveal-hint">點擊揭曉 →</span>
-                  <span class="reveal-val">長得比較大顆</span>
-                </div>
-              </div>
-              <div class="reveal-row" onclick="toggleStoryRow(this)">
-                <span class="reveal-label">吃起來味道</span>
-                <div class="reveal-right">
-                  <span class="reveal-hint">點擊揭曉 →</span>
-                  <span class="reveal-val">清甜、軟嫩</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="story-col">
-              <div class="kraft-tape"></div>
-              <div class="story-col-title" style="color: var(--c-green);">阿柴（樸門野放）</div>
-              <div class="story-col-sub">同一塊地・留草＋覆蓋物</div>
-
-              <div class="reveal-row" onclick="toggleStoryRow(this)">
-                <span class="reveal-label">照顧工時</span>
-                <div class="reveal-right">
-                  <span class="reveal-hint">點擊揭曉 →</span>
-                  <span class="reveal-val" style="color: var(--c-green);">幾乎零照顧</span>
-                </div>
-              </div>
-              <div class="reveal-row" onclick="toggleStoryRow(this)">
-                <span class="reveal-label">作物大小</span>
-                <div class="reveal-right">
-                  <span class="reveal-hint">點擊揭曉 →</span>
-                  <span class="reveal-val">稍微小一點</span>
-                </div>
-              </div>
-              <div class="reveal-row" onclick="toggleStoryRow(this)">
-                <span class="reveal-label">吃起來味道</span>
-                <div class="reveal-right">
-                  <span class="reveal-hint">點擊揭曉 →</span>
-                  <span class="reveal-val">菜味濃、纖維足</span>
-                </div>
-              </div>
-            </div>
+            <div class="story-col"><div class="kraft-tape"></div><div class="story-col-title" style="color: var(--c-mist);">園藝系博士生</div><div class="story-col-sub">同一塊地・雜草除光光</div><div class="reveal-row" onclick="toggleStoryRow(this)"><span class="reveal-label">照顧工時</span><div class="reveal-right"><span class="reveal-hint">點擊揭曉 →</span><span class="reveal-val">花很多時間顧</span></div></div><div class="reveal-row" onclick="toggleStoryRow(this)"><span class="reveal-label">作物大小</span><div class="reveal-right"><span class="reveal-hint">點擊揭曉 →</span><span class="reveal-val">長得比較大顆</span></div></div><div class="reveal-row" onclick="toggleStoryRow(this)"><span class="reveal-label">吃起來味道</span><div class="reveal-right"><span class="reveal-hint">點擊揭曉 →</span><span class="reveal-val">清甜、軟嫩</span></div></div></div>
+            <div class="story-col"><div class="kraft-tape"></div><div class="story-col-title" style="color: var(--c-green);">阿柴（樸門野放）</div><div class="story-col-sub">同一塊地・留草＋覆蓋物</div><div class="reveal-row" onclick="toggleStoryRow(this)"><span class="reveal-label">照顧工時</span><div class="reveal-right"><span class="reveal-hint">點擊揭曉 →</span><span class="reveal-val">幾乎零照顧</span></div></div><div class="reveal-row" onclick="toggleStoryRow(this)"><span class="reveal-label">作物大小</span><div class="reveal-right"><span class="reveal-hint">點擊揭曉 →</span><span class="reveal-val">稍微小一點</span></div></div><div class="reveal-row" onclick="toggleStoryRow(this)"><span class="reveal-label">吃起來味道</span><div class="reveal-right"><span class="reveal-hint">點擊揭曉 →</span><span class="reveal-val">菜味濃、纖維足</span></div></div></div>
           </div>
-
-          <div class="s2-bottom reveal d3">
-            <div class="s2-q">這兩種菜，你比較想要哪一種？</div>
-            <button class="btn-reveal-all" onclick="revealAllStory()">全部揭曉</button>
+          <div class="spec reveal d3" id="spec1">
+            <div class="spec-ends"><span>除光光、細心顧</span><span>留草覆蓋、幾乎不管</span></div>
+            <div class="spec-bar big" onclick="placeDot(event, this)"></div>
+            <div class="spec-foot"><button class="spec-clear" onclick="revealAllStory()">全部揭曉</button><button class="spec-clear" onclick="clearDots('spec1')">清除</button><span>點色條放上你的位置。沒有對錯，看目標、時間和能接受的程度</span></div>
           </div>
         </div>
       </section>
@@ -1430,99 +1399,23 @@
         </div>
       </section>
 
-      <!-- ==================== S06: VISUAL COMPARISON (NO TABLE) ==================== -->
+      <!-- ==================== S06: SPECTRUM ==================== -->
       <section class="slide">
-        <div class="slide-top reveal d1">
-          <h2 class="slide-h2">先換個問法</h2>
-        </div>
-
+        <div class="slide-top reveal d1"><h2 class="slide-h2">不是二選一，是一條光譜</h2></div>
         <div class="slide-body">
-          <div class="vs-grid reveal d2">
-            <!-- Left: Conventional/Organic Agronomy -->
-            <div class="vs-card">
-              <div class="vs-head">
-                <div class="vs-illus" style="background: #E8ECEF;">
-                  <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#2E4C5B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 20h18"/><path d="M6 20v-8"/><path d="M12 20v-8"/><path d="M18 20v-8"/>
-                    <circle cx="6" cy="9" r="2.2"/><circle cx="12" cy="9" r="2.2"/><circle cx="18" cy="9" r="2.2"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="vs-card-title" style="color: var(--c-mist);">一般農學</div>
-                  <div class="vs-card-sub">單一作物田區・達門檻介入</div>
-                </div>
-              </div>
-              <div class="vs-items">
-                <div class="vs-pill">
-                  <span class="vs-pill-k">🎯 目標</span>
-                  <span class="vs-pill-v">顧單一產量與賣相</span>
-                </div>
-                <div class="vs-pill">
-                  <span class="vs-pill-k">⚔️ 雜草與蟲</span>
-                  <span class="vs-pill-v">要壓制消除的敵人</span>
-                </div>
-                <div class="vs-pill">
-                  <span class="vs-pill-k">💰 容忍標準</span>
-                  <span class="vs-pill-v">經濟門檻（算成本）</span>
-                </div>
-                <div class="vs-pill">
-                  <span class="vs-pill-k">🧴 資材態度</span>
-                  <span class="vs-pill-v">常規納入安全資材</span>
-                </div>
-              </div>
-            </div>
 
-            <!-- Middle VS -->
-            <div class="vs-mid">
-              <div class="vs-badge">VS</div>
-            </div>
-
-            <!-- Right: Permaculture -->
-            <div class="vs-card pc">
-              <div class="vs-head">
-                <div class="vs-illus" style="background: #D6EADF;">
-                  <svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="#264638" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                    <circle cx="6" cy="7" r="2"/><circle cx="18" cy="18" r="2"/>
-                  </svg>
-                </div>
-                <div>
-                  <div class="vs-card-title" style="color: var(--c-green);">樸門設計</div>
-                  <div class="vs-card-sub">多樣性生態系・種前就預防</div>
-                </div>
-              </div>
-              <div class="vs-items">
-                <div class="vs-pill">
-                  <span class="vs-pill-k">🌱 目標</span>
-                  <span class="vs-pill-v">顧整體生態系健康</span>
-                </div>
-                <div class="vs-pill">
-                  <span class="vs-pill-k">💡 雜草與蟲</span>
-                  <span class="vs-pill-v">系統訊號＆可用資源</span>
-                </div>
-                <div class="vs-pill">
-                  <span class="vs-pill-k">💚 容忍標準</span>
-                  <span class="vs-pill-v">留一點給自然吃</span>
-                </div>
-                <div class="vs-pill">
-                  <span class="vs-pill-k">🔄 資材態度</span>
-                  <span class="vs-pill-v">極克制，先改設計</span>
-                </div>
-              </div>
-            </div>
+          <div class="spec axes reveal d2" id="spec2">
+            <div class="axis axis-head"><div></div><div class="axis-l">偏一般農學</div><div></div><div class="axis-r">偏樸門設計</div></div>
+            <div class="axis"><div class="axis-name">🎯 目標</div><div class="axis-l">顧單一產量與賣相</div><div class="spec-bar " onclick="placeDot(event, this)"></div><div class="axis-r">顧整體生態系健康</div></div>
+            <div class="axis"><div class="axis-name">🐛 雜草與蟲</div><div class="axis-l">要壓制消除的敵人</div><div class="spec-bar " onclick="placeDot(event, this)"></div><div class="axis-r">系統訊號、可用資源</div></div>
+            <div class="axis"><div class="axis-name">⚖️ 容忍標準</div><div class="axis-l">經濟門檻（算成本）</div><div class="spec-bar " onclick="placeDot(event, this)"></div><div class="axis-r">留一點給自然吃</div></div>
+            <div class="axis"><div class="axis-name">🧴 資材態度</div><div class="axis-l">常規納入安全資材</div><div class="spec-bar " onclick="placeDot(event, this)"></div><div class="axis-r">很克制，先改設計</div></div>
+            <div class="spec-foot"><span>每一條都可以站不同位置，點一下放上你的點</span><button class="spec-clear" onclick="clearDots('spec2')">清除</button></div>
           </div>
-
           <div class="vs-bottom-grid reveal d3">
-            <div class="vs-q-box">
-              <div class="vs-q-tag">一般農學問</div>
-              <div class="vs-q-text">「蟲多到什麼程度該處理？」</div>
-            </div>
+            <div class="vs-q-box"><div class="vs-q-tag">這一端常問</div><div class="vs-q-text">「蟲多到什麼程度該處理？」</div></div>
             <div class="vs-mid" style="color: var(--gold); font-size: 34px; font-weight: 900;">⇄</div>
-            <div class="vs-q-box pc">
-              <div class="vs-q-tag">樸門設計問</div>
-              <div class="vs-q-text">「系統少了什麼連結，才讓蟲或草爆發？」</div>
-            </div>
+            <div class="vs-q-box pc"><div class="vs-q-tag">那一端常問</div><div class="vs-q-text">「系統少了什麼連結，才讓蟲或草爆發？」</div></div>
           </div>
         </div>
       </section>
@@ -1917,6 +1810,18 @@
         ? '公斤／公頃' + (d.h ? '・除草劑占 ' + d.h + '%' : '')
         : '沒有 2023 年資料';
       box.querySelector('.ci-why').textContent = d.r;
+    }
+
+    function placeDot(e, bar) {
+      const r = bar.getBoundingClientRect();
+      const dot = document.createElement('span');
+      dot.className = 'spec-dot';
+      dot.style.left = Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)) + '%';
+      bar.appendChild(dot);
+    }
+
+    function clearDots(id) {
+      document.querySelectorAll('#' + id + ' .spec-dot').forEach(el => el.remove());
     }
 
     function pickEvent(e) {
