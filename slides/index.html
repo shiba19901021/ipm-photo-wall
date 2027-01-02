@@ -1277,11 +1277,14 @@
     .sector .inarrow { stroke: #F0C46B; stroke-width: 10; }
     .obs-sector .card-src { margin-top: 6px; font-size: 21px; }
     .steps { position: relative; width: 1748px; background: #FBF8F2; color: var(--ink); border-radius: 14px; cursor: pointer; box-shadow: 0 22px 48px rgba(0,0,0,0.48); }
-    .steps.rel { height: 700px; }
-    .rel + .bridge.slim { margin: 14px 500px 0; }
+    .steps.rel { height: 752px; }
+    .rel .rel-key { font-size: 30px; font-weight: 900; color: var(--ink); }
+    .rel .rel-key em { color: var(--c-warm); }
+    .rel .wire-lab.many { font-size: 27px; line-height: 1.5; text-align: left; padding: 10px 18px; }
+    .hub-ask { position: absolute; transform: translateX(-50%); white-space: nowrap; font-size: 25px; font-weight: 900; color: var(--c-warm); }
     .steps.flowc { height: 730px; }
     .wires { position: absolute; left: 0; top: 0; width: 1748px; max-height: none; }
-    .rel .wires { height: 660px; }
+    .rel .wires { height: 700px; }
     .flowc .wires { height: 690px; }
     .wire { fill: none; stroke: #B45309; stroke-width: 7; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 0.8s ease, opacity 0.1s; }
     .tip { fill: #B45309; opacity: 0; transition: opacity 0.2s 0.7s; }
@@ -1646,70 +1649,13 @@
 
       <!-- ==================== N09: ELEMENT ANALYSIS ==================== -->
       <section class="slide">
-        <div class="slide-top reveal d1"><h2 class="slide-h2">步驟 3｜找關係：元素分析</h2></div>
+        <div class="slide-top reveal d1"><h2 class="slide-h2">步驟 3｜找關係：把雜草視為資源</h2></div>
         <div class="slide-body">
 
-          <div class="steps rel reveal d2" data-steps="6" onclick="stepNext(this)">
-            <svg class="wires" viewBox="0 0 1748 660"><g data-step="1"><path class="wire" pathLength="1" d="M305,200 L762,200"/><polygon class="tip" points="762,200 738,213 738,187"/></g><g data-step="2"><path class="wire" pathLength="1" d="M1445,200 L988,200"/><polygon class="tip" points="988,200 1012,187 1012,213"/></g><g data-step="3"><path class="wire" pathLength="1" d="M1497,425 L1546,310"/><polygon class="tip" points="1546,310 1549,337 1525,327"/></g><g data-step="4"><path class="wire" pathLength="1" d="M850,472 L1458,244"/><polygon class="tip" points="1458,244 1440,265 1431,240"/></g><g data-step="5"><path class="wire" pathLength="1" d="M840,290 L742,418"/><polygon class="tip" points="742,418 746,391 767,407"/></g><g data-step="6"><path class="wire" pathLength="1" d="M588,478 L278,282"/><polygon class="tip" points="278,282 305,284 291,306"/></g></svg><div class="rnode above" style="left:60px; top:47px"><b>高麗菜</b><img src="img/w_cabbage.jpg" alt="高麗菜"/></div><div class="rnode above" style="left:745px; top:47px"><b>紋白蝶幼蟲</b><img src="img/w_cater.jpg" alt="紋白蝶幼蟲"/></div><div class="rnode above" style="left:1430px; top:47px"><b>寄生蜂</b><img src="img/w_wasp.jpg" alt="寄生蜂"/></div><div class="rnode " style="left:570px; top:415px"><img src="img/w_weedflower.jpg" alt="開花的雜草"/><b>開花的雜草</b></div><div class="rnode " style="left:1350px; top:415px"><img src="img/w_coriander.jpg" alt="開花的香菜"/><b>開花的香菜</b></div><div class="wire-lab " data-step="1" style="left:533px; top:168px">葉子是幼蟲的食物</div><div class="wire-lab " data-step="2" style="left:1217px; top:168px">在幼蟲身上產卵，壓住數量</div><div class="wire-lab " data-step="3" style="left:1640px; top:368px">花蜜給<br/>成蟲吃</div><div class="wire-lab " data-step="4" style="left:1170px; top:356px">給牠住和躲的地方</div><div class="wire-lab " data-step="5" style="left:652px; top:340px">幼蟲變蝴蝶，幫忙授粉</div><div class="wire-lab " data-step="6" style="left:330px; top:392px">割下來鋪地，保濕</div>
-            <div class="steps-foot"><span>點一下，連一條線（共 6 條）</span><button class="spec-clear" onclick="event.stopPropagation(); stepAll(this.closest('[data-steps]'))">全部顯示</button></div>
+          <div class="steps rel reveal d2" data-steps="8" onclick="stepNext(this)">
+            <svg class="wires" viewBox="0 0 1748 700"><g data-step="1"><path class="wire" pathLength="1" d="M243,150 L507,150"/><polygon class="tip" points="507,150 483,163 483,137"/></g><g data-step="2"><path class="wire" pathLength="1" d="M1055,150 L693,150"/><polygon class="tip" points="693,150 717,137 717,163"/></g><g data-step="3"><path class="wire" pathLength="1" d="M1505,150 L1241,150"/><polygon class="tip" points="1241,150 1265,137 1265,163"/></g><g data-step="4"><path class="wire" pathLength="1" d="M944,346 L1104,228"/><polygon class="tip" points="1104,228 1092,253 1077,232"/></g><g data-step="5"><path class="wire" pathLength="1" d="M640,233 L800,349"/><polygon class="tip" points="800,349 773,345 788,324"/></g><g data-step="6"><path class="wire" pathLength="1" d="M768,397 L232,215"/><polygon class="tip" points="232,215 259,210 251,235"/></g><g data-step="7"><path class="wire" pathLength="1" d="M764,456 L264,490"/><polygon class="tip" points="264,490 287,475 289,501"/></g><g data-step="8"><path class="wire" pathLength="1" d="M984,456 L1484,490"/><polygon class="tip" points="1484,490 1459,501 1461,475"/></g></svg><div class="rnode " style="left:20px; top:6px"><b>高麗菜</b><img src="img/w_cabbage.jpg" alt="高麗菜" style="width:170px; height:170px"/></div><div class="rnode " style="left:470px; top:6px"><b>紋白蝶幼蟲</b><img src="img/w_cater.jpg" alt="紋白蝶幼蟲" style="width:170px; height:170px"/></div><div class="rnode " style="left:1018px; top:6px"><b>寄生蜂</b><img src="img/w_wasp.jpg" alt="寄生蜂" style="width:170px; height:170px"/></div><div class="rnode " style="left:1468px; top:6px"><b>開花的香菜</b><img src="img/w_coriander.jpg" alt="開花的香菜" style="width:170px; height:170px"/></div><div class="rnode hub" style="left:744px; top:324px"><img src="img/w_weedflower.jpg" alt="雜草" style="width:220px; height:220px"/><b>雜草</b></div><div class="rnode " style="left:44px; top:400px"><img src="img/p3_chop.jpg" alt="土壤" style="width:180px; height:180px"/><b>土壤</b></div><div class="rnode " style="left:1444px; top:400px"><img src="img/p3_edible.jpg" alt="人和雞鴨" style="width:180px; height:180px"/><b>人和雞鴨</b></div><div class="hub-ask" style="left:874px; top:618px">你還想得到什麼功能？</div><div class="wire-lab " data-step="1" style="left:375px; top:112px">葉子是食物</div><div class="wire-lab " data-step="2" style="left:874px; top:112px">產卵寄生，壓住數量</div><div class="wire-lab " data-step="3" style="left:1373px; top:112px">花蜜給成蟲吃</div><div class="wire-lab " data-step="4" style="left:1050px; top:288px">花蜜、住和躲的地方</div><div class="wire-lab " data-step="5" style="left:704px; top:290px">蝴蝶幫忙授粉</div><div class="wire-lab " data-step="6" style="left:405px; top:272px">割下來鋪菜園，保濕</div><div class="wire-lab many" data-step="7" style="left:515px; top:474px">蓋住土，擋烈日大雨<br/>根抓住土、鑽洞讓水滲下去<br/>割草和爛根變養分、做堆肥<br/>豆科的草還能固氮</div><div class="wire-lab many" data-step="8" style="left:1232px; top:474px">野菜、泡茶、藥草<br/>嫩草當飼料<br/>看長什麼草，猜土的狀況<br/>童玩、自然觀察的教材</div>
+            <div class="steps-foot"><span>點一下，連一條線（共 8 條）</span><span class="rel-key">把一個元素的<em>產出</em>，接到另一個的<em>需求</em></span><button class="spec-clear" onclick="event.stopPropagation(); stepAll(this.closest('[data-steps]'))">全部顯示</button></div>
           </div>
-          <div class="bridge slim reveal d3">把一個元素的<em>產出</em>，接到另一個的<em>需求</em></div>
-        </div>
-      </section>
-
-      <!-- ==================== S03: WEEDS 4 BIGGER POLAROIDS ==================== -->
-      <section class="slide">
-        <div class="slide-top reveal d1">
-          <h2 class="slide-h2">把雜草視為資源</h2>
-        </div>
-
-        <div class="slide-body">
-          <div class="grid-4 reveal d2">
-            <div class="polaroid">
-              <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F4F0E8;">
-                <img src="img/p3_cover.jpg" alt="保護土壤" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              </div>
-              <div>
-                <div class="pol-cap">1. 保護土壤</div>
-                <div class="pol-sub">擋烈日豪雨、保護表土</div>
-              </div>
-            </div>
-
-            <div class="polaroid">
-              <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p3_biodiversity.jpg" alt="提供生物多樣性" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              </div>
-              <div>
-                <div class="pol-cap">2. 提供生物多樣性</div>
-                <div class="pol-sub">昆蟲與天敵的食物和家</div>
-              </div>
-            </div>
-
-            <div class="polaroid">
-              <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p3_chop.jpg" alt="自然養分來源" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              </div>
-              <div>
-                <div class="pol-cap">3. 免費養分來源</div>
-                <div class="pol-sub">砍下的草跟爛掉的根都是養分</div>
-              </div>
-            </div>
-
-            <div class="polaroid">
-              <div class="kraft-tape"></div>
-              <div class="photo-slot" style="background: #F6F4EC;">
-                <img src="img/p3_edible.jpg" alt="野菜也是食物來源" style="width:100%; height:100%; object-fit:cover; display:block;" />
-              </div>
-              <div>
-                <div class="pol-cap">4. 野菜與飼料</div>
-                <div class="pol-sub">可吃、泡茶、餵雞鴨</div>
-              </div>
-            </div>
-          </div>
-          <div class="s3-more reveal d3">……還有很多很多好處！</div>
         </div>
       </section>
 
@@ -1904,7 +1850,7 @@
   <!-- Minimalist Floating Controls -->
   <div class="deck-controls">
     <button class="ctrl-btn" onclick="deck.prev()" title="上一頁 (←)">←</button>
-    <span class="slide-counter" id="slideCounter">01 / 22</span>
+    <span class="slide-counter" id="slideCounter">01 / 21</span>
     <button class="ctrl-btn" onclick="deck.next()" title="下一頁 (→ / Space)">→</button>
     <button class="ctrl-btn" onclick="toggleFullscreen()" title="快捷鍵 F 全螢幕">⛶</button>
   </div>
