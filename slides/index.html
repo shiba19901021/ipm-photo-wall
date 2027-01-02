@@ -1280,6 +1280,19 @@
     .steps.rel { height: 788px; }
     .rel .rnode.hub img { border-color: #B45309; border-width: 8px; }
     .rel .steps-foot { justify-content: flex-start; gap: 70px; }
+    button.slide-counter { font-family: inherit; cursor: pointer; white-space: nowrap; }
+    button.slide-counter::before { content: '☰ '; }
+    button.slide-counter:hover { border-color: var(--gold); }
+    .toc { position: fixed; inset: 0; z-index: 2000; background: rgba(10, 6, 4, 0.88); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .toc.open { display: flex; }
+    .toc-box { width: min(1100px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 12px; }
+    .toc-head { display: flex; justify-content: space-between; align-items: center; color: var(--gold); font-size: 24px; }
+    .toc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; overflow: auto; }
+    .toc-item { display: flex; align-items: center; gap: 12px; text-align: left; font-family: inherit; color: #F7EFE0; background: #24170F; border: 1.5px solid rgba(240, 196, 107, 0.35); border-radius: 12px; padding: 10px 14px; cursor: pointer; min-height: 52px; }
+    .toc-item:hover { border-color: var(--gold); background: #33200F; }
+    .toc-item span { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: #111; font-size: 16px; font-weight: 900; }
+    .toc-item em { font-style: normal; color: inherit; font-size: 16px; font-weight: 700; line-height: 1.35; }
+    .toc-item.here { border-color: var(--gold); border-width: 3px; }
     .hub-name { position: absolute; display: flex; flex-direction: column; align-items: flex-end; white-space: nowrap; }
     .hub-name.left { align-items: flex-start; }
     .hub-name b { font-size: 34px; font-weight: 900; }
@@ -1856,10 +1869,17 @@
     </main>
   </div>
 
+  <div class="toc" id="toc" onclick="if (event.target === this) toggleIndex(false)">
+    <div class="toc-box">
+      <div class="toc-head"><b>目錄</b><button class="ctrl-btn" onclick="toggleIndex(false)">✕ 關閉</button></div>
+      <div class="toc-list" id="tocList"></div>
+    </div>
+  </div>
+
   <!-- Minimalist Floating Controls -->
   <div class="deck-controls">
     <button class="ctrl-btn" onclick="deck.prev()" title="上一頁 (←)">←</button>
-    <span class="slide-counter" id="slideCounter">01 / 21</span>
+    <button class="slide-counter" id="slideCounter" onclick="toggleIndex(); this.blur()" title="目錄 (G)">01 / 21</button>
     <button class="ctrl-btn" onclick="deck.next()" title="下一頁 (→ / Space)">→</button>
     <button class="ctrl-btn" onclick="toggleFullscreen()" title="快捷鍵 F 全螢幕">⛶</button>
   </div>
@@ -2056,6 +2076,32 @@
       if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
       else document.exitFullscreen().catch(() => {});
     }
+  
+    function toggleIndex(open) {
+      const toc = document.getElementById('toc');
+      if (open === undefined) open = !toc.classList.contains('open');
+      toc.classList.toggle('open', open);
+      if (!open) return;
+      toc.querySelectorAll('.toc-item').forEach((el, i) => el.classList.toggle('here', i === deck.current));
+    }
+
+    deck.slides.forEach((slide, i) => {
+      const item = document.createElement('button');
+      item.className = 'toc-item';
+      const num = document.createElement('span');
+      num.textContent = i + 1;
+      const name = document.createElement('em');
+      const h = slide.querySelector('h1, h2');
+      name.textContent = h ? h.innerText.replace(/\s+/g, ' ').trim() || h.textContent.trim() : '';
+      item.append(num, name);
+      item.onclick = () => { deck.show(i); history.replaceState(null, '', '#' + (i + 1)); toggleIndex(false); };
+      document.getElementById('tocList').append(item);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'g' || e.key === 'G') toggleIndex();
+      else if (['Escape', 'ArrowLeft', 'ArrowRight', 'PageUp', 'PageDown', ' '].includes(e.key)) toggleIndex(false);
+    });
   </script>
 </body>
 </html>
