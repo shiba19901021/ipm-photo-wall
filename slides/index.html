@@ -1341,6 +1341,19 @@
     .lost li.k { background: #F0C46B; }
     .chart.open .lost { opacity: 1; }
     @media print { .crops i b { opacity: 0 !important; } .crops i u, .lost { opacity: 1 !important; } }
+    .farms-lab.sm { font-size: 30px; }
+    .chart .farms-lab.sm em { font-size: 42px; color: #B45309; }
+    .orows { display: flex; flex-direction: column; gap: 10px; margin: 8px 0 14px; }
+    .orow { display: flex; align-items: center; gap: 10px; }
+    .orow span { width: 138px; flex: none; font-size: 24px; font-weight: 900; line-height: 1.2; }
+    .orow div { display: flex; gap: 5px; }
+    .orow i { width: 30px; height: 40px; border-radius: 7px; background: #E8E2D8; transition: background 0.5s; }
+    .chart.open .orow i.y { background: #E0A93B; }
+    .allow { background: #E4F0E9; border-radius: 12px; padding: 12px 18px; opacity: 0; transition: opacity 0.5s 0.5s; }
+    .allow b { font-size: 26px; font-weight: 900; color: var(--c-green); }
+    .allow p { font-size: 26px; line-height: 1.45; font-weight: 700; margin-top: 4px; }
+    .chart.open .allow { opacity: 1; }
+    @media print { .orow i.y { background: #E0A93B !important; } .allow { opacity: 1 !important; } }
     @media print { .wire { stroke-dashoffset: 0; opacity: 1; } .tip, .wire-lab, .fnode p, .vb-val, .dn-ring b { opacity: 1 !important; } .vb-fill { height: var(--h) !important; } .dn-ring { background: conic-gradient(#3D8B62 calc(var(--p) * 1%), #E8E2D8 0) !important; } }
     @media print { .tw-a, .flip-a, .think-body, .elem dl { display: block !important; }
       .flip-q, .tw-q, .elem-q, .qline-hint { display: none !important; }
@@ -1485,7 +1498,7 @@
 
           <div class="chart-row reveal d2" id="charts">
             <div class="chart" onclick="this.classList.add('open')"><h3>什麼都不做</h3><div class="ch-sub">蟲、草、病都不管（全球作物平均估計）</div><div class="ch-body"><div class="farms-lab">10 份收成，大約只剩 <em>3 份</em></div><div class="crops"><i class="w"><b>🌾</b><u>🌿</u></i><i class="w"><b>🌾</b><u>🌿</u></i><i class="w"><b>🌾</b><u>🌿</u></i><i class="p"><b>🌾</b><u>🐛</u></i><i class="p"><b>🌾</b><u>🐛</u></i><i class="d"><b>🌾</b><u>🦠</u></i><i class="d"><b>🌾</b><u>🦠</u></i><i class="k"><b>🌾</b><u>🌾</u></i><i class="k"><b>🌾</b><u>🌾</u></i><i class="k"><b>🌾</b><u>🌾</u></i></div><ul class="lost"><li class="w"><span>🌿 雜草搶走</span><b>3 份</b></li><li class="p"><span>🐛 蟲吃掉</span><b>2 份</b></li><li class="d"><span>🦠 生病壞掉</span><b>2 份</b></li><li class="k"><span>🌾 收得到</span><b>3 份</b></li></ul></div><div class="card-src"><a href="https://agris.fao.org/search/en/records/65de79ecb766d82b18fd956e" target="_blank" rel="noopener">Oerke 2006</a>。作物差很多：小麥約少一半，棉花超過八成</div></div>
-            <div class="chart" onclick="this.classList.add('open')"><h3>改成有機</h3><div class="ch-sub">產量剩多少（一般農法＝100）</div><div class="ch-body"><div class="vbars"><div class="vb"><div class="vb-col"><div class="vb-val">100</div><div class="vb-fill" style="--h:300px; background:#8A7F72"></div></div><div class="vb-lab">一般農法</div></div><div class="vb"><div class="vb-col"><div class="vb-val">約81</div><div class="vb-fill" style="--h:243px; background:#B45309"></div></div><div class="vb-lab">有機</div></div><div class="vb"><div class="vb-col"><div class="vb-val">約92</div><div class="vb-fill" style="--h:275px; background:#3D8B62"></div></div><div class="vb-lab">有機＋輪作<br/>或間作</div></div></div></div><div class="card-src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047" target="_blank" rel="noopener">Ponisio 等 2015</a>。不用化學農藥和化肥</div></div>
+            <div class="chart" onclick="this.classList.add('open')"><h3>改成有機</h3><div class="ch-sub">不用化肥、化學農藥、基改，要通過驗證</div><div class="ch-body"><div class="farms-lab sm">一般收 10 份，有機約 <em>8 份</em></div><div class="orows"><div class="orow"><span>一般農法</span><div><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i></div></div><div class="orow"><span>有機</span><div><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i></div></div><div class="orow"><span>有機＋輪作<br/>或間作</span><div><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i></div></div></div><div class="allow"><b>有機可以用這些（舉例）</b><p>蘇力菌、天敵、苦楝油、窄域油、皂鹽、木醋液、硫磺、銅劑、費洛蒙</p></div></div><div class="card-src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047" target="_blank" rel="noopener">Ponisio 等 2015</a>；<a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0030093" target="_blank" rel="noopener">有機農業促進法</a>；<a href="https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/10/relfile/7312/482920/1fce238d-53a1-48bc-bba4-21455e95d2bc.pdf" target="_blank" rel="noopener">資材清單</a></div></div>
             <div class="chart" onclick="this.classList.add('open')"><h3>聰明減量</h3><div class="ch-sub">法國 946 個一般農場（研究估計）</div><div class="ch-body"><div class="farms-lab">每 10 個農場，約有 <em>6 個</em></div><div class="farms"><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i></i><i></i><i></i><i></i></div><div class="cut"><div class="cut-row"><span>原本用藥</span><div class="cut-track"><div class="cut-bar" style="width:100%"><b>100</b></div></div></div><div class="cut-row"><span>可以降到</span><div class="cut-track"><div class="cut-bar after"><b>58</b></div></div></div></div><div class="cut-end">收成和收入<em>都不受影響</em></div></div><div class="card-src"><a href="https://www.nature.com/articles/nplants20178" target="_blank" rel="noopener">Lechenet 等，Nature Plants 2017</a></div></div>
           </div>
           <div class="chart-foot reveal d3"><button class="btn-reveal-all" onclick="document.querySelectorAll('#charts .chart').forEach(c => c.classList.add('open'))">全部揭曉</button><div class="bridge">不是「停用就好」，也不是「不噴不行」：差別在<em>用什麼來代替</em></div></div>
@@ -1836,6 +1849,8 @@
             <li><b>抗藥性雜草</b><a href="https://www.weedscience.org/" target="_blank" rel="noopener">International Herbicide-Resistant Weed Database, 2026/12/31</a></li>
             <li><b>潛在損失</b><a href="https://agris.fao.org/search/en/records/65de79ecb766d82b18fd956e" target="_blank" rel="noopener">Oerke, Crop losses to pests, 2006</a></li>
             <li><b>有機產量差距</b><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4286047" target="_blank" rel="noopener">Ponisio et al., Proc. R. Soc. B, 2015</a></li>
+            <li><b>有機定義</b><a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=M0030093" target="_blank" rel="noopener">有機農業促進法第 3、15、16 條</a></li>
+            <li><b>有機可用資材</b><a href="https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/10/relfile/7312/482920/1fce238d-53a1-48bc-bba4-21455e95d2bc.pdf" target="_blank" rel="noopener">高雄市政府，可用商品化資材整理</a></li>
             <li><b>減藥與收益</b><a href="https://www.nature.com/articles/nplants20178" target="_blank" rel="noopener">Lechenet et al., Nature Plants, 2017</a></li>
             <li><b>基改作物與不整地</b><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6290983" target="_blank" rel="noopener">Brookes & Barfoot, GM Crops & Food</a></li>
             <li><b>哥斯大黎加</b><a href="https://ticotimes.net/2026/10/21/costa-rica-pesticide-use-global-average-study" target="_blank" rel="noopener">Tico Times, 2026/10/21</a></li>
